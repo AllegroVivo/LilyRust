@@ -1,0 +1,8 @@
+[package]
+name = "lily-syntax"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

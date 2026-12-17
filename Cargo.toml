@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+lily-syntax = { path = "crates/lily-syntax" }
+lily-core = { path = "crates/lily-core" }
+lily-font = { path = "crates/lily-font" }
+lily-svg = { path = "crates/lily-svg" }
+insta = "1.49.0"
