@@ -71,6 +71,7 @@ impl Lexer {
             b'\'' => TokenKind::Quote,
             b',' => TokenKind::Comma,
             b'.' => TokenKind::Dot,
+            b'*' => TokenKind::Star,
             b'<' if self.eat(b'<') => TokenKind::DoubleAngleOpen,
             b'>' if self.eat(b'>') => TokenKind::DoubleAngleClose,
             _ => TokenKind::Other,

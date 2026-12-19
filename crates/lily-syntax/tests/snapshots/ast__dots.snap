@@ -1,0 +1,31 @@
+---
+source: crates/lily-syntax/tests/ast.rs
+expression: views(&parse)
+---
+File @0..73
+  Version @0..17 "2.24.0"
+  Call @18..72 \relative (pitch?, music)
+    Pitch @28..31 c'' = step 0, alter 0/1, octave 2
+    Sequential @32..72
+      Note @36..39
+        Pitch @36..37 c = step 0, alter 0/1, octave 0
+        Duration @37..39 2. = log 1, dots 1
+      Note @40..42
+        Pitch @40..41 b = step 6, alter 0/1, octave 0
+        Duration @41..42 4 = log 2
+      BarCheck @43..44
+      Note @45..48
+        Pitch @45..46 a = step 5, alter 0/1, octave 0
+        Duration @46..48 4. = log 2, dots 1
+      Note @49..52
+        Pitch @49..50 g = step 4, alter 0/1, octave 0
+        Duration @50..52 4. = log 2, dots 1
+      Note @53..55
+        Pitch @53..54 f = step 3, alter 0/1, octave 0
+        Duration @54..55 4 = log 2
+      BarCheck @56..57
+      Note @58..60
+        Pitch @58..59 e = step 2, alter 0/1, octave 0
+        Duration @59..60 1 = log 0
+      Call @61..70 \bar (string)
+        String @66..70 "|."

@@ -1,0 +1,51 @@
+---
+source: crates/lily-syntax/tests/ast.rs
+expression: views(&parse)
+---
+File @0..99
+  Version @0..17 "2.24.0"
+  Sequential @18..98
+    Note @22..25
+      Pitch @22..24 c' = step 0, alter 0/1, octave 1
+      Duration @24..25 4 = log 2
+    Note @26..29
+      Pitch @26..28 e' = step 2, alter 0/1, octave 1
+      Duration @28..29 4 = log 2
+    Note @30..33
+      Pitch @30..32 g' = step 4, alter 0/1, octave 1
+      Duration @32..33 4 = log 2
+    Note @34..37
+      Pitch @34..36 a' = step 5, alter 0/1, octave 1
+      Duration @36..37 4 = log 2
+    BarCheck @38..39
+    Note @40..43
+      Pitch @40..42 b' = step 6, alter 0/1, octave 1
+      Duration @42..43 4 = log 2
+    Note @44..48
+      Pitch @44..47 c'' = step 0, alter 0/1, octave 2
+      Duration @47..48 4 = log 2
+    Note @49..53
+      Pitch @49..52 e'' = step 2, alter 0/1, octave 2
+      Duration @52..53 4 = log 2
+    Note @54..58
+      Pitch @54..57 g'' = step 4, alter 0/1, octave 2
+      Duration @57..58 4 = log 2
+    BarCheck @59..60
+    Note @61..65
+      Pitch @61..64 a'' = step 5, alter 0/1, octave 2
+      Duration @64..65 4 = log 2
+    Note @66..71
+      Pitch @66..70 c''' = step 0, alter 0/1, octave 3
+      Duration @70..71 4 = log 2
+    Note @72..77
+      Pitch @72..76 e''' = step 2, alter 0/1, octave 3
+      Duration @76..77 4 = log 2
+    Note @78..81
+      Pitch @78..80 b' = step 6, alter 0/1, octave 1
+      Duration @80..81 4 = log 2
+    BarCheck @82..83
+    Note @84..86
+      Pitch @84..85 a = step 5, alter 0/1, octave 0
+      Duration @85..86 1 = log 0
+    Call @87..96 \bar (string)
+      String @92..96 "|."

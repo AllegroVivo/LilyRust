@@ -29,6 +29,7 @@ pub enum TokenKind {
     Quote,                      // `'`
     Comma,                      // `,`
     Dot,                        // `.`
+    Star,                       // `*`
     Other,                      // Any other single character.
 }
 

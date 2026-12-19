@@ -1,0 +1,30 @@
+---
+source: crates/lily-syntax/tests/ast.rs
+expression: views(&parse)
+---
+File @0..79
+  Version @0..17 "2.24.0"
+  Sequential @18..78
+    Call @22..31 \time (number list?, fraction)
+      Fraction @28..31 3/4
+    Note @34..38
+      Pitch @34..37 c'' = step 0, alter 0/1, octave 2
+      Duration @37..38 4 = log 2
+    Note @39..43
+      Pitch @39..42 d'' = step 1, alter 0/1, octave 2
+      Duration @42..43 4 = log 2
+    Note @44..48
+      Pitch @44..47 e'' = step 2, alter 0/1, octave 2
+      Duration @47..48 4 = log 2
+    BarCheck @49..50
+    Note @51..56
+      Pitch @51..54 f'' = step 3, alter 0/1, octave 2
+      Duration @54..56 2. = log 1, dots 1
+    BarCheck @57..58
+    Note @59..63
+      Pitch @59..62 g'' = step 4, alter 0/1, octave 2
+      Duration @62..63 4 = log 2
+    Rest @64..66
+      Duration @65..66 2 = log 1
+    Call @67..76 \bar (string)
+      String @72..76 "|."

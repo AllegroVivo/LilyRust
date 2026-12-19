@@ -1,0 +1,84 @@
+---
+source: crates/lily-syntax/tests/parser.rs
+expression: dump(&parse)
+---
+File @0..73
+  Version @0..17
+    EscapedWord @0..8 "\\version"
+    Whitespace @8..9 " "
+    String @9..17 "\"2.24.0\""
+  Whitespace @17..18 "\n"
+  Sequential @18..72
+    LBrace @18..19 "{"
+    Whitespace @19..22 "\n  "
+    Rest @22..24
+      Word @22..23 "r"
+      Duration @23..24
+        Unsigned @23..24 "1"
+    Whitespace @24..25 " "
+    BarCheck @25..26
+      Pipe @25..26 "|"
+    Whitespace @26..27 " "
+    Rest @27..29
+      Word @27..28 "r"
+      Duration @28..29
+        Unsigned @28..29 "2"
+    Whitespace @29..30 " "
+    Note @30..34
+      Pitch @30..33
+        Word @30..31 "c" -> NoteName(0, 0/1)
+        Quote @31..32 "'"
+        Quote @32..33 "'"
+      Duration @33..34
+        Unsigned @33..34 "2"
+    Whitespace @34..35 " "
+    BarCheck @35..36
+      Pipe @35..36 "|"
+    Whitespace @36..37 " "
+    Rest @37..39
+      Word @37..38 "r"
+      Duration @38..39
+        Unsigned @38..39 "4"
+    Whitespace @39..40 " "
+    Note @40..44
+      Pitch @40..43
+        Word @40..41 "c" -> NoteName(0, 0/1)
+        Quote @41..42 "'"
+        Quote @42..43 "'"
+      Duration @43..44
+        Unsigned @43..44 "4"
+    Whitespace @44..45 " "
+    Rest @45..47
+      Word @45..46 "r"
+      Duration @46..47
+        Unsigned @46..47 "2"
+    Whitespace @47..48 " "
+    BarCheck @48..49
+      Pipe @48..49 "|"
+    Whitespace @49..50 " "
+    Note @50..54
+      Pitch @50..53
+        Word @50..51 "c" -> NoteName(0, 0/1)
+        Quote @51..52 "'"
+        Quote @52..53 "'"
+      Duration @53..54
+        Unsigned @53..54 "4"
+    Whitespace @54..55 " "
+    Rest @55..57
+      Word @55..56 "r"
+      Duration @56..57
+        Unsigned @56..57 "4"
+    Whitespace @57..58 " "
+    Rest @58..60
+      Word @58..59 "r"
+      Duration @59..60
+        Unsigned @59..60 "2"
+    Whitespace @60..61 " "
+    Call @61..70
+      EscapedWord @61..65 "\\bar" -> Function
+      Whitespace @65..66 " "
+      String @66..70
+        String @66..70 "\"|.\""
+    Whitespace @70..71 "\n"
+    RBrace @71..72 "}"
+  Whitespace @72..73 "\n"

@@ -1,0 +1,44 @@
+---
+source: crates/lily-syntax/tests/ast.rs
+expression: views(&parse)
+---
+File @0..106
+  Version @0..17 "2.24.0"
+  Call @18..105 \relative (pitch?, music)
+    Pitch @28..30 c' = step 0, alter 0/1, octave 1
+    Sequential @31..105
+      Call @35..47 \clef (string)
+        String @41..47 "treble"
+      Call @50..59 \time (number list?, fraction)
+        Fraction @56..59 4/4
+      Note @62..64
+        Pitch @62..63 c = step 0, alter 0/1, octave 0
+        Duration @63..64 4 = log 2
+      Note @65..66
+        Pitch @65..66 d = step 1, alter 0/1, octave 0
+      Note @67..68
+        Pitch @67..68 e = step 2, alter 0/1, octave 0
+      Note @69..70
+        Pitch @69..70 f = step 3, alter 0/1, octave 0
+      BarCheck @71..72
+      Note @73..75
+        Pitch @73..74 g = step 4, alter 0/1, octave 0
+        Duration @74..75 2 = log 1
+      Note @76..77
+        Pitch @76..77 g = step 4, alter 0/1, octave 0
+      BarCheck @78..79
+      Note @80..82
+        Pitch @80..81 a = step 5, alter 0/1, octave 0
+        Duration @81..82 4 = log 2
+      Note @83..84
+        Pitch @83..84 a = step 5, alter 0/1, octave 0
+      Note @85..86
+        Pitch @85..86 a = step 5, alter 0/1, octave 0
+      Note @87..88
+        Pitch @87..88 a = step 5, alter 0/1, octave 0
+      BarCheck @89..90
+      Note @91..93
+        Pitch @91..92 g = step 4, alter 0/1, octave 0
+        Duration @92..93 1 = log 0
+      Call @94..103 \bar (string)
+        String @99..103 "|."

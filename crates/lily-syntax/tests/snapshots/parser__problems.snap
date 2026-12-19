@@ -1,0 +1,121 @@
+---
+source: crates/lily-syntax/tests/parser.rs
+expression: out
+---
+{ c4 } }
+  1:8: error: syntax error, unexpected '}'
+{ c4 >> }
+  1:6: error: syntax error, unexpected >>
+<< c4 { d4 >>
+  1:12: error: syntax error, unexpected >>
+{ c4 4/4 d4 }
+  1:6: error: syntax error, unexpected FRACTION
+{ c4.5 }
+  1:4: error: syntax error, unexpected REAL
+{ c . }
+  1:5: error: syntax error, unexpected '.'
+{ c4*2. }
+  1:7: error: syntax error, unexpected '.'
+{ c4*1.5 }
+  1:6: error: syntax error, unexpected REAL, expecting number or fraction
+{ c4 * 2 * }
+  1:12: error: syntax error, unexpected '}', expecting number or fraction
+{ r'4 }
+  1:4: error: syntax error, unexpected '\''
+{ r4 , }
+  1:6: error: syntax error, unexpected ','
+{ c4 8 , }
+  1:8: error: syntax error, unexpected ','
+{ c4 ! }
+  1:6: error: syntax error, unexpected '!'
+{ c4 \( }
+  1:6: error: syntax error, unexpected '\('
+c4
+  1:1: error: syntax error, unexpected NOTENAME_PITCH
+r4
+  1:1: error: syntax error, unexpected RESTNAME
+\breve
+  1:1: error: syntax error, unexpected DURATION_IDENTIFIER
+'
+  1:1: error: syntax error, unexpected '\''
+*
+  1:1: error: syntax error, unexpected '*'
+"s"
+  1:1: error: syntax error, unexpected STRING
+}
+  1:1: error: syntax error, unexpected '}'
+\relative c' { c4 d
+  1:20: error: syntax error, unexpected end of input
+{ << c4
+  1:8: error: syntax error, unexpected end of input
+{ d4 x4 y4 }
+  1:6: error: not a note name: x
+  1:9: error: not a note name: y
+{ c3 c0 c99999999999 }
+  1:4: error: not a duration
+  1:7: error: not a duration
+  1:10: error: not a duration
+{ c4 , }
+  1:6: error: octave marks must precede duration
+{ c4 \foo d4 }
+  1:6: error: unknown escaped string: `\foo'
+{ c4 "s" }
+  1:6: error: string outside of text script or \lyricmode
+{ c4 "abc
+  1:7: error: EOF found inside string
+  1:10: error: syntax error, unexpected end of input
+{ c4 %{ abc
+  1:5: error: syntax error, unexpected end of input
+  1:8: error: EOF found inside a comment
+{ c4 #(foo
+  1:7: error: EOF found inside a Scheme expression
+  1:11: error: syntax error, unexpected end of input
+{ \clef }
+  1:9: error: syntax error, unexpected '}', expecting string
+{ \clef
+  1:8: error: syntax error, unexpected end of input, expecting string
+{ \clef 4 c4 }
+  1:9: error: wrong type for argument 1.  Expecting string, found 4
+{ \clef c c4 }
+  1:9: error: wrong type for argument 1.  Expecting string, found c
+{ \clef \breve c4 }
+  1:9: error: wrong type for argument 1.  Expecting string, found \breve
+{ \clef \foo c4 }
+  1:9: error: unknown escaped string: `\foo'
+{ \clef 2,2 c4 }
+  1:9: error: wrong type for argument 1.  Expecting string, found 2
+  1:10: error: syntax error, unexpected ','
+{ \bar 4 }
+  1:8: error: wrong type for argument 1.  Expecting string, found 4
+\relative "x"
+  1:11: error: wrong type for argument 2.  Expecting music, found "x"
+\relative foo
+  1:11: error: wrong type for argument 2.  Expecting music, found "foo"
+{ \time "x" c4 }
+  1:9: error: wrong type for argument 2.  Expecting fraction, as pair, found "x"
+{ \time 4 c4 }
+  1:11: error: wrong type for argument 2.  Expecting fraction, as pair, found c4
+{ \time 2,2 }
+  1:13: error: syntax error, unexpected '}', expecting fraction
+{ \time 2, }
+  1:12: error: syntax error, unexpected '}', expecting number
+{ \language 4 c4 }
+  1:13: error: wrong type for argument 1.  Expecting string, found 4
+{ \language c c4 }
+  1:13: error: wrong type for argument 1.  Expecting string, found c
+\version foo
+  1:10: error: quoted string expected after \version
+\version
+  1:9: error: quoted string expected after \version
+\language "klingon"
+  1:11: warning: Could not find language `klingon'.  Ignoring.
+\language "deutsch" { c4 }
+  1:11: error: language `deutsch' is not supported yet
+#(set-global-staff-size 20)
+  1:1: warning: Scheme is not supported yet, ignoring this expression
+{ c4 #(foo) d4 }
+  1:6: warning: Scheme is not supported yet, ignoring this expression
+{ \clef #"bass" c4 }
+  1:9: warning: Scheme is not supported yet, ignoring this expression
+\relative #(ly:make-pitch 0 0) { c }
+  1:11: warning: Scheme is not supported yet, ignoring this expression

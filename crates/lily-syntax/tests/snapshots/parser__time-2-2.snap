@@ -1,0 +1,70 @@
+---
+source: crates/lily-syntax/tests/parser.rs
+expression: dump(&parse)
+---
+File @0..73
+  Version @0..17
+    EscapedWord @0..8 "\\version"
+    Whitespace @8..9 " "
+    String @9..17 "\"2.24.0\""
+  Whitespace @17..18 "\n"
+  Sequential @18..72
+    LBrace @18..19 "{"
+    Whitespace @19..22 "\n  "
+    Call @22..31
+      EscapedWord @22..27 "\\time" -> Function
+      Whitespace @27..28 " "
+      Fraction @28..31
+        Fraction @28..31 "2/2"
+    Whitespace @31..34 "\n  "
+    Note @34..38
+      Pitch @34..37
+        Word @34..35 "c" -> NoteName(0, 0/1)
+        Quote @35..36 "'"
+        Quote @36..37 "'"
+      Duration @37..38
+        Unsigned @37..38 "2"
+    Whitespace @38..39 " "
+    Note @39..43
+      Pitch @39..42
+        Word @39..40 "d" -> NoteName(1, 0/1)
+        Quote @40..41 "'"
+        Quote @41..42 "'"
+      Duration @42..43
+        Unsigned @42..43 "2"
+    Whitespace @43..44 " "
+    BarCheck @44..45
+      Pipe @44..45 "|"
+    Whitespace @45..46 " "
+    Note @46..50
+      Pitch @46..49
+        Word @46..47 "e" -> NoteName(2, 0/1)
+        Quote @47..48 "'"
+        Quote @48..49 "'"
+      Duration @49..50
+        Unsigned @49..50 "1"
+    Whitespace @50..51 " "
+    BarCheck @51..52
+      Pipe @51..52 "|"
+    Whitespace @52..53 " "
+    Note @53..57
+      Pitch @53..56
+        Word @53..54 "f" -> NoteName(3, 0/1)
+        Quote @54..55 "'"
+        Quote @55..56 "'"
+      Duration @56..57
+        Unsigned @56..57 "2"
+    Whitespace @57..58 " "
+    Rest @58..60
+      Word @58..59 "r"
+      Duration @59..60
+        Unsigned @59..60 "2"
+    Whitespace @60..61 " "
+    Call @61..70
+      EscapedWord @61..65 "\\bar" -> Function
+      Whitespace @65..66 " "
+      String @66..70
+        String @66..70 "\"|.\""
+    Whitespace @70..71 "\n"
+    RBrace @71..72 "}"
+  Whitespace @72..73 "\n"
