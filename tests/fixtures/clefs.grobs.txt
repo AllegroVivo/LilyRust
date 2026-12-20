@@ -1,0 +1,70 @@
+System from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@5/4
+@0
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  measure-length (moment "1")
+  rhythmic-location (1 . (moment "0"))
+  when (moment "0")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "0"))
+  when (moment "0")
+@1/4
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "1/4"))
+  when (moment "1/4")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "1/4"))
+  when (moment "1/4")
+@1/2
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "1/2"))
+  when (moment "1/2")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "1/2"))
+  when (moment "1/2")
+@3/4
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "3/4"))
+  when (moment "3/4")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (1 . (moment "3/4"))
+  when (moment "3/4")
+@1
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  measure-length (moment "1")
+  rhythmic-location (2 . (moment "0"))
+  when (moment "1")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (2 . (moment "0"))
+  when (moment "1")
+@5/4
+NonMusicalPaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  page-turn-permission allow
+  rhythmic-location (2 . (moment "1/4"))
+  when (moment "5/4")
+PaperColumn by Score/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (2 . (moment "1/4"))
+  when (moment "5/4")

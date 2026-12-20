@@ -1,0 +1,52 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 hears note-event (ly:make-pitch 0 0)
+0 Voice#3 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1/4 Score#1 hears note-event (ly:make-pitch 0 0)
+1/4 Staff#2 hears note-event (ly:make-pitch 0 0)
+1/4 Voice#3 hears note-event (ly:make-pitch 0 0)
+1/4 Staff#2 middleCClefPosition = 1
+1/4 Staff#2 middleCPosition = 1
+1/4 Staff#2 clefTransposition = -7
+1/4 Staff#2 clefTranspositionStyle = default
+1/4 Score#1 measurePosition = (moment "1/4")
+1/2 Score#1 hears note-event (ly:make-pitch 0 0)
+1/2 Staff#2 hears note-event (ly:make-pitch 0 0)
+1/2 Voice#3 hears note-event (ly:make-pitch 0 0)
+1/2 Staff#2 clefGlyph = "clefs.F"
+1/2 Staff#2 clefPosition = 2
+1/2 Staff#2 middleCClefPosition = -8
+1/2 Staff#2 middleCPosition = -8
+1/2 Staff#2 clefTransposition = 14
+1/2 Score#1 measurePosition = (moment "1/2")
+3/4 Score#1 hears note-event (ly:make-pitch 0 0)
+3/4 Staff#2 hears note-event (ly:make-pitch 0 0)
+3/4 Voice#3 hears note-event (ly:make-pitch 0 0)
+3/4 Staff#2 clefGlyph = "clefs.C"
+3/4 Staff#2 clefPosition = 0
+3/4 Staff#2 middleCClefPosition = 0
+3/4 Staff#2 middleCPosition = 0
+3/4 Staff#2 clefTransposition = 0
+3/4 Score#1 measurePosition = (moment "3/4")
+1 Score#1 hears note-event (ly:make-pitch 0 0)
+1 Staff#2 hears note-event (ly:make-pitch 0 0)
+1 Voice#3 hears note-event (ly:make-pitch 0 0)
+1 Staff#2 clefGlyph = "clefs.G"
+1 Staff#2 clefPosition = -2
+1 Staff#2 middleCClefPosition = 1
+1 Staff#2 middleCPosition = 1
+1 Staff#2 clefTransposition = -7
+1 Staff#2 clefTranspositionStyle = parenthesized
+1 Score#1 measurePosition = (moment "0")
+1 Score#1 currentBarNumber = 2
+5/4 Score#1 measurePosition = (moment "1/4")

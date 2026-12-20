@@ -1,0 +1,32 @@
+---
+source: crates/lily-core/tests/lower.rs
+expression: "display(&lower_ok(text)[0])"
+---
+(make-music 'RelativeOctaveMusic
+  'element (make-music 'SequentialMusic
+    'elements (list
+      (make-music 'ContextSpeccedMusic 'context-type 'Staff
+        'element (make-music 'SequentialMusic
+          'elements (list
+            (make-music 'PropertySet 'symbol 'clefGlyph 'value "clefs.G")
+            (make-music 'PropertySet 'symbol 'middleCClefPosition 'value -6)
+            (make-music 'PropertySet 'symbol 'clefPosition 'value -2)
+            (make-music 'PropertySet 'symbol 'clefTransposition 'value 0)
+            (make-music 'PropertySet 'symbol 'clefTranspositionStyle 'value 'default)
+            (make-music 'ApplyContext 'procedure ly:set-middle-C!))))
+      (make-music 'TimeSignatureMusic 'beat-structure '() 'denominator 4 'numerator 4)
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 0))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 1))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 2))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 3))
+      (make-music 'BarCheck)
+      (make-music 'NoteEvent 'duration (ly:make-duration 1) 'pitch (ly:make-pitch 0 4))
+      (make-music 'NoteEvent 'duration (ly:make-duration 1) 'pitch (ly:make-pitch 0 4))
+      (make-music 'BarCheck)
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 5))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 5))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 5))
+      (make-music 'NoteEvent 'duration (ly:make-duration 2) 'pitch (ly:make-pitch 0 5))
+      (make-music 'BarCheck)
+      (make-music 'NoteEvent 'duration (ly:make-duration 0) 'pitch (ly:make-pitch 0 4))
+      (make-music 'BarEvent 'bar-type "|."))))

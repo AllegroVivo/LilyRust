@@ -1,0 +1,6 @@
+# The translators LilyRust has, in each kind of context, in the order LilyPond calls
+# them. regen.py makes LilyPond use only these for the .grobs.txt files, and the grob
+# tests check that Layout::default() has exactly these.
+Score: Paper_column_engraver Timing_translator
+Staff:
+Voice:

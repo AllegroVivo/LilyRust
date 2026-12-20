@@ -176,17 +176,18 @@ fn relative_takes_a_start_pitch() {
 }
 
 #[test]
-fn a_pitch_with_a_duration_is_music_not_a_start_pitch() {
-    // As in LilyPond, `c'4` is the music argument, and `{ d }` comes after the call.
+fn a_duration_after_the_start_pitch_is_the_music() {
+    // As in LilyPond, `c'` is the start pitch, the lone `4` is the music, and `{ d }` comes
+    // after the call.
     insta::assert_snapshot!(check("\\relative c'4 { d }"), @r#"
     File @0..19
       Call @0..13
         EscapedWord @0..9 "\\relative" -> Function
         Whitespace @9..10 " "
-        Note @10..13
-          Pitch @10..12
-            Word @10..11 "c" -> NoteName(0, 0/1)
-            Quote @11..12 "'"
+        Pitch @10..12
+          Word @10..11 "c" -> NoteName(0, 0/1)
+          Quote @11..12 "'"
+        Note @12..13
           Duration @12..13
             Unsigned @12..13 "4"
       Whitespace @13..14 " "

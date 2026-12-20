@@ -1,0 +1,62 @@
+use super::{ContextId, Translation, Translator};
+use crate::{Moment, Rational, Symbol, Value};
+
+pub(super) struct Timing {
+    last: Moment,
+}
+
+impl Timing {
+    pub(super) fn new() -> Timing {
+        Timing { last: Moment::ZERO }
+    }
+}
+
+impl Translator for Timing {
+    fn initialize(&mut self, cx: &mut Translation, context: ContextId) {
+        let length = measure_length(cx.get(context, Symbol::new("timeSignatureFraction")));
+        cx.set(context, Symbol::new("measureLength"), Value::Moment(length));
+        cx.set(context, Symbol::new("measurePosition"), Value::Moment(Moment::ZERO));
+        cx.set(context, Symbol::new("currentBarNumber"), Value::Exact(Rational::ONE));
+    }
+
+    fn start_timestep(&mut self, cx: &mut Translation, context: ContextId) {
+        let mut position = moment(cx, context, "measurePosition") + (cx.now() - self.last);
+        let length = moment(cx, context, "measureLength");
+        let mut bar = match cx.get(context, Symbol::new("currentBarNumber")) {
+            Some(&Value::Exact(bar)) => bar,
+            _ => panic!("currentBarNumber is a number"),
+        };
+        while position >= length {
+            position = position - length;
+            bar = bar + Rational::ONE;
+        }
+        self.last = cx.now();
+        cx.set(context, Symbol::new("measurePosition"), Value::Moment(position));
+        cx.set(context, Symbol::new("currentBarNumber"), Value::Exact(bar));
+    }
+
+    fn stop_timestep(&mut self, cx: &mut Translation, context: ContextId) {
+        let left = moment(cx, context, "measureLength") - moment(cx, context, "measurePosition");
+        cx.add_moment(cx.now() + left);
+    }
+}
+
+/// How long a measure of a time signature such as `(3 . 4)` is.
+pub(super) fn measure_length(fraction: Option<&Value>) -> Moment {
+    let Some(Value::Pair(pair)) = fraction else {
+        panic!("timeSignatureFraction is a pair");
+    };
+    match &**pair {
+        (Value::Exact(numerator), Value::Exact(denominator)) => {
+            Moment::new(*numerator / *denominator)
+        },
+        _ => panic!("timeSignatureFraction is a pair of numbers"),
+    }
+}
+
+fn moment(cx: &Translation, context: ContextId, key: &str) -> Moment {
+    match cx.get(context, Symbol::new(key)) {
+        Some(&Value::Moment(moment)) => moment,
+        _ => panic!("{key} is a moment"),
+    }
+}

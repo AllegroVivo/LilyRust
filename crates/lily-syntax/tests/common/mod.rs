@@ -91,6 +91,7 @@ pub const PROBLEMS: &[&str] = &[
     "{ \\bar 4 }",
     "\\relative \"x\"",
     "\\relative foo",
+    "{ \\relative c'4' { d } }",
     "{ \\time \"x\" c4 }",
     "{ \\time 4 c4 }",
     "{ \\time 2,2 }",

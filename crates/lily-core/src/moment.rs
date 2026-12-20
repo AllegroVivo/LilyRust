@@ -18,6 +18,10 @@ impl Moment {
     pub fn main(self) -> Rational {
         self.main
     }
+
+    pub fn checked_add(self, rhs: Moment) -> Option<Moment> {
+        Some(Moment::new(self.main.checked_add(rhs.main)?))
+    }
 }
 
 impl Add for Moment {

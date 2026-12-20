@@ -91,6 +91,8 @@ r4
   1:11: error: wrong type for argument 2.  Expecting music, found "x"
 \relative foo
   1:11: error: wrong type for argument 2.  Expecting music, found "foo"
+{ \relative c'4' { d } }
+  1:16: error: syntax error, unexpected '\''
 { \time "x" c4 }
   1:9: error: wrong type for argument 2.  Expecting fraction, as pair, found "x"
 { \time 4 c4 }

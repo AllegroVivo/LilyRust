@@ -7,3 +7,6 @@ publish.workspace = true
 [dependencies]
 lily-syntax.workspace = true
 lily-font.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

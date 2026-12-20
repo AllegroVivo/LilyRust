@@ -318,24 +318,12 @@ impl Parser<'_> {
             return !param.optional;
         }
         match param.ty {
-            ParamType::Pitch => {
-                token.kind == TokenKind::Word
-                && self.is_note_name(token) && !self.pitch_has_duration()
-            },
+            ParamType::Pitch => token.kind == TokenKind::Word && self.is_note_name(token),
             ParamType::Music => self.is_music(token),
             ParamType::String => self.is_string(token),
             ParamType::Fraction => token.kind == TokenKind::Fraction,
             ParamType::NumbersList => token.kind == TokenKind::Unsigned,
         }
-    }
-
-    /// Whether the note name next is followed by a duration, after its octave marks.
-    fn pitch_has_duration(&mut self) -> bool {
-        let mut n = 1;
-        while matches!(self.nth(n).map(|t| t.kind), Some(TokenKind::Quote | TokenKind::Comma)) {
-            n += 1;
-        }
-        self.nth(n).is_some_and(|token| self.is_duration(token))
     }
 
     /// Whether `token` starts music that can be an argument.
