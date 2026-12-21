@@ -83,8 +83,8 @@ fn value_sexp(value: &Value) -> Sexp {
         },
         Value::Music(music) => music_sexp(music),
         Value::Procedure(procedure) => atom(procedure.name()),
-        Value::Vector(_) | Value::Grob(_) | Value::Markup(_) => {
-            panic!("the music we lower holds no vectors, grobs or markup")
+        Value::Vector(_) | Value::Grob(_) | Value::Markup(_) | Value::Stencil(_) => {
+            panic!("the music we lower holds no vectors, grobs, markup or stencils")
         },
     }
 }

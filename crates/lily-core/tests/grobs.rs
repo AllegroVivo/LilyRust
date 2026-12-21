@@ -14,7 +14,7 @@ use std::sync::Arc;
 
 use common::{lower_text, translate_text};
 use lily_core::{
-    Axis, ContextId, GrobId, GrobKind, Grobs, Layout, Markup, Moment, Object, Procedure, Side,
+    Axis, ContextId, GrobId, GrobKind, Grobs, Layout, Markup, Moment, Object, Side,
     Source, Symbol, Translation, Translator, Value, event_classes, translate,
 };
 use lily_syntax::{Diagnostics, SourceFile, SourceMap};
@@ -334,13 +334,14 @@ fn seen(text: &str, acknowledges: &'static [&'static str]) -> (Vec<GrobId>, Grob
 #[test]
 fn dot_offsets() {
     let (dots, grobs) = seen("{ c'4. r4. }", &["dots-interface"]);
-    let positioning = Value::Procedure(Procedure::XParentPositioning);
     let mut out = String::new();
     for dots in dots {
         let head = grobs.parent(dots, Axis::Y).expect("a head");
         write!(out, "{}:", grobs.def(head).name).unwrap();
         for key in ["X-offset", "Y-offset"] {
-            if grobs.get(dots, Symbol::new(key)) == Some(&positioning) {
+            if let Some(Value::Procedure(procedure)) = grobs.get(dots, Symbol::new(key))
+                && procedure.name() == "ly:grob::x-parent-positioning"
+            {
                 write!(out, " {key}").unwrap();
             }
         }

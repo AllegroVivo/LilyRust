@@ -4,7 +4,8 @@ mod relative;
 use lily_syntax::ast::{self, Argument, AstNode, Item};
 use lily_syntax::{Diagnostics, Parse, Span};
 
-use crate::{Duration, Music, Pitch, Procedure, Rational, Symbol, Value};
+use crate::translate::SET_MIDDLE_C;
+use crate::{Duration, Music, Pitch, Rational, Symbol, Value};
 
 pub fn lower(parse: &Parse, diagnostics: &mut Diagnostics) -> Vec<Music> {
     let file = ast::File::cast(parse.root().clone()).expect("the root is a File");
@@ -146,7 +147,7 @@ impl Lowering<'_> {
             set("clefPosition", exact(clef.position)),
             set("clefTransposition", exact(clef.transposition)),
             set("clefTranspositionStyle", symbol(clef.style)),
-            make("ApplyContext", origin, [("procedure", Value::Procedure(Procedure::SetMiddleC))]),
+            make("ApplyContext", origin, [("procedure", Value::Procedure(&SET_MIDDLE_C))]),
         ];
         let settings = make("SequentialMusic", origin, [("elements", list(settings))]);
         Some(make("ContextSpeccedMusic", origin, [

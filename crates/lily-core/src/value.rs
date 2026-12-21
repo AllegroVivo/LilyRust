@@ -1,6 +1,10 @@
+use std::fmt;
 use std::rc::Rc;
 
-use crate::{Duration, GrobId, Markup, Moment, Music, Pitch, Rational, Symbol};
+use crate::{
+    ContextId, Duration, GrobId, Interval, Markup, Moment, Music, Pitch, Rational, Stencil, Symbol,
+    Translation, Typesetter,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -16,13 +20,13 @@ pub enum Value {
     Duration(Duration),
     Moment(Moment),
     Music(Music),
-    Procedure(Procedure),
+    Procedure(&'static Procedure),
     Grob(GrobId),
     Markup(Markup),
+    Stencil(Rc<Stencil>),
 }
 
 impl Value {
-    /// A copy that shares no music with `self`.
     pub(crate) fn deep_copy(&self) -> Value {
         match self {
             Value::Music(music) => Value::Music(music.deep_copy()),
@@ -32,23 +36,78 @@ impl Value {
             other => other.clone(),
         }
     }
+
+    pub(crate) fn pair(car: Value, cdr: Value) -> Value {
+        Value::Pair(Rc::new((car, cdr)))
+    }
+
+    pub fn number(&self) -> Option<f64> {
+        match self {
+            Value::Exact(n) => Some(n.num() as f64 / n.den() as f64),
+            Value::Inexact(x) => Some(*x),
+            _ => None,
+        }
+    }
+
+    pub fn interval(&self) -> Option<Interval> {
+        let Value::Pair(pair) = self else {
+            return None;
+        };
+        Some(Interval::new(pair.0.number()?, pair.1.number()?))
+    }
+}
+
+impl From<Interval> for Value {
+    fn from(extent: Interval) -> Value {
+        Value::pair(Value::Inexact(extent.start), Value::Inexact(extent.end))
+    }
+}
+
+impl From<Stencil> for Value {
+    fn from(stencil: Stencil) -> Value {
+        Value::Stencil(Rc::new(stencil))
+    }
 }
 
 /// A procedure built into LilyRust.
-#[derive(Copy, Clone, Debug, Eq, PartialEq)]
-pub enum Procedure {
-    SetMiddleC,
-    XParentPositioning,
-    YParentPositioning,
+pub struct Procedure {
+    name: &'static str,
+    pub(crate) call: Call,
+}
+
+pub(crate) enum Call {
+    /// Works on a context while it translates
+    Context(fn(&mut Translation, ContextId)),
+    /// Works out a grob's property during layout.
+    Grob(fn(&mut Typesetter<'_>, GrobId) -> Value),
 }
 
 impl Procedure {
-    pub fn name(self) -> &'static str {
-        match self {
-            Procedure::SetMiddleC => "ly:set-middle-C!",
-            Procedure::XParentPositioning => "ly:grob::x-parent-positioning",
-            Procedure::YParentPositioning => "ly:grob::y-parent-positioning",
-        }
+    pub(crate) const fn context(name: &'static str, call: fn(&mut Translation, ContextId)) -> Self {
+        Procedure { name, call: Call::Context(call) }
+    }
+
+    pub(crate) const fn grob(
+        name: &'static str,
+        call: fn(&mut Typesetter<'_>, GrobId) -> Value
+    ) -> Self {
+        Procedure { name, call: Call::Grob(call) }
+    }
+
+    pub fn name(&self) -> &'static str {
+        self.name
+    }
+}
+
+impl PartialEq for Procedure {
+    fn eq(&self, other: &Procedure) -> bool {
+        self.name == other.name
+    }
+}
+
+impl fmt::Debug for Procedure {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "#<procedure {}>", self.name)
     }
 }
 

@@ -1,0 +1,54 @@
+use lily_font::{BBox, EngravingDefaults, Font, Point};
+
+/// What layout needs from a music font.
+pub trait Metrics {
+    /// `glyph`'s box, or `None` if the font hasn't got it.
+    fn bbox(&self, glyph: &str) -> Option<BBox>;
+
+    /// Where `glyph`'s `anchor` is, such as `stemUpSE`, if the font gives one.
+    fn anchor(&self, glyph: &str, anchor: &str) -> Option<Point>;
+
+    fn engraving_defaults(&self) -> &EngravingDefaults;
+}
+
+impl Metrics for Font {
+    fn bbox(&self, glyph: &str) -> Option<BBox> {
+        self.glyph(glyph)?.bbox
+    }
+
+    fn anchor(&self, glyph: &str, anchor: &str) -> Option<Point> {
+        self.glyph(glyph)?.anchor(anchor)
+    }
+
+    fn engraving_defaults(&self) -> &EngravingDefaults {
+        Font::engraving_defaults(self)
+    }
+}
+
+/// The SMuFL name of the glyph that LilyPond's font calls `lilypond
+pub fn smufl_name(lilypond: &str) -> Option<&'static str> {
+    GLYPH_NAMES.iter().find(|&&(name, _)| name == lilypond).map(|&(_, smufl)| smufl)
+}
+
+const GLYPH_NAMES: &[(&str, &str)] = &[
+    ("clefs.G", "gClef"),
+    ("dots.dot", "augmentationDot"),
+    ("noteheads.s0", "noteheadWhole"),
+    ("noteheads.s1", "noteheadHalf"),
+    ("noteheads.s2", "noteheadBlack"),
+    ("rests.0", "restWhole"),
+    ("rests.1", "restHalf"),
+    ("rests.2", "restQuarter"),
+    ("timesig.C22", "timeSigCutCommon"),
+    ("timesig.C44", "timeSigCommon"),
+    ("zero", "timeSig0"),
+    ("one", "timeSig1"),
+    ("two", "timeSig2"),
+    ("three", "timeSig3"),
+    ("four", "timeSig4"),
+    ("five", "timeSig5"),
+    ("six", "timeSig6"),
+    ("seven", "timeSig7"),
+    ("eight", "timeSig8"),
+    ("nine", "timeSig9"),
+];

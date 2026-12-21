@@ -1,5 +1,6 @@
 use super::{ContextId, Source, Translation, Translator};
-use crate::{Axis, GrobId, Procedure, Symbol, Value};
+use crate::layout::X_PARENT_POSITIONING;
+use crate::{Axis, GrobId, Symbol, Value};
 
 #[derive(Default)]
 pub(super) struct BreakAlignments {
@@ -67,7 +68,7 @@ impl BreakAlignments {
                 let group = cx.make_item("BreakAlignGroup", Some(Value::Grob(item)));
                 let grobs = cx.grobs_mut();
                 grobs.set(group, Symbol::new("break-align-symbol"), Value::Symbol(symbol));
-                let positioning = Value::Procedure(Procedure::XParentPositioning);
+                let positioning = Value::Procedure(&X_PARENT_POSITIONING);
                 grobs.set(group, Symbol::new("X-offset"), positioning);
                 grobs.add_element(alignment, group, &[Axis::X, Axis::Y]);
                 self.groups.push((symbol, group));

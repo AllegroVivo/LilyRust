@@ -67,6 +67,10 @@ impl Diagnostics {
         self.list.push(Diagnostic { severity, span: Some(span), message });
     }
 
+    pub fn push_unplaced(&mut self, severity: Severity, message: String) {
+        self.list.push(Diagnostic { severity, span: None, message })
+    }
+
     pub fn has_errors(&self) -> bool {
         self.list.iter().any(|d| d.severity == Severity::Error)
     }

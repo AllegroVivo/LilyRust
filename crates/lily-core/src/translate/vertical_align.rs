@@ -1,5 +1,6 @@
 use super::{ContextId, Source, Translation, Translator};
-use crate::{Axis, GrobId, GrobKind, Procedure, Symbol, Value};
+use crate::layout::Y_PARENT_POSITIONING;
+use crate::{Axis, GrobId, GrobKind, Symbol, Value};
 
 /// Stacks the staves' axis groups in a VerticalAlignment
 #[derive(Default)]
@@ -39,7 +40,7 @@ impl Translator for VerticalAlignments {
         let alignment = self.alignment();
         let grobs = cx.grobs_mut();
         grobs.add_element(alignment, group, &[Axis::Y]);
-        let positioning = Value::Procedure(Procedure::YParentPositioning);
+        let positioning = Value::Procedure(&Y_PARENT_POSITIONING);
         grobs.set(group, Symbol::new("Y-offset"), positioning);
     }
 

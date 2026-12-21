@@ -1,6 +1,8 @@
 mod defs;
 
-use crate::{Music, PropertyMap, Symbol, Value};
+use std::rc::Rc;
+
+use crate::{Music, Procedure, PropertyMap, Symbol, Value};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub struct GrobId(usize);
@@ -34,16 +36,38 @@ pub struct GrobDef {
 #[derive(Copy, Clone, Debug)]
 pub enum Literal {
     Bool(bool),
+    Number(f64),
     String(&'static str),
     Symbol(&'static str),
+    Pair(f64, f64),
+    Procedure(&'static Procedure),
+    Visibility([bool; 3]),
+    SpaceAlist(&'static [(&'static str, &'static str, f64)]),
+    Orders([&'static [&'static str]; 3]),
+    Details(&'static [(&'static str, &'static [f64])]),
 }
 
 impl Literal {
     fn value(self) -> Value {
+        let symbol = |name| Value::Symbol(Symbol::new(name));
+        let list = |items: Rc<[Value]>| Value::List(items);
         match self {
             Literal::Bool(b) => Value::Bool(b),
+            Literal::Number(x) => Value::Inexact(x),
             Literal::String(s) => Value::String(s.into()),
-            Literal::Symbol(name) => Value::Symbol(Symbol::new(name)),
+            Literal::Symbol(name) => symbol(name),
+            Literal::Pair(a, b) => Value::pair(Value::Inexact(a), Value::Inexact(b)),
+            Literal::Procedure(procedure) => Value::Procedure(procedure),
+            Literal::Visibility(visible) => Value::Vector(visible.map(Value::Bool).into()),
+            Literal::SpaceAlist(entries) => list(entries.iter().map(|&(next, style, distance)| {
+                Value::pair(symbol(next), Value::pair(symbol(style), Value::Inexact(distance)))
+            }).collect()),
+            Literal::Orders(orders) => Value::Vector(orders.iter().map(|order| {
+                list(order.iter().map(|&name| symbol(name)).collect())
+            }).collect()),
+            Literal::Details(details) => list(details.iter().map(|&(key, numbers)| {
+                Value::pair(symbol(key), list(numbers.iter().map(|&x| Value::Inexact(x)).collect()))
+            }).collect()),
         }
     }
 }
@@ -61,6 +85,8 @@ struct Grob {
     defaults: PropertyMap,
     properties: PropertyMap,
     objects: Vec<(Symbol, Object)>,
+    dead: bool,
+    translation: [f64; 2],
 }
 
 #[derive(Default)]
@@ -79,8 +105,14 @@ impl Grobs {
         }
         let (properties, objects) = (PropertyMap::default(), Vec::new());
         let (parents, bounds) = ([None; 2], [None; 2]);
-        self.grobs.push(Grob { def, parents, bounds, defaults, properties, objects });
+        let (dead, translation) = (false, [0.0; 2]);
+        let grob = Grob { def, parents, bounds, defaults, properties, objects, dead, translation };
+        self.grobs.push(grob);
         GrobId(self.grobs.len() - 1)
+    }
+
+    pub fn ids(&self) -> impl Iterator<Item = GrobId> + use<> {
+        (0..self.grobs.len()).map(GrobId)
     }
 
     pub fn def(&self, grob: GrobId) -> &'static GrobDef {
@@ -175,6 +207,18 @@ impl Grobs {
             Some(_) => panic!("{} holds one grob", key.name()),
             None => objects.push((key, Object::Array(vec![target]))),
         }
+    }
+
+    pub fn is_dead(&self, grob: GrobId) -> bool {
+        self.grobs[grob.0].dead
+    }
+
+    pub(crate) fn kill(&mut self, grob: GrobId) {
+         self.grobs[grob.0].dead = true;
+    }
+
+    pub fn translation(&self, grob: GrobId, axis: Axis) -> f64 {
+        self.grobs[grob.0].translation[axis as usize]
     }
 
     /// Adds `element` to the elements of `group`.

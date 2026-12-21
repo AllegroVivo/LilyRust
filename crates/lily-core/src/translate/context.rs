@@ -3,6 +3,7 @@ use std::iter;
 use std::mem;
 use std::rc::Rc;
 
+use lily_font::Font;
 use lily_syntax::{Diagnostics, Span};
 
 use super::axis_group::AxisGroups;
@@ -30,7 +31,7 @@ use super::timing::Timing;
 use super::vertical_align::VerticalAlignments;
 use super::{Translator, event_classes};
 use crate::{
-    Axis, GrobId, GrobKind, Grobs, Moment, Music, PropertyMap, Rational, Side, Symbol, Value,
+    Axis, GrobId, GrobKind, Grobs, Metrics, Moment, Music, PropertyMap, Rational, Side, Symbol, Value,
 };
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
@@ -60,6 +61,8 @@ type MakeTranslator = Box<dyn Fn() -> Box<dyn Translator>>;
 pub struct Layout {
     contexts: Vec<ContextDef>,
     translators: Vec<(Symbol, MakeTranslator)>,
+    /// The music font's metrics, Bravura's unless set.
+    metrics: &'static dyn Metrics,
 }
 
 impl Layout {
@@ -77,6 +80,14 @@ impl Layout {
         make: impl Fn() -> Box<dyn Translator> + 'static,
     ) {
         self.translators.push((name, Box::new(make)))
+    }
+
+    pub fn metrics(&self) -> &'static dyn Metrics {
+        self.metrics
+    }
+
+    pub fn set_metrics(&mut self, metrics: &'static dyn Metrics) {
+        self.metrics = metrics
     }
 
     fn make_translator(&self, name: Symbol) -> Box<dyn Translator> {
@@ -148,6 +159,7 @@ impl Default for Layout {
                 def("Voice", None, voice, PropertyMap::default()),
             ],
             translators: Vec::new(),
+            metrics: Font::bravura(),
         };
         layout.add_translator(Symbol::new("Paper_column_engraver"), || {
             Box::new(PaperColumns::default())

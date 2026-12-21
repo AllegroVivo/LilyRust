@@ -2,6 +2,7 @@
 
 mod duration;
 mod grob;
+mod layout;
 mod lower;
 mod markup;
 mod moment;
@@ -14,6 +15,7 @@ mod value;
 
 pub use duration::Duration;
 pub use grob::{Axis, GrobDef, GrobId, GrobKind, Grobs, Literal, Object, Side};
+pub use layout::{Interval, Metrics, Part, Stencil, Typesetter, smufl_name};
 pub use lower::lower;
 pub use markup::Markup;
 pub use moment::Moment;

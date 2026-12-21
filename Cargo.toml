@@ -13,3 +13,4 @@ lily-core = { path = "crates/lily-core" }
 lily-font = { path = "crates/lily-font" }
 lily-svg = { path = "crates/lily-svg" }
 insta = "1.49.0"
+ttf-parser = { version = "0.25.1", default-features = false, features = ["std"] }

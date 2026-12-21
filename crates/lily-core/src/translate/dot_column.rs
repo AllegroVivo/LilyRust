@@ -1,5 +1,6 @@
 use super::{ContextId, Source, Translation, Translator};
-use crate::{Axis, GrobId, Object, Procedure, Symbol, Value};
+use crate::layout::X_PARENT_POSITIONING;
+use crate::{Axis, GrobId, Object, Symbol, Value};
 
 /// Puts the dots of each timestep's note heads and rests in a column
 #[derive(Default)]
@@ -28,7 +29,7 @@ impl Translator for DotColumns {
         grobs.add_element(column, dots, &[Axis::X]);
         grobs.push_object(column, Symbol::new("dots"), dots);
         grobs.push_object(column, Symbol::new("side-support-elements"), head);
-        let positioning = Value::Procedure(Procedure::XParentPositioning);
+        let positioning = Value::Procedure(&X_PARENT_POSITIONING);
         if !grobs.has_interface(head, "rest-interface") {
             grobs.set(dots, Symbol::new("X-offset"), positioning.clone());
         }

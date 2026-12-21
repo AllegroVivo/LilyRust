@@ -2,7 +2,7 @@
 
 use std::rc::Rc;
 
-use lily_core::{Duration, Moment, Music, Pitch, Procedure, Rational, Symbol, Value};
+use lily_core::{Duration, Moment, Music, Pitch, Rational, Symbol, Value};
 use lily_syntax::{SourceMap, Span};
 
 fn sym(name: &str) -> Symbol {
@@ -180,9 +180,4 @@ fn length() {
     let primes = elements([tiny(4294967291), tiny(4294967279)]);
     let too_long = with("SequentialMusic", "elements", primes);
     assert_eq!(too_long.length(), None);
-}
-
-#[test]
-fn procedures_have_their_scheme_names() {
-    assert_eq!(Procedure::SetMiddleC.name(), "ly:set-middle-C!");
 }

@@ -27,6 +27,7 @@ mod vertical_align;
 use lily_syntax::Diagnostics;
 
 pub use context::{ContextDef, ContextId, Layout, Source, Translation};
+pub(crate) use iterator::SET_MIDDLE_C;
 
 use crate::{GrobId, Grobs, Moment, Music, Pitch, Symbol, Value};
 

@@ -2,6 +2,7 @@ use std::rc::Rc;
 
 use super::timing::measure_length;
 use super::{ContextId, Translation};
+use crate::value::Call;
 use crate::{Moment, Music, Procedure, Rational, Symbol, Value};
 
 pub(super) trait MusicIterator {
@@ -254,10 +255,12 @@ fn set_property(music: &Music, cx: &mut Translation, outlet: ContextId) {
 }
 
 fn apply_context(music: &Music, cx: &mut Translation, outlet: ContextId) {
-    if let Some(Value::Procedure(Procedure::SetMiddleC)) = music.get(Symbol::new("procedure")) {
-        set_middle_c(cx, outlet);
+    if let Some(Value::Procedure(&Procedure { call: Call::Context(call), .. })) = music.get(Symbol::new("procedure")) {
+        call(cx, outlet);
     }
 }
+
+pub(crate) static SET_MIDDLE_C: Procedure = Procedure::context("ly:set-middle-C!", set_middle_c);
 
 fn set_middle_c(cx: &mut Translation, context: ContextId) {
     let position = |key| match cx.get(context, Symbol::new(key)) {
