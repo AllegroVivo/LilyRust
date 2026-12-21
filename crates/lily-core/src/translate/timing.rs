@@ -1,5 +1,5 @@
 use super::{ContextId, Translation, Translator};
-use crate::{Moment, Rational, Symbol, Value};
+use crate::{Moment, Music, Rational, Symbol, Value};
 
 pub(super) struct Timing {
     last: Moment,
@@ -12,6 +12,16 @@ impl Timing {
 }
 
 impl Translator for Timing {
+    fn listens_to(&self) -> &'static [&'static str] {
+        &["bar-event"]
+    }
+
+    fn listen(&mut self, cx: &mut Translation, context: ContextId, event: &Music, _: &'static str) {
+        if let Some(bar) = event.get(Symbol::new("bar-type")) {
+            cx.set(context, Symbol::new("whichBar"), bar);
+        }
+    }
+
     fn initialize(&mut self, cx: &mut Translation, context: ContextId) {
         let length = measure_length(cx.get(context, Symbol::new("timeSignatureFraction")));
         cx.set(context, Symbol::new("measureLength"), Value::Moment(length));
@@ -19,6 +29,7 @@ impl Translator for Timing {
         cx.set(context, Symbol::new("currentBarNumber"), Value::Exact(Rational::ONE));
     }
 
+    /// A `\bar` lasts one timestep.
     fn start_timestep(&mut self, cx: &mut Translation, context: ContextId) {
         let mut position = moment(cx, context, "measurePosition") + (cx.now() - self.last);
         let length = moment(cx, context, "measureLength");
@@ -33,9 +44,15 @@ impl Translator for Timing {
         self.last = cx.now();
         cx.set(context, Symbol::new("measurePosition"), Value::Moment(position));
         cx.set(context, Symbol::new("currentBarNumber"), Value::Exact(bar));
+        cx.unset(context, Symbol::new("whichBar"));
+        if position == Moment::ZERO {
+            cx.set(context, Symbol::new("measureStartNow"), Value::Bool(true));
+        }
     }
 
+    /// Only the translators in this context and below see `measureStartNow`.
     fn stop_timestep(&mut self, cx: &mut Translation, context: ContextId) {
+        cx.unset(context, Symbol::new("measureStartNow"));
         let left = moment(cx, context, "measureLength") - moment(cx, context, "measurePosition");
         cx.add_moment(cx.now() + left);
     }

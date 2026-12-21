@@ -38,11 +38,21 @@ const TRACES: &[(&str, &str, &str)] = &[
     trace!("clefs"),
     trace!("contexts"),
     trace!("lone-durations"),
+    trace!("note-columns"),
+    trace!("dot-columns"),
+    trace!("break-points"),
 ];
 
 /// The properties `trace.ily` prints, for each kind of context.
 const PROPERTIES: &[(&str, &[&str])] = &[
-    ("Score", &["measurePosition", "measureLength", "currentBarNumber", "timeSignatureFraction"]),
+    ("Score", &[
+        "measurePosition",
+        "measureLength",
+        "currentBarNumber",
+        "timeSignatureFraction",
+        "whichBar",
+        "measureStartNow",
+    ]),
     ("Staff", &[
         "clefGlyph",
         "clefPosition",
@@ -51,6 +61,8 @@ const PROPERTIES: &[(&str, &[&str])] = &[
         "middleCPosition",
         "clefTransposition",
         "clefTranspositionStyle",
+        "hasAxisGroup",
+        "hasStaffSpacing",
     ]),
 ];
 
@@ -133,6 +145,7 @@ impl Translator for Trace {
 /// `value` as Scheme's `write` prints it, as far as the trace needs.
 fn write(value: &Value) -> String {
     match value {
+        Value::Bool(b) => if *b { "#t" } else { "#f" }.to_string(),
         Value::Exact(n) => format!("{n:?}"),
         Value::String(s) => format!("{s:?}"),
         Value::Symbol(s) => s.name().to_string(),

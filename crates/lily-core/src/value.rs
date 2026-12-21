@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use crate::{Duration, GrobId, Moment, Music, Pitch, Rational, Symbol};
+use crate::{Duration, GrobId, Markup, Moment, Music, Pitch, Rational, Symbol};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -10,6 +10,7 @@ pub enum Value {
     String(Rc<str>),
     Symbol(Symbol),
     List(Rc<[Value]>),
+    Vector(Rc<[Value]>),
     Pair(Rc<(Value, Value)>),
     Pitch(Pitch),
     Duration(Duration),
@@ -17,6 +18,7 @@ pub enum Value {
     Music(Music),
     Procedure(Procedure),
     Grob(GrobId),
+    Markup(Markup),
 }
 
 impl Value {
@@ -25,6 +27,7 @@ impl Value {
         match self {
             Value::Music(music) => Value::Music(music.deep_copy()),
             Value::List(items) => Value::List(items.iter().map(Value::deep_copy).collect()),
+            Value::Vector(items) => Value::Vector(items.iter().map(Value::deep_copy).collect()),
             Value::Pair(pair) => Value::Pair(Rc::new((pair.0.deep_copy(), pair.1.deep_copy()))),
             other => other.clone(),
         }
@@ -35,12 +38,16 @@ impl Value {
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub enum Procedure {
     SetMiddleC,
+    XParentPositioning,
+    YParentPositioning,
 }
 
 impl Procedure {
     pub fn name(self) -> &'static str {
         match self {
             Procedure::SetMiddleC => "ly:set-middle-C!",
+            Procedure::XParentPositioning => "ly:grob::x-parent-positioning",
+            Procedure::YParentPositioning => "ly:grob::y-parent-positioning",
         }
     }
 }
@@ -60,6 +67,10 @@ impl PropertyMap {
             Some(entry) => entry.1 = value,
             None => self.entries.push((key, value)),
         }
+    }
+
+    pub fn remove(&mut self, key: Symbol) {
+        self.entries.retain(|(k, _)| *k != key);
     }
 
     pub fn iter(&self) -> impl Iterator<Item = (Symbol, &Value)> {

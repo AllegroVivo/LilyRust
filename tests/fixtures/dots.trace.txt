@@ -8,6 +8,8 @@
 0 Staff#2 clefPosition = -2
 0 Staff#2 middleCClefPosition = -6
 0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
 0 Score#1 measurePosition = (moment "0")
 0 Score#1 measureLength = (moment "1")
 0 Score#1 currentBarNumber = 1
@@ -15,15 +17,18 @@
 3/4 Score#1 hears note-event (ly:make-pitch 0 6)
 3/4 Staff#2 hears note-event (ly:make-pitch 0 6)
 3/4 Voice#3 hears note-event (ly:make-pitch 0 6)
+3/4 Staff#2 hasStaffSpacing = unset
 3/4 Score#1 measurePosition = (moment "3/4")
 1 Score#1 hears note-event (ly:make-pitch 0 5)
 1 Staff#2 hears note-event (ly:make-pitch 0 5)
 1 Voice#3 hears note-event (ly:make-pitch 0 5)
+1 Staff#2 hasStaffSpacing = #t
 1 Score#1 measurePosition = (moment "0")
 1 Score#1 currentBarNumber = 2
 11/8 Score#1 hears note-event (ly:make-pitch 0 4)
 11/8 Staff#2 hears note-event (ly:make-pitch 0 4)
 11/8 Voice#3 hears note-event (ly:make-pitch 0 4)
+11/8 Staff#2 hasStaffSpacing = unset
 11/8 Score#1 measurePosition = (moment "3/8")
 7/4 Score#1 hears note-event (ly:make-pitch 0 3)
 7/4 Staff#2 hears note-event (ly:make-pitch 0 3)
@@ -32,9 +37,11 @@
 2 Score#1 hears note-event (ly:make-pitch 0 2)
 2 Staff#2 hears note-event (ly:make-pitch 0 2)
 2 Voice#3 hears note-event (ly:make-pitch 0 2)
+2 Staff#2 hasStaffSpacing = #t
 2 Score#1 measurePosition = (moment "0")
 2 Score#1 currentBarNumber = 3
 3 Score#1 hears bar-event
 3 Staff#2 hears bar-event
 3 Voice#3 hears bar-event
 3 Score#1 currentBarNumber = 4
+3 Score#1 whichBar = "|."

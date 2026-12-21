@@ -1,7 +1,8 @@
-//! Grobs (D25, D27). Each fixture's `.grobs.txt` is what LilyPond 2.24.4 printed with
+//! Grobs (D25, D27-D31). Each fixture's `.grobs.txt` is what LilyPond 2.24.4 printed with
 //! `tools/oracle/grobs.ily`, keeping only the translators that `tools/oracle/translators.txt`
 //! names: each score's grobs, grouped by the moment each was made at, with its maker, its
-//! parents and what was set on it. The `Printer` translator here prints ours the same way.
+//! parents and what was set on it, other than to its default. The `Printer` translator
+//! here prints ours the same way.
 //! `python tools/oracle/regen.py` rewrites the `.grobs.txt` files.
 
 mod common;
@@ -9,13 +10,14 @@ mod common;
 use std::cell::RefCell;
 use std::fmt::Write;
 use std::rc::Rc;
+use std::sync::Arc;
 
 use common::{lower_text, translate_text};
 use lily_core::{
-    Axis, ContextId, GrobId, Layout, Moment, Side, Source, Symbol, Translation, Translator, Value,
-    translate,
+    Axis, ContextId, GrobId, GrobKind, Grobs, Layout, Markup, Moment, Object, Procedure, Side,
+    Source, Symbol, Translation, Translator, Value, event_classes, translate,
 };
-use lily_syntax::Diagnostics;
+use lily_syntax::{Diagnostics, SourceFile, SourceMap};
 
 macro_rules! grobs {
     ($name:literal) => {
@@ -38,36 +40,95 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("clefs"),
     grobs!("contexts"),
     grobs!("lone-durations"),
+    grobs!("note-columns"),
+    grobs!("dot-columns"),
+    grobs!("break-points"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");
 
-/// Prints what `grobs.ily` prints.
+/// What every `Printer` shares: the output so far, the number of each context, and the
+/// source, to say where events are.
+struct Log {
+    out: String,
+    count: usize,
+    numbers: Vec<(ContextId, usize)>,
+    file: Arc<SourceFile>,
+}
+
+impl Log {
+    fn name(&self, cx: &Translation, context: ContextId) -> String {
+        let kind = cx.name(context).name();
+        match self.numbers.iter().find(|(id, _)| *id == context) {
+            Some((_, number)) => format!("{kind}#{number}"),
+            None => kind.to_string(),
+        }
+    }
+}
+
+/// Prints what `grobs.ily` prints. Every Score, Staff and Voice has one, to number it,
+/// and the Score's prints.
 struct Printer {
-    out: Rc<RefCell<String>>,
+    log: Rc<RefCell<Log>>,
+    /// Whether it's the Score's.
+    score: bool,
     /// Each grob made in the score so far, the moment it was made at, and its maker.
     made: Vec<(GrobId, Moment, String)>,
 }
 
 impl Printer {
+    /// `grob` as `Name@moment`, then `#k` if it's the k-th of several made then.
     fn name(&self, cx: &Translation, grob: GrobId) -> String {
         let name = cx.grobs().def(grob).name;
-        match self.made.iter().find(|(id, ..)| *id == grob) {
-            Some((_, moment, _)) => format!("{name}@{:?}", moment.main()),
-            None => name.to_string(),
+        let Some(&(_, moment, _)) = self.made.iter().find(|(id, ..)| *id == grob) else {
+            return name.to_string();
+        };
+        let label = format!("{name}@{:?}", moment.main());
+        let same: Vec<GrobId> = self.made.iter()
+            .filter(|(id, when, _)| *when == moment && cx.grobs().def(*id).name == name)
+            .map(|(id, ..)| *id)
+            .collect();
+        match same.iter().position(|&id| id == grob) {
+            Some(index) if same.len() > 1 => format!("{label}#{}", index + 1),
+            _ => label,
         }
     }
 
     fn value(&self, cx: &Translation, value: &Value) -> String {
+        let list = |items: &[Value]| {
+            items.iter().map(|item| self.value(cx, item)).collect::<Vec<_>>().join(" ")
+        };
         match value {
+            Value::Bool(b) => (if *b { "#t" } else { "#f" }).into(),
             Value::Exact(n) => format!("{n:?}"),
+            Value::String(s) => format!("{s:?}"),
             Value::Symbol(s) => s.name().to_string(),
+            Value::List(items) => format!("({})", list(items)),
+            Value::Vector(items) => format!("#({})", list(items)),
             Value::Pair(pair) => {
                 format!("({} . {})", self.value(cx, &pair.0), self.value(cx, &pair.1))
             },
+            Value::Moment(moment) if *moment == Moment::INFINITY => "(moment \"+inf.0\")".into(),
             Value::Moment(moment) => format!("(moment \"{:?}\")", moment.main()),
             Value::Grob(grob) => self.name(cx, *grob),
+            Value::Procedure(procedure) => format!("#<procedure {} (_)>", procedure.name()),
+            Value::Music(event) => {
+                let origin = event.origin().expect("events have origins");
+                let at = self.log.borrow().file.line_col(origin.start);
+                format!("(event {} {}:{})", event_classes(event)[0], at.line, at.col)
+            },
+            Value::Markup(text) => format!("(markup {})", markup(text)),
             other => panic!("the printer doesn't print {other:?}"),
+        }
+    }
+
+    fn object(&self, cx: &Translation, object: &Object) -> String {
+        match object {
+            Object::Grob(grob) => self.name(cx, *grob),
+            Object::Array(grobs) => {
+                let names: Vec<String> = grobs.iter().map(|&grob| self.name(cx, grob)).collect();
+                format!("[{}]", names.join(" "))
+            },
         }
     }
 
@@ -79,18 +140,47 @@ impl Printer {
                 writeln!(out, "  {label} {}", self.name(cx, parent)).unwrap();
             }
         }
-        let mut properties: Vec<_> = grobs.properties(grob).collect();
-        properties.sort_by_key(|(key, _)| key.name());
-        for (key, value) in properties {
-            writeln!(out, "  {} {}", key.name(), self.value(cx, value)).unwrap();
+        if grobs.def(grob).kind == GrobKind::Spanner {
+            let bound = |side| self.name(cx, grobs.bound(grob, side).expect("a bound"));
+            writeln!(out, "  from {} to {}", bound(Side::Left), bound(Side::Right)).unwrap();
+        }
+        let defaults = grobs.defaults(grob);
+        let properties = grobs.properties(grob)
+            .filter(|&(key, value)| defaults.get(key) != Some(value))
+            .map(|(key, value)| (key, self.value(cx, value)));
+        let objects = grobs.objects(grob).map(|(key, object)| (key, self.object(cx, object)));
+        let mut set: Vec<_> = properties.chain(objects).collect();
+        set.sort_by_key(|(key, _)| key.name());
+        for (key, text) in set {
+            writeln!(out, "  {} {text}", key.name()).unwrap();
         }
         out
     }
 }
 
+/// `text` as the markup macro takes it, such as `#:vcenter "8"`.
+fn markup(text: &Markup) -> String {
+    match text {
+        Markup::Text(text) => format!("{text:?}"),
+        Markup::VCenter(text) => format!("#:vcenter {}", markup(text)),
+    }
+}
+
 impl Translator for Printer {
     fn acknowledges(&self) -> &'static [&'static str] {
-        &["grob-interface"]
+        if self.score { &["grob-interface"] } else { &[] }
+    }
+
+    fn initialize(&mut self, cx: &mut Translation, context: ContextId) {
+        let mut log = self.log.borrow_mut();
+        self.score = cx.name(context) == Symbol::new("Score");
+        // Each score is a new translation, whose context ids start again.
+        if self.score {
+            log.numbers.clear();
+        }
+        log.count += 1;
+        let number = log.count;
+        log.numbers.push((context, number));
     }
 
     fn acknowledge(
@@ -101,17 +191,20 @@ impl Translator for Printer {
         _: &str,
         source: Source,
     ) {
-        let maker = format!("{}/{}", cx.name(source.context).name(), source.translator.name());
+        let context = self.log.borrow().name(cx, source.context);
+        let maker = format!("{context}/{}", source.translator.name());
         self.made.push((grob, cx.now(), maker));
     }
 
     fn finalize(&mut self, cx: &mut Translation, context: ContextId) {
+        if !self.score {
+            return;
+        }
         let Some(&Value::Grob(system)) = cx.get(context, Symbol::new("rootSystem")) else {
             panic!("the Score made a System");
         };
         let bound = |side| self.name(cx, cx.grobs().bound(system, side).expect("a bound"));
-        let mut out = self.out.borrow_mut();
-        writeln!(out, "System from {} to {}", bound(Side::Left), bound(Side::Right)).unwrap();
+        let mut out = format!("System from {} to {}\n", bound(Side::Left), bound(Side::Right));
         for made in self.made.chunk_by(|a, b| a.1 == b.1) {
             writeln!(out, "@{:?}", made[0].1.main()).unwrap();
             let mut blocks: Vec<_> =
@@ -119,21 +212,27 @@ impl Translator for Printer {
             blocks.sort();
             out.push_str(&blocks.concat());
         }
+        self.log.borrow_mut().out.push_str(&out);
     }
 }
 
 /// What `Printer` prints for each score in `text`.
 fn grobs(text: &str) -> String {
-    let out = Rc::new(RefCell::new(String::new()));
+    let mut sources = SourceMap::default();
+    let id = sources.add("test.ly", text);
+    let file = sources.file(id).clone();
+    let log = Rc::new(RefCell::new(Log { out: String::new(), count: 0, numbers: Vec::new(), file }));
     let mut layout = Layout::default();
-    let shared = out.clone();
+    let shared = log.clone();
     layout.add_translator(Symbol::new("Printer"), move || {
-        Box::new(Printer { out: shared.clone(), made: Vec::new() })
+        Box::new(Printer { log: shared.clone(), score: false, made: Vec::new() })
     });
-    let score = layout.context_mut(Symbol::new("Score")).expect("a built-in context");
-    score.consists.push(Symbol::new("Printer"));
+    for context in ["Score", "Staff", "Voice"] {
+        let def = layout.context_mut(Symbol::new(context)).expect("a built-in context");
+        def.consists.push(Symbol::new("Printer"));
+    }
     translate_text(text, &layout);
-    out.take()
+    log.borrow().out.clone()
 }
 
 #[test]
@@ -198,6 +297,71 @@ fn the_current_columns() {
     ");
 }
 
+/// Notes the grobs with an interface it acknowledges, made in its context or below.
+struct Seen {
+    acknowledges: &'static [&'static str],
+    seen: Rc<RefCell<Vec<GrobId>>>,
+}
+
+impl Translator for Seen {
+    fn acknowledges(&self) -> &'static [&'static str] {
+        self.acknowledges
+    }
+
+    fn acknowledge(&mut self, _: &mut Translation, _: ContextId, grob: GrobId, _: &str, _: Source) {
+        self.seen.borrow_mut().push(grob);
+    }
+}
+
+/// The grobs with one of `acknowledges` that translating `text` makes, and all the grobs.
+fn seen(text: &str, acknowledges: &'static [&'static str]) -> (Vec<GrobId>, Grobs) {
+    let seen = Rc::new(RefCell::new(Vec::new()));
+    let mut layout = Layout::default();
+    let shared = seen.clone();
+    layout.add_translator(Symbol::new("Seen"), move || {
+        Box::new(Seen { acknowledges, seen: shared.clone() })
+    });
+    let score = layout.context_mut(Symbol::new("Score")).expect("a built-in context");
+    score.consists.push(Symbol::new("Seen"));
+    let (music, _) = lower_text(text);
+    let grobs = translate(&music[0], &layout, &mut Diagnostics::default()).expect("grobs");
+    (seen.take(), grobs)
+}
+
+/// A note's dots get both offsets, a rest's only the Y-offset. LilyPond also works out
+/// layout values for a dotted rest while it translates, so dotted rests stay out of the
+/// fixtures until layout (D29).
+#[test]
+fn dot_offsets() {
+    let (dots, grobs) = seen("{ c'4. r4. }", &["dots-interface"]);
+    let positioning = Value::Procedure(Procedure::XParentPositioning);
+    let mut out = String::new();
+    for dots in dots {
+        let head = grobs.parent(dots, Axis::Y).expect("a head");
+        write!(out, "{}:", grobs.def(head).name).unwrap();
+        for key in ["X-offset", "Y-offset"] {
+            if grobs.get(dots, Symbol::new(key)) == Some(&positioning) {
+                write!(out, " {key}").unwrap();
+            }
+        }
+        writeln!(out).unwrap();
+    }
+    insta::assert_snapshot!(out, @"
+    NoteHead: X-offset Y-offset
+    Rest: Y-offset
+    ");
+}
+
+/// The System's left bound doesn't become its X parent, as a spanner's does. It has no
+/// parents.
+#[test]
+fn the_system_has_no_parents() {
+    let (columns, grobs) = seen("{ c'4 }", &["paper-column-interface"]);
+    let system = grobs.parent(columns[0], Axis::X).expect("the System");
+    assert_eq!(grobs.def(system).name, "System");
+    assert_eq!((grobs.parent(system, Axis::X), grobs.parent(system, Axis::Y)), (None, None));
+}
+
 /// Logs what it's told, for testing acknowledgement.
 struct Recorder {
     name: &'static str,
@@ -222,7 +386,7 @@ impl Translator for Recorder {
 
     fn process_music(&mut self, cx: &mut Translation, _: ContextId) {
         if self.makes && cx.now() == Moment::ZERO {
-            cx.make_item("PaperColumn");
+            cx.make_item("PaperColumn", None);
             self.say(cx, "makes PaperColumn");
         }
     }
@@ -239,7 +403,7 @@ impl Translator for Recorder {
         let maker = format!("{}/{}", cx.name(source.context).name(), source.translator.name());
         self.say(cx, &format!("acknowledges {name} as {interface} from {maker}"));
         if self.answers && interface == "paper-column-interface" && name == "PaperColumn" {
-            cx.make_item("NonMusicalPaperColumn");
+            cx.make_item("NonMusicalPaperColumn", None);
             self.say(cx, "makes NonMusicalPaperColumn");
         }
     }
@@ -256,7 +420,8 @@ impl Translator for Recorder {
 /// As LilyPond does it, between `process_music` and `stop_timestep`: each context,
 /// children first, acknowledges the grobs made in it or below it, except a translator's
 /// own, once for each interface in the grob's order. Grobs made while acknowledging are
-/// acknowledged in the same round.
+/// acknowledged in the same round. Then it all goes again for grobs made for a context
+/// below, such as the LeftEdge that Break_align_engraver makes for the Staff's Clef_engraver.
 #[test]
 fn acknowledging() {
     let log = Rc::new(RefCell::new(String::new()));
@@ -275,7 +440,7 @@ fn acknowledging() {
         let def = layout.context_mut(Symbol::new(context)).expect("a built-in context");
         def.consists.push(Symbol::new(name));
     }
-    translate_text("{ c'4 }", &layout);
+    translate_text("{ s4 }", &layout);
     insta::assert_snapshot!(log.borrow(), @"
     0 C makes PaperColumn
     0 D process_acknowledged
@@ -287,12 +452,38 @@ fn acknowledging() {
     0 B acknowledges PaperColumn as paper-column-interface from Voice/C
     0 B makes NonMusicalPaperColumn
     0 B acknowledges PaperColumn as grob-interface from Voice/C
+    0 B acknowledges Clef as grob-interface from Staff/Clef_engraver
+    0 B acknowledges TimeSignature as grob-interface from Staff/Time_signature_engraver
+    0 B acknowledges LedgerLineSpanner as grob-interface from Staff/Ledger_line_engraver
+    0 B acknowledges StaffSymbol as grob-interface from Staff/Staff_symbol_engraver
+    0 B acknowledges VerticalAxisGroup as grob-interface from Staff/Axis_group_engraver
+    0 B acknowledges StaffSpacing as grob-interface from Staff/Separating_line_group_engraver
     0 B process_acknowledged
     0 A process_acknowledged
     0 A acknowledges NonMusicalPaperColumn as grob-interface from Score/Paper_column_engraver
     0 A acknowledges PaperColumn as grob-interface from Score/Paper_column_engraver
     0 A acknowledges PaperColumn as grob-interface from Voice/C
+    0 A acknowledges Clef as grob-interface from Staff/Clef_engraver
+    0 A acknowledges TimeSignature as grob-interface from Staff/Time_signature_engraver
+    0 A acknowledges LedgerLineSpanner as grob-interface from Staff/Ledger_line_engraver
+    0 A acknowledges StaffSymbol as grob-interface from Staff/Staff_symbol_engraver
+    0 A acknowledges VerticalAxisGroup as grob-interface from Staff/Axis_group_engraver
+    0 A acknowledges SystemStartBar as grob-interface from Score/System_start_delimiter_engraver
+    0 A acknowledges SpacingSpanner as grob-interface from Score/Spacing_engraver
+    0 A acknowledges VerticalAlignment as grob-interface from Score/Vertical_align_engraver
     0 A acknowledges NonMusicalPaperColumn as grob-interface from Staff/B
+    0 A acknowledges StaffSpacing as grob-interface from Staff/Separating_line_group_engraver
+    0 A acknowledges BreakAlignment as grob-interface from Score/Break_align_engraver
+    0 A acknowledges LeftEdge as grob-interface from Staff/Clef_engraver
+    0 A acknowledges BreakAlignGroup as grob-interface from Score/Break_align_engraver
+    0 A acknowledges BreakAlignGroup as grob-interface from Score/Break_align_engraver
+    0 A acknowledges BreakAlignGroup as grob-interface from Score/Break_align_engraver
+    0 A process_acknowledged
+    0 D process_acknowledged
+    0 C process_acknowledged
+    0 B process_acknowledged
+    0 B acknowledges LeftEdge as grob-interface from Staff/Clef_engraver
+    0 B process_acknowledged
     0 A process_acknowledged
     0 D stop_timestep
     0 C stop_timestep

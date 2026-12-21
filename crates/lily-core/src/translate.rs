@@ -1,7 +1,28 @@
+mod axis_group;
+mod bar;
+mod barnumber;
+mod break_align;
+mod clef;
 mod context;
+mod dot_column;
+mod dots;
 mod iterator;
+mod ledger_line;
+mod key;
+mod note_spacing;
+mod noteheads;
 mod paper_column;
+mod rest;
+mod rhythmic_column;
+mod stem;
 mod timing;
+mod separating_line_group;
+mod spacing;
+mod staff_collecting;
+mod staff_symbol;
+mod system_start_delimiter;
+mod timesignature;
+mod vertical_align;
 
 use lily_syntax::Diagnostics;
 
@@ -91,6 +112,10 @@ pub fn translate(music: &Music, layout: &Layout, diagnostics: &mut Diagnostics) 
         cx.each_child_first(|translator, cx, context| translator.process_music(cx, context));
         cx.acknowledge_grobs();
         cx.each_child_first(|translator, cx, context| translator.stop_timestep(cx, context));
+        cx.hang_from_system(score);
+        let mut used = vec![score];
+        iterator.outlets(&mut used);
+        cx.remove_unused(&used);
         let Some(next) = iterator.pending() else {
             break;
         };

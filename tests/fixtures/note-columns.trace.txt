@@ -1,0 +1,59 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 hears note-event (ly:make-pitch 0 0)
+0 Voice#3 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1 Score#1 currentBarNumber = 2
+2 Score#1 hears rest-event
+2 Staff#2 hears rest-event
+2 Voice#3 hears rest-event
+2 Score#1 currentBarNumber = 3
+17/8 Score#1 hears note-event (ly:make-pitch 1 0)
+17/8 Staff#2 hears note-event (ly:make-pitch 1 0)
+17/8 Voice#3 hears note-event (ly:make-pitch 1 0)
+17/8 Staff#2 hasStaffSpacing = unset
+17/8 Score#1 measurePosition = (moment "1/8")
+35/16 Score#1 hears rest-event
+35/16 Staff#2 hears rest-event
+35/16 Voice#3 hears rest-event
+35/16 Score#1 measurePosition = (moment "3/16")
+9/4 Score#1 measurePosition = (moment "1/4")
+0 Score#4 created in Global
+0 Staff#5 created in Score#4
+0 Voice#6 created in Staff#5
+0 Score#4 hears note-event (ly:make-pitch 0 0)
+0 Staff#5 hears note-event (ly:make-pitch 0 0)
+0 Voice#6 hears note-event (ly:make-pitch 0 0)
+0 Staff#5 clefGlyph = "clefs.G"
+0 Staff#5 clefPosition = -2
+0 Staff#5 middleCClefPosition = -6
+0 Staff#5 middleCPosition = -6
+0 Staff#5 hasAxisGroup = #t
+0 Staff#5 hasStaffSpacing = #t
+0 Score#4 measurePosition = (moment "0")
+0 Score#4 measureLength = (moment "1")
+0 Score#4 currentBarNumber = 1
+0 Score#4 timeSignatureFraction = (4 . 4)
+1/4 Score#4 hears rest-event
+1/4 Staff#5 hears rest-event
+1/4 Voice#6 hears rest-event
+1/4 Score#4 hears rest-event
+1/4 Staff#5 hears rest-event
+1/4 Voice#6 hears rest-event
+1/4 Staff#5 hasStaffSpacing = unset
+1/4 Score#4 measurePosition = (moment "1/4")
+3/8 Score#4 measurePosition = (moment "3/8")
+1/2 Score#4 measurePosition = (moment "1/2")
+3:10: warning: conflict with event: `rest-event'
+3:13: warning: discarding event: `rest-event'

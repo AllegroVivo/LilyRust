@@ -1,0 +1,197 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 hears note-event (ly:make-pitch 0 0)
+0 Voice#3 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1/4 Score#1 hears note-event (ly:make-pitch 0 0)
+1/4 Staff#2 hears note-event (ly:make-pitch 0 0)
+1/4 Voice#3 hears note-event (ly:make-pitch 0 0)
+1/4 Score#1 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#2 hears note-event (ly:make-pitch 0 2)
+1/4 Voice#3 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#2 hasStaffSpacing = unset
+1/4 Score#1 measurePosition = (moment "1/4")
+3/8 Score#1 measurePosition = (moment "3/8")
+5/8 Score#1 hears skip-event
+5/8 Staff#2 hears skip-event
+5/8 Voice#3 hears skip-event
+5/8 Score#1 measurePosition = (moment "5/8")
+3/4 Score#1 hears note-event (ly:make-pitch 0 0)
+3/4 Staff#2 hears note-event (ly:make-pitch 0 0)
+3/4 Voice#3 hears note-event (ly:make-pitch 0 0)
+3/4 Score#1 measurePosition = (moment "3/4")
+1 Staff#2 hasStaffSpacing = #t
+1 Score#1 measurePosition = (moment "0")
+1 Score#1 currentBarNumber = 2
+0 Score#4 created in Global
+0 Staff#5 created in Score#4
+0 Voice#6 created in Staff#5
+0 Score#4 hears note-event (ly:make-pitch 0 0)
+0 Staff#5 hears note-event (ly:make-pitch 0 0)
+0 Voice#6 hears note-event (ly:make-pitch 0 0)
+0 Staff#5 clefGlyph = "clefs.G"
+0 Staff#5 clefPosition = -2
+0 Staff#5 middleCClefPosition = -6
+0 Staff#5 middleCPosition = -6
+0 Staff#5 hasAxisGroup = #t
+0 Staff#5 hasStaffSpacing = #t
+0 Score#4 measurePosition = (moment "0")
+0 Score#4 measureLength = (moment "1")
+0 Score#4 currentBarNumber = 1
+0 Score#4 timeSignatureFraction = (4 . 4)
+1/4 Score#4 hears note-event (ly:make-pitch 1 2)
+1/4 Staff#5 hears note-event (ly:make-pitch 1 2)
+1/4 Voice#6 hears note-event (ly:make-pitch 1 2)
+1/4 Score#4 hears note-event (ly:make-pitch 0 4)
+1/4 Staff#5 hears note-event (ly:make-pitch 0 4)
+1/4 Voice#6 hears note-event (ly:make-pitch 0 4)
+1/4 Staff#5 hasStaffSpacing = unset
+1/4 Score#4 measurePosition = (moment "1/4")
+5/8 Score#4 measurePosition = (moment "5/8")
+0 Score#7 created in Global
+0 Staff#8 created in Score#7
+0 Voice#9 created in Staff#8
+0 Score#7 hears note-event (ly:make-pitch 0 0)
+0 Staff#8 hears note-event (ly:make-pitch 0 0)
+0 Voice#9 hears note-event (ly:make-pitch 0 0)
+0 Staff#8 clefGlyph = "clefs.G"
+0 Staff#8 clefPosition = -2
+0 Staff#8 middleCClefPosition = -6
+0 Staff#8 middleCPosition = -6
+0 Staff#8 hasAxisGroup = #t
+0 Staff#8 hasStaffSpacing = #t
+0 Score#7 measurePosition = (moment "0")
+0 Score#7 measureLength = (moment "1")
+0 Score#7 currentBarNumber = 1
+0 Score#7 timeSignatureFraction = (4 . 4)
+1/4 Score#7 hears note-event (ly:make-pitch 0 0)
+1/4 Staff#8 hears note-event (ly:make-pitch 0 0)
+1/4 Voice#9 hears note-event (ly:make-pitch 0 0)
+1/4 Score#7 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#8 hears note-event (ly:make-pitch 0 2)
+1/4 Voice#9 hears note-event (ly:make-pitch 0 2)
+1/4 Score#7 hears note-event (ly:make-pitch 0 4)
+1/4 Staff#8 hears note-event (ly:make-pitch 0 4)
+1/4 Voice#9 hears note-event (ly:make-pitch 0 4)
+1/4 Staff#8 hasStaffSpacing = unset
+1/4 Score#7 measurePosition = (moment "1/4")
+3/8 Score#7 measurePosition = (moment "3/8")
+1/2 Score#7 measurePosition = (moment "1/2")
+3/4 Score#7 measurePosition = (moment "3/4")
+0 Score#10 created in Global
+0 Staff#11 created in Score#10
+0 Voice#12 created in Staff#11
+0 Score#10 hears note-event (ly:make-pitch 0 0)
+0 Staff#11 hears note-event (ly:make-pitch 0 0)
+0 Voice#12 hears note-event (ly:make-pitch 0 0)
+0 Staff#11 clefGlyph = "clefs.G"
+0 Staff#11 clefPosition = -2
+0 Staff#11 middleCClefPosition = -6
+0 Staff#11 middleCPosition = -6
+0 Staff#11 hasAxisGroup = #t
+0 Staff#11 hasStaffSpacing = #t
+0 Score#10 measurePosition = (moment "0")
+0 Score#10 measureLength = (moment "1")
+0 Score#10 currentBarNumber = 1
+0 Score#10 timeSignatureFraction = (4 . 4)
+1/4 Score#10 hears note-event (ly:make-pitch 0 0)
+1/4 Staff#11 hears note-event (ly:make-pitch 0 0)
+1/4 Voice#12 hears note-event (ly:make-pitch 0 0)
+1/4 Score#10 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#11 hears note-event (ly:make-pitch 0 2)
+1/4 Voice#12 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#11 hasStaffSpacing = unset
+1/4 Score#10 measurePosition = (moment "1/4")
+3/4 Score#10 measurePosition = (moment "3/4")
+1 Staff#11 hasStaffSpacing = #t
+1 Score#10 measurePosition = (moment "0")
+1 Score#10 currentBarNumber = 2
+5/4 Score#10 hears note-event (ly:make-pitch 0 0)
+5/4 Staff#11 hears note-event (ly:make-pitch 0 0)
+5/4 Voice#12 hears note-event (ly:make-pitch 0 0)
+5/4 Score#10 hears note-event (ly:make-pitch 0 2)
+5/4 Staff#11 hears note-event (ly:make-pitch 0 2)
+5/4 Voice#12 hears note-event (ly:make-pitch 0 2)
+5/4 Staff#11 hasStaffSpacing = unset
+5/4 Score#10 measurePosition = (moment "1/4")
+2 Staff#11 hasStaffSpacing = #t
+2 Score#10 measurePosition = (moment "0")
+2 Score#10 currentBarNumber = 3
+9/4 Staff#11 hasStaffSpacing = unset
+9/4 Score#10 measurePosition = (moment "1/4")
+3 Staff#11 hasStaffSpacing = #t
+3 Score#10 measurePosition = (moment "0")
+3 Score#10 currentBarNumber = 4
+13/4 Staff#11 hasStaffSpacing = unset
+13/4 Score#10 measurePosition = (moment "1/4")
+0 Score#13 created in Global
+0 Staff#14 created in Score#13
+0 Voice#15 created in Staff#14
+0 Score#13 hears note-event (ly:make-pitch 0 0)
+0 Staff#14 hears note-event (ly:make-pitch 0 0)
+0 Voice#15 hears note-event (ly:make-pitch 0 0)
+0 Staff#14 clefGlyph = "clefs.G"
+0 Staff#14 clefPosition = -2
+0 Staff#14 middleCClefPosition = -6
+0 Staff#14 middleCPosition = -6
+0 Staff#14 hasAxisGroup = #t
+0 Staff#14 hasStaffSpacing = #t
+0 Score#13 measurePosition = (moment "0")
+0 Score#13 measureLength = (moment "1")
+0 Score#13 currentBarNumber = 1
+0 Score#13 timeSignatureFraction = (4 . 4)
+1/4 Score#13 hears rest-event
+1/4 Staff#14 hears rest-event
+1/4 Voice#15 hears rest-event
+1/4 Score#13 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#14 hears note-event (ly:make-pitch 0 2)
+1/4 Voice#15 hears note-event (ly:make-pitch 0 2)
+1/4 Staff#14 hasStaffSpacing = unset
+1/4 Score#13 measurePosition = (moment "1/4")
+3/8 Score#13 measurePosition = (moment "3/8")
+1/2 Score#13 measurePosition = (moment "1/2")
+0 Score#16 created in Global
+0 Staff#17 created in Score#16
+0 Voice#18 created in Staff#17
+0 Score#16 hears note-event (ly:make-pitch 0 0)
+0 Staff#17 hears note-event (ly:make-pitch 0 0)
+0 Voice#18 hears note-event (ly:make-pitch 0 0)
+0 Staff#17 clefGlyph = "clefs.G"
+0 Staff#17 clefPosition = -2
+0 Staff#17 middleCClefPosition = -6
+0 Staff#17 middleCPosition = -6
+0 Staff#17 hasAxisGroup = #t
+0 Staff#17 hasStaffSpacing = #t
+0 Score#16 measurePosition = (moment "0")
+0 Score#16 measureLength = (moment "1")
+0 Score#16 currentBarNumber = 1
+0 Score#16 timeSignatureFraction = (4 . 4)
+1/4 Score#16 hears rest-event
+1/4 Staff#17 hears rest-event
+1/4 Voice#18 hears rest-event
+1/4 Score#16 hears rest-event
+1/4 Staff#17 hears rest-event
+1/4 Voice#18 hears rest-event
+1/4 Staff#17 hasStaffSpacing = unset
+1/4 Score#16 measurePosition = (moment "1/4")
+1/2 Score#16 measurePosition = (moment "1/2")
+2:15: warning: adding note head to incompatible stem (type = 1/4)
+2:15: warning: maybe input should specify polyphonic voices
+4:18: warning: adding note head to incompatible stem (type = 1/4)
+4:18: warning: maybe input should specify polyphonic voices
+5:14: warning: adding note head to incompatible stem (type = 1/1)
+5:14: warning: maybe input should specify polyphonic voices
+6:10: warning: adding note head to incompatible stem (type = 1/8)
+6:10: warning: maybe input should specify polyphonic voices
+6:13: warning: cannot have note heads and rests together on a stem

@@ -12,6 +12,8 @@
 0 Staff#2 middleCPosition = -6
 0 Staff#2 clefTransposition = 0
 0 Staff#2 clefTranspositionStyle = default
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
 0 Score#1 measurePosition = (moment "0")
 0 Score#1 measureLength = (moment "1")
 0 Score#1 currentBarNumber = 1
@@ -19,6 +21,7 @@
 1/4 Score#1 hears note-event (ly:make-pitch 0 1)
 1/4 Staff#2 hears note-event (ly:make-pitch 0 1)
 1/4 Voice#3 hears note-event (ly:make-pitch 0 1)
+1/4 Staff#2 hasStaffSpacing = unset
 1/4 Score#1 measurePosition = (moment "1/4")
 1/2 Score#1 hears note-event (ly:make-pitch 0 2)
 1/2 Staff#2 hears note-event (ly:make-pitch 0 2)
@@ -31,20 +34,24 @@
 1 Score#1 hears note-event (ly:make-pitch 0 4)
 1 Staff#2 hears note-event (ly:make-pitch 0 4)
 1 Voice#3 hears note-event (ly:make-pitch 0 4)
+1 Staff#2 hasStaffSpacing = #t
 1 Score#1 measurePosition = (moment "0")
 1 Score#1 currentBarNumber = 2
 3/2 Score#1 hears note-event (ly:make-pitch 0 4)
 3/2 Staff#2 hears note-event (ly:make-pitch 0 4)
 3/2 Voice#3 hears note-event (ly:make-pitch 0 4)
+3/2 Staff#2 hasStaffSpacing = unset
 3/2 Score#1 measurePosition = (moment "1/2")
 2 Score#1 hears note-event (ly:make-pitch 0 5)
 2 Staff#2 hears note-event (ly:make-pitch 0 5)
 2 Voice#3 hears note-event (ly:make-pitch 0 5)
+2 Staff#2 hasStaffSpacing = #t
 2 Score#1 measurePosition = (moment "0")
 2 Score#1 currentBarNumber = 3
 9/4 Score#1 hears note-event (ly:make-pitch 0 5)
 9/4 Staff#2 hears note-event (ly:make-pitch 0 5)
 9/4 Voice#3 hears note-event (ly:make-pitch 0 5)
+9/4 Staff#2 hasStaffSpacing = unset
 9/4 Score#1 measurePosition = (moment "1/4")
 5/2 Score#1 hears note-event (ly:make-pitch 0 5)
 5/2 Staff#2 hears note-event (ly:make-pitch 0 5)
@@ -57,9 +64,11 @@
 3 Score#1 hears note-event (ly:make-pitch 0 4)
 3 Staff#2 hears note-event (ly:make-pitch 0 4)
 3 Voice#3 hears note-event (ly:make-pitch 0 4)
+3 Staff#2 hasStaffSpacing = #t
 3 Score#1 measurePosition = (moment "0")
 3 Score#1 currentBarNumber = 4
 4 Score#1 hears bar-event
 4 Staff#2 hears bar-event
 4 Voice#3 hears bar-event
 4 Score#1 currentBarNumber = 5
+4 Score#1 whichBar = "|."

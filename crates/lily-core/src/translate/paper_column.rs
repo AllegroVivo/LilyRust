@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use super::{ContextId, Translation, Translator};
+use super::{ContextId, Source, Translation, Translator};
 use crate::{Axis, GrobId, Moment, Side, Symbol, Value};
 
 /// Makes two columns at each timestep, one for musical items such as notes and one for
@@ -8,6 +8,8 @@ use crate::{Axis, GrobId, Moment, Side, Symbol, Value};
 #[derive(Default)]
 pub(super) struct PaperColumns {
     columns: Option<(GrobId, GrobId)>,
+    /// The items made this timestep.
+    items: Vec<GrobId>,
 }
 
 impl PaperColumns {
@@ -17,10 +19,14 @@ impl PaperColumns {
 }
 
 impl Translator for PaperColumns {
+    fn acknowledges(&self) -> &'static [&'static str] {
+        &["item-interface", "spacing-interface"]
+    }
+
     fn pre_process_music(&mut self, cx: &mut Translation, context: ContextId) {
         let system = system(cx, context);
-        let command = cx.make_item("NonMusicalPaperColumn");
-        let musical = cx.make_item("PaperColumn");
+        let command = cx.make_item("NonMusicalPaperColumn", None);
+        let musical = cx.make_item("PaperColumn", None);
         let grobs = cx.grobs_mut();
         for column in [command, musical] {
             grobs.set_parent(column, Axis::X, system);
@@ -44,12 +50,41 @@ impl Translator for PaperColumns {
         }
     }
 
+    fn acknowledge(
+        &mut self,
+        cx: &mut Translation,
+        _: ContextId,
+        grob: GrobId,
+        interface: &'static str,
+        _: Source
+    ) {
+        match interface { 
+            "spacing-interface" => {
+                let (command, musical) = self.columns();
+                let column = if cx.grobs().is_non_musical(grob) { command } else { musical };
+                cx.grobs_mut().push_object(column, Symbol::new("spacing-wishes"), grob);
+            },
+            _ => self.items.push(grob),
+        }
+    }
+
     fn stop_timestep(&mut self, cx: &mut Translation, context: ContextId) {
         let (command, musical) = self.columns();
+        let forbidden = cx.is_true(context, Symbol::new("forbidBreak")) && cx.now() > Moment::ZERO;
+        cx.unset(context, Symbol::new("forbidBreak"));
         let bar = cx.get(context, Symbol::new("currentBarNumber")).cloned();
         let position = cx.get(context, Symbol::new("measurePosition")).cloned();
         let when = Value::Moment(cx.now());
         let grobs = cx.grobs_mut();
+        for item in self.items.drain(..) {
+            let column = if grobs.is_non_musical(item) { command } else { musical };
+            grobs.add_element(column, item, &[Axis::X]);
+        }
+        if forbidden {
+            let never = Value::List(Rc::from([]));
+            grobs.set(command, Symbol::new("line-break-permission"), never.clone());
+            grobs.set(command, Symbol::new("page-break-permission"), never);
+        }
         for column in [command, musical] {
             grobs.set(column, Symbol::new("when"), when.clone());
             if let (Some(bar), Some(position)) = (&bar, &position) {
@@ -65,7 +100,9 @@ impl Translator for PaperColumns {
         let grobs = cx.grobs_mut();
         grobs.set_bound(system, Side::Right, command);
         let allow = Value::Symbol(Symbol::new("allow"));
-        grobs.set(command, Symbol::new("page-turn-permission"), allow)
+        grobs.set(command, Symbol::new("line-break-permission"), allow.clone());
+        grobs.set(command, Symbol::new("page-break-permission"), allow.clone());
+        grobs.set(command, Symbol::new("page-turn-permission"), allow);
     }
 }
 

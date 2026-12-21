@@ -7,3 +7,5 @@
 { \clef bass << c'4 >> d'4 }
 { \bar "||" c'4 }
 { \clef bass }
+<< c'4 d'2 >>
+{ << { c'4 } { d'2 } >> \clef bass e'4 }

@@ -3,6 +3,7 @@
 mod duration;
 mod grob;
 mod lower;
+mod markup;
 mod moment;
 mod music;
 mod pitch;
@@ -12,8 +13,9 @@ mod translate;
 mod value;
 
 pub use duration::Duration;
-pub use grob::{Axis, GrobDef, GrobId, GrobKind, Grobs, Side};
+pub use grob::{Axis, GrobDef, GrobId, GrobKind, Grobs, Literal, Object, Side};
 pub use lower::lower;
+pub use markup::Markup;
 pub use moment::Moment;
 pub use music::Music;
 pub use pitch::Pitch;

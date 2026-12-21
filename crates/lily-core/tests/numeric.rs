@@ -122,6 +122,19 @@ fn moments_add_subtract_and_order() {
     assert_eq!(pending.into_iter().flatten().min(), Some(quarter));
 }
 
+#[test]
+fn infinity_is_later_than_every_moment() {
+    let latest = Moment::new(r(i64::MAX, 1));
+    assert!(latest < Moment::INFINITY);
+    assert_eq!([Moment::INFINITY, latest].into_iter().min(), Some(latest));
+}
+
+#[test]
+#[should_panic(expected = "an infinite moment has no main part")]
+fn infinity_has_no_main_part() {
+    Moment::INFINITY.main();
+}
+
 // Duration
 
 fn length(log: i8, dots: u32, factor: Rational) -> Rational {

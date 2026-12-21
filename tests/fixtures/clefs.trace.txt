@@ -8,6 +8,8 @@
 0 Staff#2 clefPosition = -2
 0 Staff#2 middleCClefPosition = -6
 0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
 0 Score#1 measurePosition = (moment "0")
 0 Score#1 measureLength = (moment "1")
 0 Score#1 currentBarNumber = 1
@@ -49,4 +51,13 @@
 1 Staff#2 clefTranspositionStyle = parenthesized
 1 Score#1 measurePosition = (moment "0")
 1 Score#1 currentBarNumber = 2
+5/4 Score#1 hears note-event (ly:make-pitch 0 0)
+5/4 Staff#2 hears note-event (ly:make-pitch 0 0)
+5/4 Voice#3 hears note-event (ly:make-pitch 0 0)
+5/4 Staff#2 middleCClefPosition = -20
+5/4 Staff#2 middleCPosition = -20
+5/4 Staff#2 clefTransposition = 14
+5/4 Staff#2 clefTranspositionStyle = bracketed
 5/4 Score#1 measurePosition = (moment "1/4")
+3/2 Staff#2 hasStaffSpacing = unset
+3/2 Score#1 measurePosition = (moment "1/2")

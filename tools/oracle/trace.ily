@@ -28,9 +28,10 @@
          (else (format #f "~s" value))))
 
 #(define trace-properties
-   '((Score measurePosition measureLength currentBarNumber timeSignatureFraction)
+   '((Score measurePosition measureLength currentBarNumber timeSignatureFraction whichBar
+            measureStartNow)
      (Staff clefGlyph clefPosition middleCClefPosition middleCOffset middleCPosition
-            clefTransposition clefTranspositionStyle)))
+            clefTransposition clefTranspositionStyle hasAxisGroup hasStaffSpacing)))
 
 #(define trace-internal
    '(SetProperty UnsetProperty CreateContext ChangeParent RemoveContext Override Revert

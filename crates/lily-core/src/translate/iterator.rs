@@ -10,6 +10,13 @@ pub(super) trait MusicIterator {
     fn process(&mut self, cx: &mut Translation, now: Moment);
 
     fn outlet(&self) -> ContextId;
+
+    /// Adds the outlet of this iterator and of each one below it, if still unfinished.
+    fn outlets(&self, out: &mut Vec<ContextId>) {
+        if self.pending().is_some() {
+            out.push(self.outlet());
+        }
+    }
 }
 
 type Constructor = fn(&Music, &mut Translation, ContextId) -> Box<dyn MusicIterator>;
@@ -155,6 +162,13 @@ impl MusicIterator for Sequential {
     fn outlet(&self) -> ContextId {
         self.outlet
     }
+
+    fn outlets(&self, out: &mut Vec<ContextId>) {
+        if let Some(current) = &self.current {
+            out.push(self.outlet);
+            current.outlets(out);
+        }
+    }
 }
 
 /// Plays its elements together, each starting in its outlet
@@ -185,6 +199,15 @@ impl MusicIterator for Simultaneous {
 
     fn outlet(&self) -> ContextId {
         self.outlet
+    }
+
+    fn outlets(&self, out: &mut Vec<ContextId>) {
+        if self.pending().is_some() {
+            out.push(self.outlet);
+        }
+        for element in &self.elements {
+            element.outlets(out);
+        }
     }
 }
 

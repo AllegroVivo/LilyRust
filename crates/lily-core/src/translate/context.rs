@@ -5,10 +5,33 @@ use std::rc::Rc;
 
 use lily_syntax::{Diagnostics, Span};
 
+use super::axis_group::AxisGroups;
+use super::bar::BarLines;
+use super::barnumber::BarNumbers;
+use super::break_align::BreakAlignments;
+use super::clef::Clefs;
+use super::dot_column::DotColumns;
+use super::dots::Dots;
+use super::ledger_line::LedgerLines;
+use super::key::KeySignatures;
+use super::note_spacing::NoteSpacings;
+use super::noteheads::NoteHeads;
 use super::paper_column::PaperColumns;
+use super::rest::Rests;
+use super::rhythmic_column::RhythmicColumns;
+use super::separating_line_group::StaffSpacings;
+use super::spacing::Spacings;
+use super::staff_collecting::StavesFound;
+use super::staff_symbol::StaffSymbols;
+use super::stem::Stems;
+use super::system_start_delimiter::SystemStartDelimiters;
+use super::timesignature::TimeSignatures;
 use super::timing::Timing;
+use super::vertical_align::VerticalAlignments;
 use super::{Translator, event_classes};
-use crate::{GrobId, GrobKind, Grobs, Moment, Music, PropertyMap, Rational, Symbol, Value};
+use crate::{
+    Axis, GrobId, GrobKind, Grobs, Moment, Music, PropertyMap, Rational, Side, Symbol, Value,
+};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub struct ContextId(usize);
@@ -17,6 +40,8 @@ pub struct ContextId(usize);
 pub struct Source {
     pub context: ContextId,
     pub translator: Symbol,
+    /// The translator's place in its context.
+    index: usize,
 }
 
 pub struct ContextDef {
@@ -64,6 +89,9 @@ impl Layout {
 impl Default for Layout {
     fn default() -> Layout {
         let exact = |n: i64| Value::Exact(Rational::from(n));
+        let visibility = |end, unbroken, begin| {
+            Value::Vector(Rc::from([Value::Bool(end), Value::Bool(unbroken), Value::Bool(begin)]))
+        };
         let mut score = PropertyMap::default();
         for (key, value) in [
             ("timeSignatureFraction", Value::Pair(Rc::new((exact(4), exact(4))))),
@@ -71,15 +99,53 @@ impl Default for Layout {
             ("clefPosition", exact(-2)),
             ("middleCClefPosition", exact(-6)),
             ("middleCPosition", exact(-6)),
+            ("measureBarType", Value::String("|".into())),
+            ("forbidBreakBetweenBarLines", Value::Bool(true)),
+            ("explicitClefVisibility", visibility(true, true, true)),
+            ("initialTimeSignatureVisibility", visibility(false, true, true)),
         ] {
             score.set(Symbol::new(key), value);
         }
+        let staff = &[
+            "Bar_engraver",
+            "Separating_line_group_engraver",
+            "Dot_column_engraver",
+            "Staff_collecting_engraver",
+            "Clef_engraver",
+            "Key_engraver",
+            "Time_signature_engraver",
+            "Ledger_line_engraver",
+            "Staff_symbol_engraver",
+            "Axis_group_engraver",
+        ];
+        let voice = &[
+            "Note_heads_engraver",
+            "Dots_engraver",
+            "Rest_engraver",
+            "Stem_engraver",
+            "Rhythmic_column_engraver",
+            "Note_spacing_engraver",
+        ];
         let mut layout = Layout {
             contexts: vec![
                 def("Global", Some("Score"), &[], PropertyMap::default()),
-                def("Score", Some("Staff"), &["Paper_column_engraver", "Timing_translator"], score),
-                def("Staff", Some("Voice"), &[], PropertyMap::default()),
-                def("Voice", None, &[], PropertyMap::default()),
+                def(
+                    "Score",
+                    Some("Staff"),
+                    &[
+                        "Paper_column_engraver",
+                        "Staff_collecting_engraver",
+                        "Timing_translator",
+                        "System_start_delimiter_engraver",
+                        "Break_align_engraver",
+                        "Spacing_engraver",
+                        "Vertical_align_engraver",
+                        "Bar_number_engraver",
+                    ],
+                    score
+                ),
+                def("Staff", Some("Voice"), staff, PropertyMap::default()),
+                def("Voice", None, voice, PropertyMap::default()),
             ],
             translators: Vec::new(),
         };
@@ -87,6 +153,45 @@ impl Default for Layout {
             Box::new(PaperColumns::default())
         });
         layout.add_translator(Symbol::new("Timing_translator"), || Box::new(Timing::new()));
+        layout.add_translator(Symbol::new("Note_heads_engraver"), || Box::new(NoteHeads::default()));
+        layout.add_translator(Symbol::new("Rest_engraver"), || Box::new(Rests::default()));
+        layout.add_translator(Symbol::new("Stem_engraver"), || Box::new(Stems::default()));
+        layout.add_translator(Symbol::new("Rhythmic_column_engraver"), || {
+            Box::new(RhythmicColumns::default())
+        });
+        layout.add_translator(Symbol::new("Dots_engraver"), || Box::new(Dots));
+        layout.add_translator(Symbol::new("Note_spacing_engraver"), || {
+            Box::new(NoteSpacings::default())
+        });
+        layout.add_translator(Symbol::new("Dot_column_engraver"), || Box::new(DotColumns::default()));
+        layout.add_translator(Symbol::new("Ledger_line_engraver"), || {
+            Box::new(LedgerLines::default())
+        });
+        layout.add_translator(Symbol::new("System_start_delimiter_engraver"), || {
+            Box::new(SystemStartDelimiters::default())
+        });
+        layout.add_translator(Symbol::new("Spacing_engraver"), || Box::new(Spacings::default()));
+        layout.add_translator(Symbol::new("Vertical_align_engraver"), || {
+            Box::new(VerticalAlignments::default())
+        });
+        layout.add_translator(Symbol::new("Staff_symbol_engraver"), || {
+            Box::new(StaffSymbols::default())
+        });
+        layout.add_translator(Symbol::new("Axis_group_engraver"), || Box::new(AxisGroups::default()));
+        layout.add_translator(Symbol::new("Bar_engraver"), || Box::new(BarLines));
+        layout.add_translator(Symbol::new("Separating_line_group_engraver"), || {
+            Box::new(StaffSpacings::default())
+        });
+        layout.add_translator(Symbol::new("Staff_collecting_engraver"), || Box::new(StavesFound));
+        layout.add_translator(Symbol::new("Clef_engraver"), || Box::new(Clefs::default()));
+        layout.add_translator(Symbol::new("Key_engraver"), || Box::new(KeySignatures));
+        layout.add_translator(Symbol::new("Time_signature_engraver"), || {
+            Box::new(TimeSignatures::default())
+        });
+        layout.add_translator(Symbol::new("Break_align_engraver"), || {
+            Box::new(BreakAlignments::default())
+        });
+        layout.add_translator(Symbol::new("Bar_number_engraver"), || Box::new(BarNumbers));
         layout
     }
 }
@@ -111,6 +216,8 @@ pub struct Translation<'a> {
     now: Moment,
     moments: Vec<Moment>,
     grobs: Grobs,
+    ///  Grobs made this timestep.
+    made: Vec<GrobId>,
     /// The translator whose hook is currently running.
     running: Option<Maker>,
     diagnostics: &'a mut Diagnostics,
@@ -130,8 +237,8 @@ struct Context {
 impl<'a> Translation<'a> {
     pub(super) fn new(layout: &'a Layout, diagnostics: &'a mut Diagnostics) -> Translation<'a> {
         let (contexts, moments, now) = (Vec::new(), Vec::new(), Moment::ZERO);
-        let (grobs, running) = (Grobs::default(), None);
-        Translation { layout, contexts, now, moments, grobs, running, diagnostics }
+        let (grobs, made, running) = (Grobs::default(), Vec::new(), None);
+        Translation { layout, contexts, now, moments, grobs, made, running, diagnostics }
     }
 
     pub(super) fn finish(self) -> Grobs {
@@ -172,6 +279,15 @@ impl<'a> Translation<'a> {
         self.contexts[context.0].properties.set(key, value);
     }
 
+    pub fn unset(&mut self, context: ContextId, key: Symbol) {
+        self.contexts[context.0].properties.remove(key);
+    }
+
+    /// Whether `key` is `#t` in `context` or its nearest parent.
+    pub fn is_true(&self, context: ContextId, key: Symbol) -> bool {
+        self.get(context, key) == Some(&Value::Bool(true))
+    }
+
     pub fn warning(&mut self, span: Span, message: impl Into<String>) {
         self.diagnostics.warning(span, message);
     }
@@ -185,10 +301,63 @@ impl<'a> Translation<'a> {
     }
 
     /// Makes an item of kind `name` for the translator whose hook is running.
-    pub fn make_item(&mut self, name: &str) -> GrobId {
-        let maker = self.running.expect("only translators make grobs");
+    pub fn make_item(&mut self, name: &str, cause: Option<Value>) -> GrobId {
+        self.make_grob(name, GrobKind::Item, cause, self.running)
+    }
+
+    pub fn make_spanner(&mut self, name: &str, cause: Option<Value>) -> GrobId {
+        self.make_grob(name, GrobKind::Spanner, cause, self.running)
+    }
+
+    /// Makes an item of kind `name` as if `source` had made it.
+    pub fn make_item_for(&mut self, source: Source, name: &str, cause: Option<Value>) -> GrobId {
+        self.make_grob(name, GrobKind::Item, cause, Some((source.context, source.index)))
+    }
+
+    pub fn command_column(&self, context: ContextId) -> GrobId {
+        self.column(context, "currentCommandColumn")
+    }
+
+    /// The musical column of the current timestep.
+    pub fn musical_column(&self, context: ContextId) -> GrobId {
+        self.column(context, "currentMusicalColumn")
+    }
+
+    /// Starts a spanner of kind `name` at the command column of the current timestep.
+    pub fn start_spanner(&mut self, name: &str, context: ContextId) -> GrobId {
+        let spanner = self.make_spanner(name, None);
+        let column = self.command_column(context);
+        self.grobs.set_bound(spanner, Side::Left, column);
+        spanner
+    }
+
+    /// Ends `spanner` at the command column of the current timestep.
+    pub fn end_spanner(&mut self, spanner: GrobId, context: ContextId) {
+        let column = self.command_column(context);
+        self.grobs.set_bound(spanner, Side::Right, column);
+    }
+
+    pub fn column(&self, context: ContextId, key: &str) -> GrobId {
+        match self.get(context, Symbol::new(key)) {
+            Some(&Value::Grob(column)) => column,
+            _ => panic!("the Score makes the columns"),
+        }
+    }
+
+    fn make_grob(
+        &mut self,
+        name: &str,
+        kind: GrobKind,
+        cause: Option<Value>,
+        maker: Option<Maker>
+    ) -> GrobId {
+        let maker = maker.expect("only translators make grobs");
         let grob = self.grobs.add(name);
-        assert_eq!(self.grobs.def(grob).kind, GrobKind::Item, "{name} is a spanner");
+        assert_eq!(self.grobs.def(grob).kind, kind, "{name} is the wrong kind of grob");
+        if let Some(cause) = cause {
+            self.grobs.set(grob, Symbol::new("cause"), cause);
+        }
+        self.made.push(grob);
         let chain: Vec<ContextId> = self.ancestors(maker.0).collect();
         for id in chain {
             self.contexts[id.0].pending.push_back((grob, maker));
@@ -262,32 +431,64 @@ impl<'a> Translation<'a> {
     }
 
     /// Tells translators about the grobs made since the last time. Each context in turn
-    /// acknowledges the grobs made in it or below it, in the order they were made, with
-    /// `process_acknowledged` before and after, until its translators make no more.
+    /// acknowledges the grobs made in it or below it, with `process_acknowledged` before
+    /// and after, until its translators make no more.
     pub(super) fn acknowledge_grobs(&mut self) {
-        for id in self.tree(true) {
-            loop {
-                self.with_translators(id, |translator, cx| translator.process_acknowledged(cx, id));
-                if self.contexts[id.0].pending.is_empty() {
-                    break;
-                }
-                while let Some((grob, maker)) = self.contexts[id.0].pending.pop_front() {
-                    let (context, index) = maker;
-                    let translator = self.contexts[context.0].translators[index].0;
-                    let source = Source { context, translator };
-                    let interfaces = self.grobs.def(grob).interfaces;
-                    self.with_translators(id, |translator, cx| {
-                        if cx.running == Some(maker) {
-                            return;
-                        }
-                        for &interface in interfaces {
-                            if translator.acknowledges().contains(&interface) {
-                                translator.acknowledge(cx, id, grob, interface, source);
+        loop {
+            for id in self.tree(true) {
+                loop {
+                    self.with_translators(id, |translator, cx| translator.process_acknowledged(cx, id));
+                    if self.contexts[id.0].pending.is_empty() {
+                        break;
+                    }
+                    while let Some((grob, maker)) = self.contexts[id.0].pending.pop_front() {
+                        let (context, index) = maker;
+                        let translator = self.contexts[context.0].translators[index].0;
+                        let source = Source { context, translator, index };
+                        let interfaces = self.grobs.def(grob).interfaces;
+                        self.with_translators(id, |translator, cx| {
+                            if cx.running == Some(maker) {
+                                return;
                             }
-                        }
-                    });
+                            for &interface in interfaces {
+                                if translator.acknowledges().contains(&interface) {
+                                    translator.acknowledge(cx, id, grob, interface, source);
+                                }
+                            }
+                        });
+                    }
                 }
             }
+            if self.contexts.iter().all(|context| context.pending.is_empty()){
+                break;
+            }
+        }
+    }
+
+    /// Ends the timestep for the Score.
+    pub(super) fn hang_from_system(&mut self, score:ContextId) {
+        let Some(&Value::Grob(system)) = self.get(score, Symbol::new("rootSystem")) else {
+            panic!("the Score made a System");
+        };
+        for grob in mem::take(&mut self.made) {
+            if self.grobs.parent(grob, Axis::Y).is_none() {
+                self.grobs.set_parent(grob, Axis::Y, system);
+            }
+        }
+    }
+
+    /// Finalizes and removes each context that isn't one of `used` or above one, children first.
+    pub(super) fn remove_unused(&mut self, used: &[ContextId]) {
+        let kept: Vec<ContextId> = used.iter().flat_map(|&id| self.ancestors(id)).collect();
+        for id in self.tree(true) {
+            if kept.contains(&id) {
+                continue;
+            }
+            self.with_translators(id, |translator, cx| translator.finalize(cx, id));
+            if let Some(parent) = self.parent(id) {
+                self.contexts[parent.0].children.retain(|&child| child != id);
+            }
+            self.contexts[id.0].translators.clear();
         }
     }
 
