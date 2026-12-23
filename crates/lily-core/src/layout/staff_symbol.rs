@@ -1,0 +1,34 @@
+use super::{Interval, LINE_THICKNESS, Stencil, Typesetter};
+use crate::{Axis, GrobId, Procedure, Side, Value};
+
+pub(crate) static PRINT: Procedure = Procedure::grob("ly:staff-symbol::print", print);
+pub(crate) static THICKNESS: Procedure = Procedure::grob("smufl::staff-line-thickness", |ts, _| {
+    ts.line_weight(|d| d.staff_line_thickness, 1.0)
+});
+pub(crate) static LEDGER_LINE_THICKNESS: Procedure =
+    Procedure::grob("smufl::leger-line-thickness", |ts, _| {
+        let thickness = ts.metrics().engraving_defaults().leger_line_thickness;
+        let (lines, spaces) = match thickness {
+            Some(thickness) => (thickness / LINE_THICKNESS, 0.0),
+            None => (1.0, 0.1),
+        };
+        Value::pair(Value::Inexact(lines), Value::Inexact(spaces))
+    });
+
+fn print(ts: &mut Typesetter<'_>, staff: GrobId) -> Value {
+    let right = ts.grobs().bound(staff, Side::Right).expect("a staff ends");
+    let thickness = ts.number(staff, "thickness").unwrap_or(1.0) * LINE_THICKNESS;
+    let half = thickness / 2.0;
+    let x = Interval::new(half, ts.coordinate(right, staff, Axis::X) - half);
+    let mut stencil = Stencil::empty();
+    for y in heights(ts, staff) {
+        let y = Interval::new(y - half, y + half);
+        stencil = stencil.combined(Stencil::round_box(x, y, thickness));
+    }
+    stencil.into()
+}
+
+pub(super) fn heights(ts: &mut Typesetter<'_>, staff: GrobId) -> Vec<f64> {
+    let lines = ts.number(staff, "line-count").unwrap_or(5.0) as i32;
+    (0..lines).map(|line| f64::from(line) - f64::from(lines - 1) / 2.0).collect()
+}

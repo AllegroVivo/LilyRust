@@ -15,7 +15,10 @@ mod value;
 
 pub use duration::Duration;
 pub use grob::{Axis, GrobDef, GrobId, GrobKind, Grobs, Literal, Object, Side};
-pub use layout::{Interval, Metrics, Part, Stencil, Typesetter, smufl_name};
+pub use layout::{
+    Engraving, Interval, Metrics, Part, PlacedColumn, PlacedGrob, Stencil, Typesetter, engrave,
+    smufl_name,
+};
 pub use lower::lower;
 pub use markup::Markup;
 pub use moment::Moment;

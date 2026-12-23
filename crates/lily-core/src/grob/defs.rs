@@ -1,6 +1,42 @@
 use super::{GrobDef, GrobKind, Literal};
+use crate::layout::{
+    self, axis_group, bar, break_align, clef, dot_column, dots, ledger_line, noteheads, rest,
+    spacing, staff_symbol, stem, timesignature,
+};
 
-/// Every kind of grob, with its interfaces and what it starts with.
+/// The order of break-aligned items.
+const ORDER: &[&str] = &[
+    "left-edge",
+    "staff-ellipsis",
+    "cue-end-clef",
+    "ambitus",
+    "breathing-sign",
+    "signum-repetitionis",
+    "clef",
+    "cue-clef",
+    "staff-bar",
+    "key-cancellation",
+    "key-signature",
+    "time-signature",
+    "custos",
+];
+
+const START_OF_LINE_ORDER: &[&str] = &[
+    "left-edge",
+    "staff-ellipsis",
+    "ambitus",
+    "breathing-sign",
+    "signum-repetitionis",
+    "clef",
+    "key-cancellation",
+    "key-signature",
+    "time-signature",
+    "staff-bar",
+    "cue-clef",
+    "custos",
+];
+
+/// Every kind of grob, with its interfaces and defaults.
 pub(super) const GROB_DEFS: &[GrobDef] = &[
     GrobDef {
         name: "BarLine",
@@ -15,8 +51,24 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         ],
         defaults: &[
             ("break-align-symbol", Literal::Symbol("staff-bar")),
+            ("break-visibility", Literal::Procedure(&bar::CALC_BREAK_VISIBILITY)),
             ("glyph", Literal::String("|")),
+            ("hair-thickness", Literal::Procedure(&bar::HAIR_THICKNESS)),
+            ("kern", Literal::Procedure(&bar::KERN)),
             ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("ambitus", "extra-space", 1.0),
+                ("time-signature", "extra-space", 0.75),
+                ("custos", "minimum-space", 2.0),
+                ("clef", "extra-space", 1.0),
+                ("key-signature", "extra-space", 1.0),
+                ("key-cancellation", "extra-space", 1.0),
+                ("first-note", "fixed-space", 1.3),
+                ("next-note", "semi-fixed-space", 0.9),
+                ("right-edge", "extra-space", 0.0),
+            ])),
+            ("stencil", Literal::Procedure(&bar::PRINT)),
+            ("thick-thickness", Literal::Procedure(&bar::THICK_THICKNESS)),
         ],
     },
     GrobDef {
@@ -33,7 +85,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "side-position-interface",
             "text-interface",
         ],
-        defaults: &[("non-musical", Literal::Bool(true))],
+        defaults: &[
+            ("break-visibility", Literal::Visibility([false, false, true])),
+            ("non-musical", Literal::Bool(true)),
+        ],
     },
     GrobDef {
         name: "BreakAlignGroup",
@@ -44,7 +99,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "axis-group-interface",
             "break-aligned-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("break-visibility", Literal::Procedure(&break_align::CALC_BREAK_VISIBILITY)),
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+        ],
     },
     GrobDef {
         name: "BreakAlignment",
@@ -55,7 +113,12 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "axis-group-interface",
             "break-alignment-interface",
         ],
-        defaults: &[("non-musical", Literal::Bool(true))],
+        defaults: &[
+            ("break-align-orders", Literal::Orders([ORDER, ORDER, START_OF_LINE_ORDER])),
+            ("non-musical", Literal::Bool(true)),
+            ("positioning-done", Literal::Procedure(&break_align::CALC_POSITIONING_DONE)),
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+        ],
     },
     GrobDef {
         name: "Clef",
@@ -71,7 +134,22 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         ],
         defaults: &[
             ("break-align-symbol", Literal::Symbol("clef")),
+            ("break-visibility", Literal::Visibility([false, false, true])),
             ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("cue-clef", "extra-space", 2.0),
+                ("signum-repetitionis", "extra-space", 0.7),
+                ("staff-bar", "extra-space", 0.7),
+                ("ambitus", "extra-space", 1.15),
+                ("key-cancellation", "minimum-space", 3.5),
+                ("key-signature", "minimum-space", 3.5),
+                ("time-signature", "minimum-space", 4.2),
+                ("first-note", "minimum-fixed-space", 5.0),
+                ("next-note", "extra-space", 1.0),
+                ("right-edge", "extra-space", 0.5),
+            ])),
+            ("stencil", Literal::Procedure(&clef::PRINT)),
+            ("Y-offset", Literal::Procedure(&layout::STAFF_POSITION)),
         ],
     },
     GrobDef {
@@ -98,7 +176,12 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "axis-group-interface",
             "dot-column-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("padding", Literal::Procedure(&dot_column::PAD_BY_ONE_DOT_WIDTH)),
+            ("positioning-done", Literal::Procedure(&dot_column::CALC_POSITIONING_DONE)),
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+            ("X-offset", Literal::Procedure(&dot_column::SIDE_POSITION)),
+        ],
     },
     GrobDef {
         name: "Dots",
@@ -110,7 +193,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "font-interface",
             "staff-symbol-referencer-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("extra-spacing-width", Literal::Pair(0.0, 0.0)),
+            ("stencil", Literal::Procedure(&dots::PRINT)),
+        ],
     },
     GrobDef {
         name: "Flag",
@@ -133,6 +219,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         ],
         defaults: &[
             ("break-align-symbol", Literal::Symbol("key-signature")),
+            ("break-visibility", Literal::Visibility([false, false, true])),
             ("non-musical", Literal::Bool(true)),
         ],
     },
@@ -140,7 +227,12 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         name: "LedgerLineSpanner",
         kind: GrobKind::Spanner,
         interfaces: &["spanner-interface", "grob-interface", "ledger-line-spanner-interface"],
-        defaults: &[],
+        defaults: &[
+            ("length-fraction", Literal::Procedure(&ledger_line::LENGTH_FRACTION)),
+            ("stencil", Literal::Procedure(&ledger_line::PRINT)),
+            ("X-extent", Literal::Bool(false)),
+            ("Y-extent", Literal::Bool(false)),
+        ],
     },
     GrobDef {
         name: "LeftEdge",
@@ -148,7 +240,26 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         interfaces: &["item-interface", "grob-interface", "break-aligned-interface"],
         defaults: &[
             ("break-align-symbol", Literal::Symbol("left-edge")),
+            ("break-visibility", Literal::Visibility([false, false, true])),
             ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("ambitus", "extra-space", 1.15),
+                ("breathing-sign", "minimum-space", 0.0),
+                ("cue-end-clef", "extra-space", 0.8),
+                ("clef", "extra-space", 0.8),
+                ("cue-clef", "extra-space", 0.8),
+                ("signum-repetitionis", "extra-space", 0.0),
+                ("staff-bar", "extra-space", 0.0),
+                ("staff-ellipsis", "extra-space", 0.0),
+                ("key-cancellation", "extra-space", 0.0),
+                ("key-signature", "extra-space", 0.8),
+                ("time-signature", "extra-space", 1.0),
+                ("custos", "extra-space", 0.0),
+                ("first-note", "fixed-space", 2.0),
+                ("right-edge", "extra-space", 0.0),
+            ])),
+            ("X-extent", Literal::Pair(0.0, 0.0)),
+            ("Y-extent", Literal::Pair(0.0, 0.0)),
         ],
     },
     GrobDef {
@@ -165,9 +276,11 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "spaceable-grob-interface",
         ],
         defaults: &[
+            ("full-measure-extra-space", Literal::Number(1.0)),
             ("line-break-permission", Literal::Symbol("allow")),
             ("non-musical", Literal::Bool(true)),
             ("page-break-permission", Literal::Symbol("allow")),
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
         ],
     },
     GrobDef {
@@ -181,7 +294,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "note-column-interface",
             "separation-item-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+            ("Y-extent", Literal::Procedure(&axis_group::HEIGHT)),
+        ],
     },
     GrobDef {
         name: "NoteHead",
@@ -201,7 +317,11 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "staff-symbol-referencer-interface",
             "vaticana-ligature-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("stem-attachment", Literal::Procedure(&noteheads::CALC_STEM_ATTACHMENT)),
+            ("stencil", Literal::Procedure(&noteheads::PRINT)),
+            ("Y-offset", Literal::Procedure(&layout::STAFF_POSITION)),
+        ],
     },
     GrobDef {
         name: "NoteSpacing",
@@ -212,7 +332,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "note-spacing-interface",
             "spacing-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("same-direction-correction", Literal::Number(0.25)),
+            ("stem-spacing-correction", Literal::Number(0.5)),
+        ],
     },
     GrobDef {
         name: "PaperColumn",
@@ -227,7 +350,9 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "separation-item-interface",
             "spaceable-grob-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+        ],
     },
     GrobDef {
         name: "Rest",
@@ -241,7 +366,10 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "rhythmic-head-interface",
             "staff-symbol-referencer-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("stencil", Literal::Procedure(&rest::PRINT)),
+            ("Y-offset", Literal::Procedure(&rest::Y_OFFSET_CALLBACK)),
+        ],
     },
     GrobDef {
         name: "SpacingSpanner",
@@ -252,7 +380,15 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "spacing-options-interface",
             "spacing-spanner-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("base-shortest-duration", Literal::Moment(3, 16)),
+            (
+                "common-shortest-duration",
+                Literal::Procedure(&spacing::CALC_COMMON_SHORTEST_DURATION),
+            ),
+            ("shortest-duration-space", Literal::Number(2.0)),
+            ("spacing-increment", Literal::Number(1.2)),
+        ],
     },
     GrobDef {
         name: "StaffSpacing",
@@ -263,19 +399,38 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "spacing-interface",
             "staff-spacing-interface",
         ],
-        defaults: &[("non-musical", Literal::Bool(true))],
+        defaults: &[
+            ("non-musical", Literal::Bool(true)),
+            ("stem-spacing-correction", Literal::Number(0.4)),
+        ],
     },
     GrobDef {
         name: "StaffSymbol",
         kind: GrobKind::Spanner,
         interfaces: &["spanner-interface", "grob-interface", "staff-symbol-interface"],
-        defaults: &[],
+        defaults: &[
+            ("ledger-line-thickness", Literal::Procedure(&staff_symbol::LEDGER_LINE_THICKNESS)),
+            ("line-count", Literal::Number(5.0)),
+            ("stencil", Literal::Procedure(&staff_symbol::PRINT)),
+            ("thickness", Literal::Procedure(&staff_symbol::THICKNESS)),
+        ],
     },
     GrobDef {
         name: "Stem",
         kind: GrobKind::Item,
         interfaces: &["item-interface", "grob-interface", "stem-interface"],
-        defaults: &[],
+        defaults: &[
+            ("details", Literal::Details(&[
+                ("lengths", &[3.5, 3.5, 3.5, 4.25, 5.0, 6.0, 7.0, 8.0, 9.0]),
+                ("stem-shorten", &[1.0, 0.5, 0.25]),
+            ])),
+            ("direction", Literal::Procedure(&stem::CALC_DIRECTION)),
+            ("length", Literal::Procedure(&stem::CALC_LENGTH)),
+            ("neutral-direction", Literal::Number(-1.0)),
+            ("stencil", Literal::Procedure(&stem::PRINT)),
+            ("thickness", Literal::Procedure(&stem::THICKNESS)),
+            ("X-offset", Literal::Procedure(&stem::OFFSET_CALLBACK)),
+        ],
     },
     GrobDef {
         name: "StemStub",
@@ -319,7 +474,19 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         ],
         defaults: &[
             ("break-align-symbol", Literal::Symbol("time-signature")),
+            ("break-visibility", Literal::Visibility([true, true, true])),
+            ("extra-spacing-width", Literal::Pair(0.0, 0.8)),
             ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("ambitus", "extra-space", 1.0),
+                ("cue-clef", "extra-space", 1.5),
+                ("first-note", "fixed-space", 2.0),
+                ("right-edge", "extra-space", 0.5),
+                ("signum-repetitionis", "extra-space", 1.0),
+                ("staff-bar", "extra-space", 1.0),
+            ])),
+            ("stencil", Literal::Procedure(&timesignature::PRINT)),
+            ("style", Literal::Symbol("C")),
         ],
     },
     GrobDef {
@@ -331,7 +498,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "align-interface",
             "axis-group-interface",
         ],
-        defaults: &[],
+        defaults: &[("X-extent", Literal::Procedure(&axis_group::WIDTH))],
     },
     GrobDef {
         name: "VerticalAxisGroup",
@@ -343,6 +510,9 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "hara-kiri-group-spanner-interface",
             "outside-staff-axis-group-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("X-extent", Literal::Procedure(&axis_group::WIDTH)),
+            ("Y-extent", Literal::Procedure(&axis_group::HEIGHT)),
+        ],
     },
 ];

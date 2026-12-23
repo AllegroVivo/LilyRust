@@ -1,3 +1,5 @@
+use lily_font::BBox;
+
 use crate::Axis;
 
 /// An extent on one axis, in staff spaces.
@@ -29,6 +31,14 @@ impl Interval {
     pub fn shifted(self, by: f64) -> Interval {
         Interval { start: self.start + by, end: self.end + by }
     }
+
+    pub fn widened(self, by: Interval) -> Interval {
+        Interval { start: self.start + by.start, end: self.end + by.end }
+    }
+
+    pub fn overlap(self, other: Interval) -> Interval {
+        Interval { start: self.start.max(other.start), end: self.end.min(other.end) }
+    }
 }
 
 /// What a grob draws
@@ -49,6 +59,11 @@ pub enum Part {
 impl Stencil {
     pub fn empty() -> Stencil {
         Stencil { parts: Vec::new(), extent: [Interval::EMPTY; 2] }
+    }
+
+    pub(crate) fn glyph(name: &'static str, bbox: BBox) -> Stencil {
+        let extent = [Interval::new(bbox.sw.x, bbox.ne.x), Interval::new(bbox.sw.y, bbox.ne.y)];
+        Stencil { parts: vec![Part::Glyph { name, at: [0.0; 2] }], extent }
     }
 
     pub fn round_box(x: Interval, y: Interval, blot: f64) -> Stencil {

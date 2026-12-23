@@ -1,17 +1,35 @@
+pub(crate) mod axis_group;
+pub(crate) mod bar;
+pub(crate) mod break_align;
+pub(crate) mod clef;
+pub(crate) mod dot_column;
+pub(crate) mod dots;
+mod engraving;
+pub(crate) mod ledger_line;
 mod metrics;
+pub(crate) mod noteheads;
+pub(crate) mod rest;
+pub(crate) mod spacing;
+pub(crate) mod staff_symbol;
+pub(crate) mod stem;
 mod stencil;
+pub(crate) mod timesignature;
 #[cfg(test)]
 mod tests;
 
 use std::rc::Rc;
 
+use lily_font::EngravingDefaults;
 use lily_syntax::{Diagnostics, Severity};
 
+pub use engraving::{Engraving, PlacedColumn, PlacedGrob, engrave};
 pub use metrics::{Metrics, smufl_name};
 pub use stencil::{Interval, Part, Stencil};
 
 use crate::value::Call;
-use crate::{Axis, GrobId, Grobs, Object, Procedure, Side, Symbol, Value};
+use crate::{Axis, GrobId, Grobs, Layout, Object, Procedure, Side, Symbol, Value};
+
+pub(crate) const LINE_THICKNESS: f64 = 0.1;
 
 pub(crate) static X_PARENT_POSITIONING: Procedure =
     Procedure::grob("ly:grob::x-parent-positioning", |ts, grob| {
@@ -23,19 +41,28 @@ pub(crate) static Y_PARENT_POSITIONING: Procedure =
         ts.parent_positioning(grob, Axis::Y)
     });
 
+pub(crate) static STAFF_POSITION: Procedure =
+    Procedure::grob("ly:staff-symbol-referencer::callback", staff_position);
+
+fn staff_position(ts: &mut Typesetter<'_>, grob: GrobId) -> Value {
+    Value::Inexact(ts.number(grob, "staff-position").unwrap_or(0.0) / 2.0)
+}
+
 pub struct Typesetter<'a> {
     grobs: Grobs,
+    layout: &'a Layout,
     diagnostics: &'a mut Diagnostics,
     system: GrobId,
     pending: Vec<(GrobId, Symbol)>,
 }
 
 impl<'a> Typesetter<'a> {
-    pub fn new(grobs: Grobs, diagnostics: &'a mut Diagnostics) -> Self {
+    pub fn new(grobs: Grobs, layout: &'a Layout, diagnostics: &'a mut Diagnostics) -> Self {
         let system = grobs.ids().find(|&grob| grobs.def(grob).name == "System")
             .expect("translate makes a System");
-        let mut ts = Typesetter { grobs, diagnostics, system, pending: Vec::new() };
+        let mut ts = Typesetter { grobs, layout, diagnostics, system, pending: Vec::new() };
         ts.kill_hidden();
+        spacing::place_columns(&mut ts);
         ts
     }
 
@@ -45,6 +72,10 @@ impl<'a> Typesetter<'a> {
 
     pub fn system(&self) -> GrobId {
         self.system
+    }
+
+    pub(crate) fn metrics(&self) -> &'static dyn Metrics {
+        self.layout.metrics()
     }
 
     /// The value of `key` on `grob`.
@@ -70,6 +101,14 @@ impl<'a> Typesetter<'a> {
         self.property(grob, Symbol::new(key))?.number()
     }
 
+    /// The grob `grob` points to as `key`.
+    pub(crate) fn object(&self, grob: GrobId, key: &str) -> Option<GrobId> {
+        match self.grobs.object(grob, Symbol::new(key))? {
+            &Object::Grob(target) => Some(target),
+            Object::Array(_) => None,
+        }
+    }
+
     /// The grobs `grob` points to as the array `key`.
     pub(crate) fn array(&self, grob: GrobId, key: &str) -> Vec<GrobId> {
         match self.grobs.object(grob, Symbol::new(key)) {
@@ -83,6 +122,28 @@ impl<'a> Typesetter<'a> {
             Value::Stencil(stencil) => Some(stencil),
             _ => None,
         }
+    }
+
+    /// The glyph LilyPond calls `name`.
+    pub(crate) fn glyph(&mut self, name: &str) -> Stencil {
+        let smufl = smufl_name(name);
+        match smufl.and_then(|smufl| Some((smufl, self.metrics().bbox(smufl)?))) {
+            Some((smufl, bbox)) => Stencil::glyph(smufl, bbox),
+            None => {
+                self.warning(format!("the music font has no glyph for {name}"));
+                Stencil::empty()
+            },
+        }
+    }
+
+    /// A line weight from the font's engraving defaults, in multiples of `line-thickness`.
+    pub(crate) fn line_weight(
+        &self,
+        weight: fn(&EngravingDefaults) -> Option<f64>,
+        fallback: f64,
+    ) -> Value {
+        let weight = weight(self.metrics().engraving_defaults());
+        Value::Inexact(weight.map_or(fallback, |weight| weight / LINE_THICKNESS))
     }
 
     /// `grob`'s offset from its parent on `axis`
@@ -120,6 +181,18 @@ impl<'a> Typesetter<'a> {
         } else {
             self.stencil(grob).map_or(Interval::EMPTY, |stencil| stencil.extent(axis))
         }
+    }
+
+    /// The union of the extents of `group`'s live elements.
+    pub(crate) fn elements_extent(&mut self, group: GrobId, axis: Axis) -> Interval {
+        let mut extent = Interval::EMPTY;
+        for element in self.array(group, "elements") {
+            if !self.grobs.is_dead(element) {
+                let at  = self.coordinate(element, group, axis);
+                extent = extent.union(self.extent(element, axis).shifted(at));
+            }
+        }
+        extent
     }
 
     /// The paper column `item` is in.
@@ -172,6 +245,11 @@ impl<'a> Typesetter<'a> {
             self.property(parent, Symbol::new("positioning-done"));
         }
         Value::Inexact(0.0)
+    }
+
+    /// A problem with the score or the font, which layout can work around.
+    pub(crate) fn warning(&mut self, message: String) {
+        self.diagnostics.push_unplaced(Severity::Warning, message);
     }
 
     fn programming_error(&mut self, message: String) {

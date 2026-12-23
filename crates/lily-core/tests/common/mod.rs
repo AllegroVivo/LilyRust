@@ -28,6 +28,7 @@ pub const FIXTURES: &[(&str, &str, &str)] = &[
     fixture!("rests"),
     fixture!("time-3-4"),
     fixture!("time-2-2"),
+    fixture!("spacing"),
 ];
 
 /// Parses and lowers `text` as `test.ly` with the builtin bindings. Returns the music

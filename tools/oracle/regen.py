@@ -8,6 +8,10 @@
                       in translators.txt, in the contexts it names.
   <name>.display.scm  for each fixture that has one: what \\displayMusic prints for the
                       music, which must start on line 2.
+  <name>.layout.txt   for each fixture that has one: where layout.ily says LilyPond puts
+                      each grob, with its full layout.
+  emmentaler.txt      the glyph, attach and setting lines layout.ily prints for all of
+                      those, once each, sorted.
 
 Usage: python tools/oracle/regen.py
 """
@@ -18,6 +22,7 @@ import tempfile
 
 ORACLE = pathlib.Path(__file__).resolve().parent
 FIXTURES = ORACLE.parent.parent / "tests" / "fixtures"
+METRICS = ("glyph ", "attach ", "setting ")
 
 
 def lilypond(lines, folder, name):
@@ -58,6 +63,7 @@ def reduced_layout(folder):
                                         encoding="utf-8")
 
 
+metrics = set()
 with tempfile.TemporaryDirectory() as folder:
     folder = pathlib.Path(folder)
     reduced_layout(folder)
@@ -86,3 +92,15 @@ with tempfile.TemporaryDirectory() as folder:
             run = lilypond([lines[0], "\\void \\displayMusic " + lines[1]] + lines[2:], folder, name)
             display.write_bytes(run.stdout.replace("\r\n", "\n").encode("utf-8"))
             print(display.name, len(run.stdout.splitlines()), "lines")
+
+        layout = FIXTURES / f"{name}.layout.txt"
+        if layout.exists():
+            run = lilypond([lines[0] + ' \\include "layout.ily"'] + lines[1:], folder, name)
+            printed = run.stdout.replace("\r\n", "\n").splitlines(keepends=True)
+            metrics.update(line for line in printed if line.startswith(METRICS))
+            placed = "".join(line for line in printed if not line.startswith(METRICS))
+            layout.write_bytes(placed.encode("utf-8"))
+            print(layout.name, len(placed.splitlines()), "lines")
+
+(FIXTURES / "emmentaler.txt").write_bytes("".join(sorted(metrics)).encode("utf-8"))
+print("emmentaler.txt", len(metrics), "lines")

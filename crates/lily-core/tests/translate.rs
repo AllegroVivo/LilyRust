@@ -41,6 +41,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     trace!("note-columns"),
     trace!("dot-columns"),
     trace!("break-points"),
+    trace!("spacing"),
 ];
 
 /// The properties `trace.ily` prints, for each kind of context.

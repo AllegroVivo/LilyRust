@@ -55,6 +55,17 @@ impl Value {
         };
         Some(Interval::new(pair.0.number()?, pair.1.number()?))
     }
+
+    /// In an alist, what `key` is paired with.
+    pub(crate) fn assoc(&self, key: Symbol) -> Option<&Value> {
+        let Value::List(entries) = self else {
+            return None;
+        };
+        entries.iter().find_map(|entry| match entry {
+            Value::Pair(pair) if pair.0 == Value::Symbol(key) => Some(&pair.1),
+            _ => None,
+        })
+    }
 }
 
 impl From<Interval> for Value {

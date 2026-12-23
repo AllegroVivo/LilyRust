@@ -1,0 +1,157 @@
+BarLine@1 col 0.0000 sys 20.9549 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@15/2 col -1.0900 sys 85.7563 staff 0.0000 X [0.0000 1.0900] Y [-2.0000 2.0000]
+BarLine@2 col 0.0000 sys 32.1148 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@27/4 col 0.0000 sys 78.7281 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@3 col 0.0000 sys 42.0671 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@4 col 0.0000 sys 50.1298 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@5 col 0.0000 sys 58.2799 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BarLine@6 col 0.0000 sys 63.9679 staff 0.0000 X [0.0000 0.1900] Y [-2.0000 2.0000]
+BreakAlignGroup@0#1 col 0.0000 sys 0.0000 X [0.0000 0.0000] Y empty
+BreakAlignGroup@0#2 col 0.8000 sys 0.8000 X [0.0000 2.5650] Y empty
+BreakAlignGroup@0#3 col 5.0000 sys 5.0000 X [0.0000 1.7000] Y empty
+BreakAlignGroup@1#2 col 0.0000 sys 20.9549 X [0.0000 0.1900] Y empty
+BreakAlignGroup@15/2#2 col -1.0900 sys 85.7563 X [0.0000 1.0900] Y empty
+BreakAlignGroup@2#2 col 0.0000 sys 32.1148 X [0.0000 0.1900] Y empty
+BreakAlignGroup@27/4#2 col 0.0000 sys 78.7281 X [0.0000 0.1900] Y empty
+BreakAlignGroup@3#2 col 0.0000 sys 42.0671 X [0.0000 0.1900] Y empty
+BreakAlignGroup@4#2 col 0.0000 sys 50.1298 X [0.0000 0.1900] Y empty
+BreakAlignGroup@5#2 col 0.0000 sys 58.2799 X [0.0000 0.1900] Y empty
+BreakAlignGroup@6#2 col 0.0000 sys 63.9679 X [0.0000 0.1900] Y empty
+BreakAlignGroup@6#5 col 0.9400 sys 64.9079 X [0.0000 1.6047] Y empty
+BreakAlignment@0 col 0.0000 sys 0.0000 X [0.0000 6.7000] Y empty
+BreakAlignment@1 col 0.0000 sys 20.9549 X [0.0000 0.1900] Y empty
+BreakAlignment@15/2 col 0.0000 sys 86.8463 X [-1.0900 0.0000] Y empty
+BreakAlignment@2 col 0.0000 sys 32.1148 X [0.0000 0.1900] Y empty
+BreakAlignment@27/4 col 0.0000 sys 78.7281 X [0.0000 0.1900] Y empty
+BreakAlignment@3 col 0.0000 sys 42.0671 X [0.0000 0.1900] Y empty
+BreakAlignment@4 col 0.0000 sys 50.1298 X [0.0000 0.1900] Y empty
+BreakAlignment@5 col 0.0000 sys 58.2799 X [0.0000 0.1900] Y empty
+BreakAlignment@6 col 0.0000 sys 63.9679 X [0.0000 2.5447] Y empty
+Clef@0 col 0.8000 sys 0.8000 staff -1.0000 X [0.0000 2.5650] Y [-2.5500 4.8000]
+DotColumn@27/4 col 1.8273 sys 82.8021 staff 0.0000 X [0.0000 0.4500] Y empty
+DotColumn@7/4 col 1.8273 sys 31.2648 staff 0.0000 X [0.0000 0.4500] Y empty
+Dots@27/4 col 1.8273 sys 82.8021 staff 1.5000 X [0.0000 0.4500] Y [-0.2250 0.2250]
+Dots@7/4 col 1.8273 sys 31.2648 staff 0.5000 X [0.0000 0.4500] Y [-0.2250 0.2250]
+LedgerLineSpanner@0 sys 0.0000 staff 0.0000 X [8.3739 27.7005] Y [-3.1000 -2.9000]
+LeftEdge@0 col 0.0000 sys 0.0000 staff 0.0000 X [0.0000 0.0000] Y [0.0000 0.0000]
+NonMusicalPaperColumn@0 col 0.0000 sys 0.0000 X [0.0000 6.7000] Y empty
+NonMusicalPaperColumn@1 col 0.0000 sys 20.9549 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@15/2 col 0.0000 sys 86.8463 X [-1.0900 0.0000] Y empty
+NonMusicalPaperColumn@2 col 0.0000 sys 32.1148 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@27/4 col 0.0000 sys 78.7281 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@3 col 0.0000 sys 42.0671 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@4 col 0.0000 sys 50.1298 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@5 col 0.0000 sys 58.2799 X [0.0000 0.1900] Y empty
+NonMusicalPaperColumn@6 col 0.0000 sys 63.9679 X [0.0000 2.5447] Y empty
+NoteColumn@0 col 0.0000 sys 8.7000 staff 0.0000 X [0.0000 1.3042] Y [-3.5450 0.5000]
+NoteColumn@1 col 0.0000 sys 22.0449 staff 0.0000 X [0.0000 1.3773] Y [-1.5450 2.5000]
+NoteColumn@1/2 col 0.0000 sys 14.9902 staff 0.0000 X [0.0000 1.3042] Y [-1.5450 2.5000]
+NoteColumn@1/4 col 0.0000 sys 12.1491 staff 0.0000 X [0.0000 1.3042] Y [-3.0000 1.0450]
+NoteColumn@11/4 col 0.0000 sys 39.6051 staff 0.0000 X [0.0000 1.9620] Y [-0.5450 0.5450]
+NoteColumn@13/2 col 0.0000 sys 75.8554 staff 0.0000 X [0.0000 1.3042] Y [-3.3333 0.5450]
+NoteColumn@15/4 col 0.0000 sys 47.2571 staff 0.0000 X [0.0000 1.3042] Y [-3.3333 0.5450]
+NoteColumn@25/4 col 0.0000 sys 73.2074 staff 0.0000 X [0.0000 0.9500] Y [-1.2500 1.5625]
+NoteColumn@27/4 col 0.0000 sys 80.9748 staff 0.0000 X [0.0000 1.3773] Y [-2.5000 1.5450]
+NoteColumn@3/2 col 0.0000 sys 26.0702 staff 0.0000 X [0.0000 1.3042] Y [-3.5450 0.5000]
+NoteColumn@3/4 col 0.0000 sys 18.0822 staff 0.0000 X [0.0000 1.3042] Y [-3.3333 0.5450]
+NoteColumn@385/64 col 0.0000 sys 70.3169 staff 0.0000 X [0.0000 1.3042] Y [-3.0000 1.0450]
+NoteColumn@4 col 0.0000 sys 52.2198 staff 0.0000 X [0.0000 1.9620] Y [-1.0450 0.0450]
+NoteColumn@5/2 col 0.0000 sys 36.6029 staff 0.0000 X [0.0000 1.3042] Y [-3.3333 0.5450]
+NoteColumn@6 col 0.0000 sys 68.5127 staff 0.0000 X [0.0000 1.3042] Y [-3.0000 1.0450]
+NoteColumn@7/4 col 0.0000 sys 29.4375 staff 0.0000 X [0.0000 1.3773] Y [-3.3333 0.5450]
+NoteHead@0 col 0.0000 sys 8.7000 staff -3.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@1 col 0.0000 sys 22.0449 staff -1.0000 X [0.0000 1.3773] Y [-0.5450 0.5450]
+NoteHead@1/2 col 0.0000 sys 14.9902 staff -1.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@1/4 col 0.0000 sys 12.1491 staff 0.5000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@11/4 col 0.0000 sys 39.6051 staff 0.0000 X [0.0000 1.9620] Y [-0.5450 0.5450]
+NoteHead@13/2 col 0.0000 sys 75.8554 staff 0.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@15/4 col 0.0000 sys 47.2571 staff 0.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@27/4 col 0.0000 sys 80.9748 staff 1.0000 X [0.0000 1.3773] Y [-0.5450 0.5450]
+NoteHead@3/2 col 0.0000 sys 26.0702 staff -3.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@3/4 col 0.0000 sys 18.0822 staff 0.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@385/64 col 0.0000 sys 70.3169 staff 0.5000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@4 col 0.0000 sys 52.2198 staff -0.5000 X [0.0000 1.9620] Y [-0.5450 0.5450]
+NoteHead@5/2 col 0.0000 sys 36.6029 staff 0.0000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@6 col 0.0000 sys 68.5127 staff 0.5000 X [0.0000 1.3042] Y [-0.5450 0.5450]
+NoteHead@7/4 col 0.0000 sys 29.4375 staff 0.0000 X [0.0000 1.3773] Y [-0.5450 0.5450]
+NoteSpacing@0 col 0.0000 sys 8.7000 staff 0.0000 X empty Y empty
+NoteSpacing@1 col 0.0000 sys 22.0449 staff 0.0000 X empty Y empty
+NoteSpacing@1/2 col 0.0000 sys 14.9902 staff 0.0000 X empty Y empty
+NoteSpacing@1/4 col 0.0000 sys 12.1491 staff 0.0000 X empty Y empty
+NoteSpacing@11/4 col 0.0000 sys 39.6051 staff 0.0000 X empty Y empty
+NoteSpacing@13/2 col 0.0000 sys 75.8554 staff 0.0000 X empty Y empty
+NoteSpacing@15/4 col 0.0000 sys 47.2571 staff 0.0000 X empty Y empty
+NoteSpacing@25/4 col 0.0000 sys 73.2074 staff 0.0000 X empty Y empty
+NoteSpacing@27/4 col 0.0000 sys 80.9748 staff 0.0000 X empty Y empty
+NoteSpacing@3/2 col 0.0000 sys 26.0702 staff 0.0000 X empty Y empty
+NoteSpacing@3/4 col 0.0000 sys 18.0822 staff 0.0000 X empty Y empty
+NoteSpacing@385/64 col 0.0000 sys 70.3169 staff 0.0000 X empty Y empty
+NoteSpacing@4 col 0.0000 sys 52.2198 staff 0.0000 X empty Y empty
+NoteSpacing@5/2 col 0.0000 sys 36.6029 staff 0.0000 X empty Y empty
+NoteSpacing@6 col 0.0000 sys 68.5127 staff 0.0000 X empty Y empty
+NoteSpacing@7/4 col 0.0000 sys 29.4375 staff 0.0000 X empty Y empty
+PaperColumn@0 col 0.0000 sys 8.7000 X [0.0000 1.3042] Y empty
+PaperColumn@1 col 0.0000 sys 22.0449 X [0.0000 1.3773] Y empty
+PaperColumn@1/2 col 0.0000 sys 14.9902 X [0.0000 1.3042] Y empty
+PaperColumn@1/4 col 0.0000 sys 12.1491 X [0.0000 1.3042] Y empty
+PaperColumn@11/4 col 0.0000 sys 39.6051 X [0.0000 1.9620] Y empty
+PaperColumn@13/2 col 0.0000 sys 75.8554 X [0.0000 1.3042] Y empty
+PaperColumn@15/4 col 0.0000 sys 47.2571 X [0.0000 1.3042] Y empty
+PaperColumn@25/4 col 0.0000 sys 73.2074 X [0.0000 0.9500] Y empty
+PaperColumn@27/4 col 0.0000 sys 80.9748 X [0.0000 2.2773] Y empty
+PaperColumn@3/2 col 0.0000 sys 26.0702 X [0.0000 1.3042] Y empty
+PaperColumn@3/4 col 0.0000 sys 18.0822 X [0.0000 1.3042] Y empty
+PaperColumn@385/64 col 0.0000 sys 70.3169 X [0.0000 1.3042] Y empty
+PaperColumn@4 col 0.0000 sys 52.2198 X [0.0000 1.9620] Y empty
+PaperColumn@5/2 col 0.0000 sys 36.6029 X [0.0000 1.3042] Y empty
+PaperColumn@6 col 0.0000 sys 68.5127 X [0.0000 1.3042] Y empty
+PaperColumn@7/4 col 0.0000 sys 29.4375 X [0.0000 2.2773] Y empty
+Rest@25/4 col 0.0000 sys 73.2074 staff 0.0000 X [0.0000 0.9500] Y [-1.2500 1.5625]
+SpacingSpanner@0 sys 0.0000 X empty Y empty
+StaffSpacing@0 col 0.0000 sys 0.0000 staff 0.0000 X empty Y empty
+StaffSpacing@1 col 0.0000 sys 20.9549 staff 0.0000 X empty Y empty
+StaffSpacing@15/2 col 0.0000 sys 86.8463 staff 0.0000 X empty Y empty
+StaffSpacing@2 col 0.0000 sys 32.1148 staff 0.0000 X empty Y empty
+StaffSpacing@27/4 col 0.0000 sys 78.7281 staff 0.0000 X empty Y empty
+StaffSpacing@3 col 0.0000 sys 42.0671 staff 0.0000 X empty Y empty
+StaffSpacing@4 col 0.0000 sys 50.1298 staff 0.0000 X empty Y empty
+StaffSpacing@5 col 0.0000 sys 58.2799 staff 0.0000 X empty Y empty
+StaffSpacing@6 col 0.0000 sys 63.9679 staff 0.0000 X empty Y empty
+StaffSymbol@0 sys 0.0000 staff 0.0000 X [0.0500 86.7963] Y [-2.0500 2.0500]
+Stem@0 col 1.2392 sys 9.9392 staff 0.0000 X [-0.0650 0.0650] Y [-2.8139 0.5000]
+Stem@1 col 1.3123 sys 23.3572 staff 0.0000 X [-0.0650 0.0650] Y [-0.7410 2.5000]
+Stem@1/2 col 1.2392 sys 16.2294 staff 0.0000 X [-0.0650 0.0650] Y [-0.8139 2.5000]
+Stem@1/4 col 0.0650 sys 12.2141 staff 0.0000 X [-0.0650 0.0650] Y [-3.0000 0.3139]
+Stem@11/4 col 0.9810 sys 40.5861 staff 0.0000 X empty Y empty
+Stem@13/2 col 0.0650 sys 75.9204 staff 0.0000 X [-0.0650 0.0650] Y [-3.3333 -0.1861]
+Stem@15/4 col 0.0650 sys 47.3221 staff 0.0000 X [-0.0650 0.0650] Y [-3.3333 -0.1861]
+Stem@25/4 col 0.4750 sys 73.6824 staff 0.0000 X empty Y empty
+Stem@27/4 col 0.0650 sys 81.0398 staff 0.0000 X [-0.0650 0.0650] Y [-2.5000 0.7410]
+Stem@3/2 col 1.2392 sys 27.3095 staff 0.0000 X [-0.0650 0.0650] Y [-2.8139 0.5000]
+Stem@3/4 col 0.0650 sys 18.1472 staff 0.0000 X [-0.0650 0.0650] Y [-3.3333 -0.1861]
+Stem@385/64 col 0.0650 sys 70.3819 staff 0.0000 X [-0.0650 0.0650] Y [-3.0000 0.3139]
+Stem@4 col 0.9810 sys 53.2008 staff 0.0000 X empty Y empty
+Stem@5/2 col 0.0650 sys 36.6679 staff 0.0000 X [-0.0650 0.0650] Y [-3.3333 -0.1861]
+Stem@6 col 0.0650 sys 68.5777 staff 0.0000 X [-0.0650 0.0650] Y [-3.0000 0.3139]
+Stem@7/4 col 0.0650 sys 29.5025 staff 0.0000 X [-0.0650 0.0650] Y [-3.3333 -0.2590]
+StemStub@0 col 0.0000 sys 8.7000 staff 0.0000 X empty Y empty
+StemStub@1 col 0.0000 sys 22.0449 staff 0.0000 X empty Y empty
+StemStub@1/2 col 0.0000 sys 14.9902 staff 0.0000 X empty Y empty
+StemStub@1/4 col 0.0000 sys 12.1491 staff 0.0000 X empty Y empty
+StemStub@11/4 col 0.0000 sys 39.6051 staff 0.0000 X empty Y empty
+StemStub@13/2 col 0.0000 sys 75.8554 staff 0.0000 X empty Y empty
+StemStub@15/4 col 0.0000 sys 47.2571 staff 0.0000 X empty Y empty
+StemStub@25/4 col 0.0000 sys 73.2074 staff 0.0000 X empty Y empty
+StemStub@27/4 col 0.0000 sys 80.9748 staff 0.0000 X empty Y empty
+StemStub@3/2 col 0.0000 sys 26.0702 staff 0.0000 X empty Y empty
+StemStub@3/4 col 0.0000 sys 18.0822 staff 0.0000 X empty Y empty
+StemStub@385/64 col 0.0000 sys 70.3169 staff 0.0000 X empty Y empty
+StemStub@4 col 0.0000 sys 52.2198 staff 0.0000 X empty Y empty
+StemStub@5/2 col 0.0000 sys 36.6029 staff 0.0000 X empty Y empty
+StemStub@6 col 0.0000 sys 68.5127 staff 0.0000 X empty Y empty
+StemStub@7/4 col 0.0000 sys 29.4375 staff 0.0000 X empty Y empty
+SystemStartBar@0 sys 0.0000 X empty Y empty
+TimeSignature@0 col 5.0000 sys 5.0000 staff 0.0000 X [0.0000 1.7000] Y [-1.0000 1.0000]
+TimeSignature@6 col 0.9400 sys 64.9079 staff 0.0000 X [0.0000 1.6047] Y [-2.0160 2.0001]
+VerticalAlignment@0 sys 0.0000 X [0.0000 86.8463] Y [-7.3290 0.0210]
+VerticalAxisGroup@0 sys 0.0000 staff 0.0000 X [0.0000 86.8463] Y [-3.5500 3.8000]

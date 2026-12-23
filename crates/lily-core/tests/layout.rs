@@ -1,0 +1,412 @@
+//! Layout (D33). Each M1 fixture's `.layout.txt` is what LilyPond 2.24.4 printed with
+//! `tools/oracle/layout.ily`: each live grob's offset from its column, the system and its
+//! staff, and its extents. So is `spacing`'s, for the spacing rules the others don't reach.
+//! We lay the fixtures out with the metrics LilyPond used, from
+//! `tests/fixtures/emmentaler.txt`, and compare within 0.001 staff spaces. With Bravura's
+//! metrics the `Engraving` is a snapshot.
+//! `python tools/oracle/regen.py` rewrites the fixtures.
+
+use std::cell::RefCell;
+use std::fmt::Write;
+use std::rc::Rc;
+use std::sync::LazyLock;
+
+use lily_core::{
+    Axis, ContextId, Engraving, GrobId, GrobKind, Grobs, Interval, Layout, Metrics, Moment,
+    Rational, Source, Symbol, Translation, Translator, Typesetter, engrave, lower, smufl_name,
+    translate,
+};
+use lily_font::{BBox, EngravingDefaults, Font, Point};
+use lily_syntax::{Builtins, Diagnostics, SourceMap, parse};
+
+macro_rules! fixture {
+    ($name:literal) => {
+        (
+            $name,
+            include_str!(concat!("../../../tests/fixtures/", $name, ".ly")),
+            include_str!(concat!("../../../tests/fixtures/", $name, ".layout.txt")),
+        )
+    };
+}
+
+const FIXTURES: &[(&str, &str, &str)] = &[
+    fixture!("m1"),
+    fixture!("dots"),
+    fixture!("stems"),
+    fixture!("rests"),
+    fixture!("time-3-4"),
+    fixture!("time-2-2"),
+    fixture!("spacing"),
+];
+
+/// A field of a probe line: a number, an extent, or `None` for an empty extent.
+type Field = (String, Option<Vec<f64>>);
+/// A probe line's label and fields.
+type Fields = (String, Vec<Field>);
+
+/// LilyPond's `line-thickness`, which its line weights are counted in.
+const LINE_THICKNESS: f64 = 0.1;
+
+/// The metrics LilyPond used, under SMuFL's names.
+struct Emmentaler {
+    boxes: Vec<(&'static str, BBox)>,
+    anchors: Vec<(&'static str, &'static str, Point)>,
+    defaults: EngravingDefaults,
+}
+
+impl Metrics for Emmentaler {
+    fn bbox(&self, glyph: &str) -> Option<BBox> {
+        self.boxes.iter().find(|(name, _)| *name == glyph).map(|&(_, bbox)| bbox)
+    }
+
+    fn anchor(&self, glyph: &str, anchor: &str) -> Option<Point> {
+        self.anchors.iter().find(|&&(name, a, _)| name == glyph && a == anchor).map(|a| a.2)
+    }
+
+    fn engraving_defaults(&self) -> &EngravingDefaults {
+        &self.defaults
+    }
+}
+
+static EMMENTALER: LazyLock<Emmentaler> =
+    LazyLock::new(|| emmentaler(include_str!("../../../tests/fixtures/emmentaler.txt")));
+
+fn number(word: &str) -> f64 {
+    word.trim_matches(['[', ']', '(', ')']).parse().unwrap_or_else(|_| panic!("{word} is a number"))
+}
+
+fn smufl(name: &str) -> &'static str {
+    smufl_name(name).unwrap_or_else(|| panic!("{name} has a SMuFL name"))
+}
+
+/// Reads the table `regen.py` writes. A stem attachment, in LilyPond's halves of the head
+/// from its centre, becomes the anchor SMuFL would give. LilyPond's line weights, in
+/// multiples of `line-thickness`, become engraving defaults.
+fn emmentaler(text: &str) -> Emmentaler {
+    let lines: Vec<Vec<&str>> =
+        text.lines().map(|line| line.split_whitespace().collect()).collect();
+    let mut boxes = Vec::new();
+    for words in &lines {
+        if let ["glyph", name, "X", left, right, "Y", bottom, top] = words[..] {
+            let sw = Point { x: number(left), y: number(bottom) };
+            let ne = Point { x: number(right), y: number(top) };
+            boxes.push((smufl(name), BBox { sw, ne }));
+        }
+    }
+    let defaults = EngravingDefaults::default();
+    let mut metrics = Emmentaler { boxes, anchors: Vec::new(), defaults };
+    let width = |glyph| metrics.bbox(glyph).map(|bbox| bbox.ne.x - bbox.sw.x).expect("a glyph");
+    let black = width("noteheadBlack");
+    let mut defaults = EngravingDefaults {
+        staff_line_thickness: Some(LINE_THICKNESS),
+        ..Default::default()
+    };
+    let mut anchors = Vec::new();
+    for words in &lines {
+        let weight = |word| Some(number(word) * LINE_THICKNESS);
+        match words[..] {
+            ["glyph", ..] => {},
+            ["attach", name, direction, along, across] => {
+                let glyph = smufl(name);
+                let bbox = metrics.bbox(glyph).expect("a glyph");
+                let half_x = (bbox.ne.x - bbox.sw.x) / 2.0;
+                let half_y = (bbox.ne.y - bbox.sw.y) / 2.0;
+                let x = bbox.sw.x + half_x + number(along) * half_x;
+                let y = bbox.sw.y + half_y + number(across) * half_y;
+                let anchor = if direction == "up" { "stemUpSE" } else { "stemDownNW" };
+                anchors.push((glyph, anchor, Point { x, y }));
+            },
+            ["setting", "System", "line-thickness", value] => {
+                assert_eq!(number(value), LINE_THICKNESS);
+            },
+            ["setting", "Stem", "thickness", value] => defaults.stem_thickness = weight(value),
+            ["setting", "BarLine", "hair-thickness", value] => {
+                defaults.thin_barline_thickness = weight(value);
+            },
+            ["setting", "BarLine", "thick-thickness", value] => {
+                defaults.thick_barline_thickness = weight(value);
+            },
+            ["setting", "BarLine", "kern", value] => defaults.barline_separation = weight(value),
+            ["setting", "LedgerLineSpanner", "length-fraction", value] => {
+                defaults.leger_line_extension = Some(number(value) * black);
+            },
+            ["setting", "LedgerLineSpanner", "minimum-length-fraction", _] => {},
+            ["setting", "StaffSymbol", "ledger-line-thickness", lines, ".", spaces] => {
+                let thickness = number(lines) * LINE_THICKNESS + number(spaces);
+                defaults.leger_line_thickness = Some(thickness);
+            },
+            _ => panic!("emmentaler.txt has an unknown line: {}", words.join(" ")),
+        }
+    }
+    metrics.anchors = anchors;
+    metrics.defaults = defaults;
+    metrics
+}
+
+/// Notes each grob as the Score sees it made, to name it as the probe does.
+struct Made {
+    made: Rc<RefCell<Vec<(GrobId, Moment)>>>,
+    score: bool,
+}
+
+impl Translator for Made {
+    fn acknowledges(&self) -> &'static [&'static str] {
+        if self.score { &["grob-interface"] } else { &[] }
+    }
+
+    fn initialize(&mut self, cx: &mut Translation, context: ContextId) {
+        self.score = cx.name(context) == Symbol::new("Score");
+    }
+
+    fn acknowledge(
+        &mut self,
+        cx: &mut Translation,
+        _: ContextId,
+        grob: GrobId,
+        _: &str,
+        _: Source,
+    ) {
+        self.made.borrow_mut().push((grob, cx.now()));
+    }
+}
+
+/// `<name>@<moment>`, with `#1`, `#2`... in the order they were made when that names
+/// several.
+fn labels(made: &[(GrobId, Moment)], grobs: &Grobs) -> Vec<(GrobId, String)> {
+    made.iter().map(|&(grob, now)| {
+        let name = grobs.def(grob).name;
+        let same: Vec<_> = made.iter()
+            .filter(|&&(other, then)| grobs.def(other).name == name && then == now)
+            .collect();
+        let mut label = format!("{name}@{:?}", now.main());
+        if same.len() > 1 {
+            let k = same.iter().position(|&&(other, _)| other == grob).expect("itself");
+            write!(label, "#{}", k + 1).unwrap();
+        }
+        (grob, label)
+    }).collect()
+}
+
+fn format_number(x: f64) -> String {
+    format!("{:.4}", if x.abs() < 0.00005 { 0.0 } else { x })
+}
+
+fn format_extent(extent: Interval) -> String {
+    if extent.is_empty() {
+        "empty".into()
+    } else {
+        format!("[{} {}]", format_number(extent.start), format_number(extent.end))
+    }
+}
+
+/// What the probe prints for `grob`. The VerticalAlignment's Y extent waits for vertical
+/// spacing.
+fn line(ts: &mut Typesetter<'_>, grob: GrobId, label: &str, staff: GrobId) -> String {
+    let (name, kind) = (ts.grobs().def(grob).name, ts.grobs().def(grob).kind);
+    let mut out = label.to_string();
+    if kind == GrobKind::Item {
+        let column = ts.column(grob);
+        write!(out, " col {}", format_number(ts.coordinate(grob, column, Axis::X))).unwrap();
+    }
+    let system = ts.system();
+    write!(out, " sys {}", format_number(ts.coordinate(grob, system, Axis::X))).unwrap();
+    let mut parent = Some(grob);
+    while let Some(at) = parent.filter(|&at| at != staff) {
+        parent = ts.grobs().parent(at, Axis::Y);
+    }
+    if parent.is_some() {
+        write!(out, " staff {}", format_number(ts.coordinate(grob, staff, Axis::Y))).unwrap();
+    }
+    let mut extent = |axis| match name {
+        // Its extents are left unset, so the probe reads its stencil's.
+        "LedgerLineSpanner" => ts.stencil(grob).map_or(Interval::EMPTY, |s| s.extent(axis)),
+        _ => ts.extent(grob, axis),
+    };
+    write!(out, " X {}", format_extent(extent(Axis::X))).unwrap();
+    if name != "VerticalAlignment" {
+        write!(out, " Y {}", format_extent(extent(Axis::Y))).unwrap();
+    }
+    out + "\n"
+}
+
+/// Translates the score in `text`, with `metrics` for its layout, and gives its grobs and
+/// their labels to `lay_out`, which must not find a problem.
+fn laid_out<T>(
+    text: &str,
+    metrics: &'static dyn Metrics,
+    lay_out: impl FnOnce(Grobs, &Layout, &mut Diagnostics, &[(GrobId, String)], &SourceMap) -> T,
+) -> T {
+    let made = Rc::new(RefCell::new(Vec::new()));
+    let mut layout = Layout::default();
+    layout.set_metrics(metrics);
+    let shared = made.clone();
+    layout.add_translator(Symbol::new("Made"), move || {
+        Box::new(Made { made: shared.clone(), score: false })
+    });
+    let score = layout.context_mut(Symbol::new("Score")).expect("a built-in context");
+    score.consists.push(Symbol::new("Made"));
+    let mut sources = SourceMap::default();
+    let id = sources.add("test.ly", text);
+    let mut diagnostics = Diagnostics::default();
+    let parse = parse(sources.file(id), &mut Builtins::default(), &mut diagnostics);
+    let music = lower(&parse, &mut diagnostics);
+    let grobs = translate(&music[0], &layout, &mut diagnostics).expect("grobs");
+    let labels = labels(&made.borrow(), &grobs);
+    let result = lay_out(grobs, &layout, &mut diagnostics, &labels, &sources);
+    assert_eq!(diagnostics.render(&sources), "");
+    result
+}
+
+/// Each live grob's line, as the probe prints them, sorted.
+fn probed(text: &str) -> String {
+    laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, labels, _| {
+        let staff = grobs.ids().find(|&grob| grobs.def(grob).name == "VerticalAxisGroup")
+            .expect("a staff");
+        let mut ts = Typesetter::new(grobs, layout, diagnostics);
+        let mut lines = Vec::new();
+        for (grob, label) in labels {
+            if !ts.grobs().is_dead(*grob) {
+                lines.push(line(&mut ts, *grob, label, staff));
+            }
+        }
+        lines.sort();
+        lines.concat()
+    })
+}
+
+/// Prints all of `engraving`. A span is printed as where it starts, `line:column`.
+fn print(engraving: &Engraving, labels: &[(GrobId, String)], sources: &SourceMap) -> String {
+    let label = |id| labels.iter().find(|(grob, _)| *grob == id).map_or("System", |(_, l)| l);
+    let [x, y] = engraving.extent.map(format_extent);
+    let mut out = format!("system X {x} Y {y}\nstaff lines {:?}\n", engraving.staff_lines);
+    for column in &engraving.columns {
+        let x = format_number(column.x);
+        writeln!(out, "column {} when {:?} x {x}", label(column.id), column.when.main()).unwrap();
+    }
+    let mut grobs: Vec<String> = engraving.grobs.iter().map(|grob| {
+        assert!(label(grob.id).starts_with(grob.name), "{} is {}", label(grob.id), grob.name);
+        let ([at_x, at_y], [x, y]) =
+            (grob.at.map(format_number), grob.extent.map(format_extent));
+        let from = grob.span.map_or(String::new(), |span| {
+            let start = sources.file(span.file).line_col(span.start);
+            format!(" from {}:{}", start.line, start.col)
+        });
+        format!("{} at {at_x} {at_y} X {x} Y {y}{from}\n", label(grob.id))
+    }).collect();
+    grobs.sort();
+    out + &grobs.concat()
+}
+
+fn fields(line: &str) -> Fields {
+    let mut words = line.split_whitespace();
+    let label = words.next().expect("a label").to_string();
+    let mut fields = Vec::new();
+    while let Some(key) = words.next() {
+        let value = match words.next().expect("a value") {
+            "empty" => None,
+            word if word.starts_with('[') => {
+                Some(vec![number(word), number(words.next().expect("an end"))])
+            },
+            word => Some(vec![number(word)]),
+        };
+        fields.push((key.to_string(), value));
+    }
+    (label, fields)
+}
+
+/// LilyPond's line with what `line` prints of ours.
+fn lilyponds(line: &str) -> Fields {
+    let (label, mut fields) = fields(line);
+    fields.retain(|(key, _)| key != "Y" || !label.starts_with("VerticalAlignment@"));
+    (label, fields)
+}
+
+/// Whether the fields match, each number within 0.001.
+fn close(ours: &[Field], theirs: &[Field]) -> bool {
+    let near = |x: &[f64], y: &[f64]| {
+        x.len() == y.len() && x.iter().zip(y).all(|(x, y)| (x - y).abs() <= 0.001)
+    };
+    ours.len() == theirs.len() && ours.iter().zip(theirs).all(|((a, x), (b, y))| {
+        a == b && match (x, y) {
+            (Some(x), Some(y)) => near(x, y),
+            (x, y) => x == y,
+        }
+    })
+}
+
+#[test]
+fn layout_matches_lilypond_with_its_metrics() {
+    let mut out = String::new();
+    for &(name, text, lilypond) in FIXTURES {
+        let ours = probed(text);
+        let ours: Vec<_> = ours.lines().map(fields).collect();
+        let theirs: Vec<_> = lilypond.lines().map(lilyponds).collect();
+        for (label, fields) in &theirs {
+            match ours.iter().find(|(ours, _)| ours == label) {
+                None => writeln!(out, "{name}: {label} is missing").unwrap(),
+                Some((_, ours)) if !close(ours, fields) => {
+                    let lines = format!("  ours     {ours:?}\n  LilyPond {fields:?}");
+                    writeln!(out, "{name}: {label}\n{lines}").unwrap();
+                },
+                Some(_) => {},
+            }
+        }
+        for (label, _) in &ours {
+            if !theirs.iter().any(|(theirs, _)| theirs == label) {
+                writeln!(out, "{name}: {label} is alive, but not in LilyPond's").unwrap();
+            }
+        }
+    }
+    assert!(out.is_empty(), "{out}");
+}
+
+#[test]
+fn layout_with_bravura() {
+    for &(name, text, _) in FIXTURES {
+        let engraving =
+            laid_out(text, Font::bravura(), |grobs, layout, diagnostics, labels, sources| {
+                print(&engrave(grobs, layout, diagnostics), labels, sources)
+            });
+        insta::assert_snapshot!(format!("bravura_{name}"), engraving);
+    }
+}
+
+/// Spacing rules that no fixture reaches: how far LilyPond puts a moment's first column
+/// from the one before it.
+#[test]
+fn gaps_match_lilypond() {
+    let quarters = "b'4 b' b' b' b' b' b' b'";
+    let cases = [
+        // Two measures' shortest notes tie, and the shorter sets the spacing.
+        ("{ b'4 b' b' b' b'4*1/2 b' b' b' b'4 b' b'1 }", (9, 8), 2.5042),
+        // One measure of three doesn't, and its short notes get less room.
+        ("{ b'4 b' b' b' b'4*1/2 b' b'4 b' b' b' b' b' b' }", (9, 8), 2.1042),
+        // A whole note has no stem to correct for.
+        ("{ c'4 g'1*3/4 }", (1, 4), 3.0022),
+        // Nothing passes over a bar line.
+        ("{ b'2. e1 b'4 }", (1, 1), 2.462),
+        // Notes far enough apart in height may overlap.
+        (&format!("{{ {quarters} b'4*1/64 c'4*1/64 b'4*31/32 b' b' b' }}"), (513, 256), 0.9538),
+        (&format!("{{ {quarters} b'4*1/64 b'4*1/64 b'4*31/32 b' b' b' }}"), (513, 256), 1.8042),
+        // LilyPond has 1.7743 here, since it follows the curves of the heads.
+        (&format!("{{ {quarters} e''4*1/64 b'4*1/64 b'4*31/32 b' b' b' }}"), (513, 256), 1.8042),
+        // A time signature keeps more room after it than a note does.
+        ("{ s4 b'4 s2 b'1 }", (1, 4), 10.498),
+    ];
+    for (text, (num, den), lilypond) in cases {
+        let columns = laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, _, _| {
+            engrave(grobs, layout, diagnostics).columns
+        });
+        let when = Moment::new(Rational::new(num, den));
+        let at = columns.iter().position(|column| column.when == when).expect("a column");
+        let gap = columns[at].x - columns[at - 1].x;
+        assert!((gap - lilypond).abs() <= 0.001, "{text}: {gap}, not {lilypond}");
+    }
+}
+
+/// An editor lays out on a worker thread and sends the result to its window (D10).
+#[test]
+fn an_engraving_can_change_threads() {
+    fn sent<T: Send + 'static>() {}
+    sent::<Engraving>();
+}

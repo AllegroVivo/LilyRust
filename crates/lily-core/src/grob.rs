@@ -2,7 +2,7 @@ mod defs;
 
 use std::rc::Rc;
 
-use crate::{Music, Procedure, PropertyMap, Symbol, Value};
+use crate::{Moment, Music, Procedure, PropertyMap, Rational, Symbol, Value};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub struct GrobId(usize);
@@ -37,6 +37,7 @@ pub struct GrobDef {
 pub enum Literal {
     Bool(bool),
     Number(f64),
+    Moment(i64, i64),
     String(&'static str),
     Symbol(&'static str),
     Pair(f64, f64),
@@ -54,6 +55,7 @@ impl Literal {
         match self {
             Literal::Bool(b) => Value::Bool(b),
             Literal::Number(x) => Value::Inexact(x),
+            Literal::Moment(n, d) => Value::Moment(Moment::new(Rational::new(n, d))),
             Literal::String(s) => Value::String(s.into()),
             Literal::Symbol(name) => symbol(name),
             Literal::Pair(a, b) => Value::pair(Value::Inexact(a), Value::Inexact(b)),
@@ -219,6 +221,10 @@ impl Grobs {
 
     pub fn translation(&self, grob: GrobId, axis: Axis) -> f64 {
         self.grobs[grob.0].translation[axis as usize]
+    }
+    
+    pub(crate) fn translate(&mut self, grob: GrobId, axis: Axis, by: f64) {
+        self.grobs[grob.0].translation[axis as usize] += by
     }
 
     /// Adds `element` to the elements of `group`.
