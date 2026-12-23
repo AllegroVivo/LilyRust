@@ -78,6 +78,11 @@ impl Stencil {
         self.extent[axis as usize]
     }
 
+    pub(crate) fn with_extent(mut self, axis: Axis, extent: Interval) -> Stencil {
+        self.extent[axis as usize] = extent;
+        self
+    }
+
     pub fn translated(mut self, axis: Axis, by: f64) -> Stencil {
         let axis = axis as usize;
         for part in &mut self.parts {

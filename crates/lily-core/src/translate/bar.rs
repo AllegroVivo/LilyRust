@@ -17,8 +17,10 @@ impl Translator for BarLines {
         };
         match glyph {
             Some(glyph) => {
+                let origin = cx.origin(context, Symbol::new("whichBar"));
                 let bar = cx.make_item("BarLine", None);
                 let grobs = cx.grobs_mut();
+                grobs.set_origin(bar, origin);
                 grobs.set(bar, Symbol::new("glyph"), glyph.clone());
                 grobs.set(bar, Symbol::new("glyph-left"), glyph);
             },

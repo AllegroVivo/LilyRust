@@ -23,20 +23,20 @@ column NonMusicalPaperColumn@4 when 4 x 51.4894
 BarLine@1 at 20.4262 0.0000 X [20.4262 20.5862] Y [-2.0000 2.0000]
 BarLine@2 at 29.8446 0.0000 X [29.8446 30.0046] Y [-2.0000 2.0000]
 BarLine@3 at 42.5833 0.0000 X [42.5833 42.7433] Y [-2.0000 2.0000]
-BarLine@4 at 50.4294 0.0000 X [50.4294 51.4894] Y [-2.0000 2.0000]
+BarLine@4 at 50.4294 0.0000 X [50.4294 51.4894] Y [-2.0000 2.0000] from 5:35
 BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
-BreakAlignGroup@0#2 at 0.8000 0.0000 X [0.8000 3.4840] Y empty
+BreakAlignGroup@0#2 at 0.8000 0.0000 X [0.8000 3.4840] Y empty from 3:3
 BreakAlignGroup@0#3 at 4.9800 0.0000 X [5.0000 6.6760] Y empty from 4:3
 BreakAlignGroup@1#2 at 20.4262 0.0000 X [20.4262 20.5862] Y empty
 BreakAlignGroup@2#2 at 29.8446 0.0000 X [29.8446 30.0046] Y empty
 BreakAlignGroup@3#2 at 42.5833 0.0000 X [42.5833 42.7433] Y empty
-BreakAlignGroup@4#2 at 50.4294 0.0000 X [50.4294 51.4894] Y empty
+BreakAlignGroup@4#2 at 50.4294 0.0000 X [50.4294 51.4894] Y empty from 5:35
 BreakAlignment@0 at 0.0000 0.0000 X [0.0000 6.6760] Y empty
 BreakAlignment@1 at 20.4262 0.0000 X [20.4262 20.5862] Y empty
 BreakAlignment@2 at 29.8446 0.0000 X [29.8446 30.0046] Y empty
 BreakAlignment@3 at 42.5833 0.0000 X [42.5833 42.7433] Y empty
 BreakAlignment@4 at 51.4894 0.0000 X [50.4294 51.4894] Y empty
-Clef@0 at 0.8000 -1.0000 X [0.8000 3.4840] Y [-3.6320 3.3920]
+Clef@0 at 0.8000 -1.0000 X [0.8000 3.4840] Y [-3.6320 3.3920] from 3:3
 LedgerLineSpanner@0 at 0.0000 0.0000 X empty Y empty
 LeftEdge@0 at 0.0000 0.0000 X [0.0000 0.0000] Y [0.0000 0.0000]
 NonMusicalPaperColumn@0 at 0.0000 0.0000 X [0.0000 6.6760] Y empty

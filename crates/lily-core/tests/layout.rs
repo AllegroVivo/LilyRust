@@ -3,7 +3,8 @@
 //! staff, and its extents. So is `spacing`'s, for the spacing rules the others don't reach.
 //! We lay the fixtures out with the metrics LilyPond used, from
 //! `tests/fixtures/emmentaler.txt`, and compare within 0.001 staff spaces. With Bravura's
-//! metrics the `Engraving` is a snapshot.
+//! metrics the `Engraving` is a snapshot. Each fixture's `.stencils.txt` is what each grob
+//! draws, from the same probe, and is compared in the same way (D34).
 //! `python tools/oracle/regen.py` rewrites the fixtures.
 
 use std::cell::RefCell;
@@ -12,9 +13,9 @@ use std::rc::Rc;
 use std::sync::LazyLock;
 
 use lily_core::{
-    Axis, ContextId, Engraving, GrobId, GrobKind, Grobs, Interval, Layout, Metrics, Moment,
-    Rational, Source, Symbol, Translation, Translator, Typesetter, engrave, lower, smufl_name,
-    translate,
+    Axis, ContextId, Engraving, GrobId, GrobKind, Grobs, Interval, Layout, Metrics, Moment, Part,
+    Rational, Source, Stencil, Symbol, Translation, Translator, Typesetter, engrave, lower,
+    smufl_name, translate,
 };
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 use lily_syntax::{Builtins, Diagnostics, SourceMap, parse};
@@ -25,11 +26,12 @@ macro_rules! fixture {
             $name,
             include_str!(concat!("../../../tests/fixtures/", $name, ".ly")),
             include_str!(concat!("../../../tests/fixtures/", $name, ".layout.txt")),
+            include_str!(concat!("../../../tests/fixtures/", $name, ".stencils.txt")),
         )
     };
 }
 
-const FIXTURES: &[(&str, &str, &str)] = &[
+const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("m1"),
     fixture!("dots"),
     fixture!("stems"),
@@ -274,9 +276,14 @@ fn probed(text: &str) -> String {
     })
 }
 
-/// Prints all of `engraving`. A span is printed as where it starts, `line:column`.
+fn label(labels: &[(GrobId, String)], id: GrobId) -> &str {
+    labels.iter().find(|(grob, _)| *grob == id).map_or("System", |(_, label)| label)
+}
+
+/// Prints all of `engraving` but its stencils. A span is printed as where it starts,
+/// `line:column`.
 fn print(engraving: &Engraving, labels: &[(GrobId, String)], sources: &SourceMap) -> String {
-    let label = |id| labels.iter().find(|(grob, _)| *grob == id).map_or("System", |(_, l)| l);
+    let label = |id| label(labels, id);
     let [x, y] = engraving.extent.map(format_extent);
     let mut out = format!("system X {x} Y {y}\nstaff lines {:?}\n", engraving.staff_lines);
     for column in &engraving.columns {
@@ -337,7 +344,7 @@ fn close(ours: &[Field], theirs: &[Field]) -> bool {
 #[test]
 fn layout_matches_lilypond_with_its_metrics() {
     let mut out = String::new();
-    for &(name, text, lilypond) in FIXTURES {
+    for &(name, text, lilypond, _) in FIXTURES {
         let ours = probed(text);
         let ours: Vec<_> = ours.lines().map(fields).collect();
         let theirs: Vec<_> = lilypond.lines().map(lilyponds).collect();
@@ -362,12 +369,128 @@ fn layout_matches_lilypond_with_its_metrics() {
 
 #[test]
 fn layout_with_bravura() {
-    for &(name, text, _) in FIXTURES {
+    for &(name, text, ..) in FIXTURES {
         let engraving =
             laid_out(text, Font::bravura(), |grobs, layout, diagnostics, labels, sources| {
                 print(&engrave(grobs, layout, diagnostics), labels, sources)
             });
         insta::assert_snapshot!(format!("bravura_{name}"), engraving);
+    }
+}
+
+/// A glyph's SMuFL name and where it is, or `box`, its extents and its blot.
+type Shape = (&'static str, Vec<f64>);
+
+fn shapes(stencil: &Stencil) -> Vec<Shape> {
+    stencil.parts().iter().map(|part| match *part {
+        Part::Glyph { name, at } => (name, at.to_vec()),
+        Part::Box { extent: [x, y], blot } => ("box", vec![x.start, x.end, y.start, y.end, blot]),
+    }).collect()
+}
+
+/// A shape the probe printed. LilyPond's staff lines have round ends, so a line covers the
+/// same area as a box with round corners.
+fn lilyponds_shape(line: &str) -> Shape {
+    match line.split_whitespace().collect::<Vec<_>>()[..] {
+        ["glyph", name, x, y] => (smufl(name), vec![number(x), number(y)]),
+        ["box", "X", left, right, "Y", bottom, top, "blot", blot] => {
+            ("box", [left, right, bottom, top, blot].map(number).to_vec())
+        },
+        ["line", "X", left, right, "Y", bottom, top, "thickness", thickness] => {
+            let [left, right, bottom, top, thickness] =
+                [left, right, bottom, top, thickness].map(number);
+            let half = thickness / 2.0;
+            ("box", vec![left - half, right + half, bottom - half, top + half, thickness])
+        },
+        _ => panic!("the probe printed an unknown shape: {line}"),
+    }
+}
+
+#[test]
+fn drawings_match_lilypond_with_its_metrics() {
+    let mut out = String::new();
+    for &(name, text, _, lilypond) in FIXTURES {
+        let ours = laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, labels, _| {
+            let grobs = engrave(grobs, layout, diagnostics).grobs;
+            grobs.into_iter().filter_map(|grob| {
+                Some((label(labels, grob.id).to_string(), shapes(&grob.stencil?)))
+            }).collect::<Vec<_>>()
+        });
+        let theirs: Vec<_> =
+            lilypond.lines().map(|line| line.split_once(' ').expect("a label")).collect();
+        let mut layers = Vec::new();
+        for (label, shapes) in &ours {
+            let mut left = shapes.clone();
+            for (_, line) in theirs.iter().filter(|(theirs, _)| theirs == label) {
+                if let Some(layer) = line.strip_prefix("layer ") {
+                    layers.push(number(layer));
+                    continue;
+                }
+                let (kind, at) = lilyponds_shape(line);
+                let same = left.iter().position(|(ours, x)| {
+                    *ours == kind && x.iter().zip(&at).all(|(x, y)| (x - y).abs() <= 0.001)
+                });
+                match same {
+                    Some(i) => drop(left.remove(i)),
+                    None => writeln!(out, "{name}: {label} has no {kind} {at:?}").unwrap(),
+                }
+            }
+            for (kind, at) in left {
+                writeln!(out, "{name}: {label} has {kind} {at:?}, not in LilyPond's").unwrap();
+            }
+        }
+        for (label, line) in &theirs {
+            if line.starts_with("layer") && !ours.iter().any(|(ours, _)| ours == label) {
+                writeln!(out, "{name}: {label} draws nothing").unwrap();
+            }
+        }
+        assert!(layers.is_sorted(), "{name} is drawn out of order: {layers:?}");
+    }
+    assert!(out.is_empty(), "{out}");
+}
+
+/// From a note head in the drawing, an editor can find the note in the source (D10).
+#[test]
+fn drawn_note_heads_lead_to_their_notes() {
+    let text = "{ c'4 a'2. }";
+    let notes = laid_out(text, Font::bravura(), |grobs, layout, diagnostics, _, _| {
+        let grobs = engrave(grobs, layout, diagnostics).grobs;
+        grobs.into_iter().filter(|grob| grob.name == "NoteHead").map(|grob| {
+            let span = grob.span.expect("a place in the source");
+            let note = &text[span.start as usize..span.end as usize];
+            (shapes(&grob.stencil.expect("a drawing"))[0].0, note)
+        }).collect::<Vec<_>>()
+    });
+    assert_eq!(notes, [("noteheadBlack", "c'4"), ("noteheadHalf", "a'2.")]);
+}
+
+/// From anything drawn, an editor can find its text, unless nobody wrote it (D35). An
+/// engraver that forgets where its grobs come from fails here.
+#[test]
+fn everything_drawn_leads_to_its_text() {
+    let commands = [("Clef", r"\clef"), ("BarLine", r"\bar"), ("TimeSignature", r"\time")];
+    let unwritten = ["StaffSymbol", "LedgerLineSpanner"];
+    for &(name, text, ..) in FIXTURES {
+        let grobs = laid_out(text, Font::bravura(), |grobs, layout, diagnostics, _, _| {
+            engrave(grobs, layout, diagnostics).grobs
+        });
+        let mut found = Vec::new();
+        for grob in grobs.into_iter().filter(|grob| grob.stencil.is_some()) {
+            let from = grob.span.map(|span| &text[span.start as usize..span.end as usize]);
+            let place = format!("{name}: {} from {from:?}", grob.name);
+            if let Some(&(_, command)) = commands.iter().find(|(kind, _)| *kind == grob.name) {
+                assert!(from.is_none_or(|from| from.starts_with(command)), "{place}");
+                found.extend(from.map(|_| command));
+            } else if unwritten.contains(&grob.name) {
+                assert!(from.is_none(), "{place}");
+            } else {
+                assert!(from.is_some_and(|from| !from.starts_with('\\')), "{place}");
+            }
+        }
+        for (_, command) in commands {
+            let drawn = found.iter().filter(|&&found| found == command).count();
+            assert_eq!(drawn, text.matches(command).count(), "{name}: {command}");
+        }
     }
 }
 

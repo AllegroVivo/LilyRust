@@ -1,6 +1,11 @@
 mod defs;
 
+use std::collections::HashSet;
+use std::iter::Iterator;
 use std::rc::Rc;
+use std::sync::LazyLock;
+
+use lily_syntax::Span;
 
 use crate::{Moment, Music, Procedure, PropertyMap, Rational, Symbol, Value};
 
@@ -89,6 +94,16 @@ struct Grob {
     objects: Vec<(Symbol, Object)>,
     dead: bool,
     translation: [f64; 2],
+    /// Where the property it was made from was set.
+    origin: Option<Span>,
+}
+
+static PROPERTIES: LazyLock<HashSet<Symbol>> =
+    LazyLock::new(|| include_str!("grob/properties.txt").lines().map(Symbol::new).collect());
+
+/// Panics in debug builds if no grob property is called `key`.
+fn check(key: Symbol) {
+    debug_assert!(PROPERTIES.contains(&key), "no grob property is called {:?}", key.name());
 }
 
 #[derive(Default)]
@@ -103,12 +118,13 @@ impl Grobs {
             .unwrap_or_else(|| panic!("no grob named {name}"));
         let mut defaults = PropertyMap::default();
         for &(key, literal) in def.defaults {
+            check(Symbol::new(key));
             defaults.set(Symbol::new(key), literal.value());
         }
         let (properties, objects) = (PropertyMap::default(), Vec::new());
         let (parents, bounds) = ([None; 2], [None; 2]);
-        let (dead, translation) = (false, [0.0; 2]);
-        let grob = Grob { def, parents, bounds, defaults, properties, objects, dead, translation };
+        let (dead, translation, origin) = (false, [0.0; 2], None);
+        let grob = Grob { def, parents, bounds, defaults, properties, objects, dead, translation, origin };
         self.grobs.push(grob);
         GrobId(self.grobs.len() - 1)
     }
@@ -122,6 +138,10 @@ impl Grobs {
     }
 
     pub fn has_interface(&self, grob: GrobId, interface: &str) -> bool {
+        debug_assert!(
+            defs::GROB_DEFS.iter().any(|def| def.interfaces.contains(&interface)),
+            "no grob has an interface called {interface:?}",
+        );
         self.def(grob).interfaces.contains(&interface)
     }
 
@@ -152,6 +172,7 @@ impl Grobs {
     }
 
     pub fn get(&self, grob: GrobId, key: Symbol) -> Option<&Value> {
+        check(key);
         let grob = &self.grobs[grob.0];
         grob.properties.get(key).or_else(|| grob.defaults.get(key))
     }
@@ -163,10 +184,12 @@ impl Grobs {
 
     /// Changes what `key` starts as on `grob`.
     pub fn set_default(&mut self, grob: GrobId, key: Symbol, value: Value) {
+        check(key);
         self.grobs[grob.0].defaults.set(key, value);
     }
 
     pub fn set(&mut self, grob: GrobId, key: Symbol, value: Value) {
+        check(key);
         self.grobs[grob.0].properties.set(key, value)
     }
 
@@ -185,15 +208,30 @@ impl Grobs {
         }
     }
 
+    pub fn origin(&self, grob: GrobId) -> Option<Span> {
+        let cause = match self.get(grob, Symbol::new("cause")) {
+            Some(Value::Music(event)) => event.origin(),
+            Some(&Value::Grob(cause)) => self.origin(cause),
+            _ => None,
+        };
+        cause.or(self.grobs[grob.0].origin)
+    }
+
+    pub fn set_origin(&mut self, grob: GrobId, origin: Option<Span>) {
+        self.grobs[grob.0].origin = origin
+    }
+
     pub fn objects(&self, grob: GrobId) -> impl Iterator<Item = (Symbol, &Object)> {
         self.grobs[grob.0].objects.iter().map(|(key, object)| (*key, object))
     }
 
     pub fn object(&self, grob: GrobId, key: Symbol) -> Option<&Object> {
+        check(key);
         self.objects(grob).find(|(k, _)| *k == key).map(|(_, object)| object)
     }
 
     pub fn set_object(&mut self, grob: GrobId, key: Symbol, target: GrobId) {
+        check(key);
         let objects = &mut self.grobs[grob.0].objects;
         match objects.iter_mut().find(|(k, _)| *k == key) {
             Some((_, object)) => *object = Object::Grob(target),
@@ -203,6 +241,7 @@ impl Grobs {
 
     /// Adds `target` to the end of the array `key`.
     pub fn push_object(&mut self, grob: GrobId, key: Symbol, target: GrobId) {
+        check(key);
         let objects = &mut self.grobs[grob.0].objects;
         match objects.iter_mut().find(|(k, _)| *k == key) {
             Some((_, Object::Array(array))) => array.push(target),

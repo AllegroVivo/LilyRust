@@ -19,13 +19,14 @@ fn print(ts: &mut Typesetter<'_>, staff: GrobId) -> Value {
     let right = ts.grobs().bound(staff, Side::Right).expect("a staff ends");
     let thickness = ts.number(staff, "thickness").unwrap_or(1.0) * LINE_THICKNESS;
     let half = thickness / 2.0;
-    let x = Interval::new(half, ts.coordinate(right, staff, Axis::X) - half);
+    let width = ts.coordinate(right, staff, Axis::X);
+    let x = Interval::new(0.0, width);
     let mut stencil = Stencil::empty();
     for y in heights(ts, staff) {
         let y = Interval::new(y - half, y + half);
         stencil = stencil.combined(Stencil::round_box(x, y, thickness));
     }
-    stencil.into()
+    stencil.with_extent(Axis::X, Interval::new(half, width - half)).into()
 }
 
 pub(super) fn heights(ts: &mut Typesetter<'_>, staff: GrobId) -> Vec<f64> {

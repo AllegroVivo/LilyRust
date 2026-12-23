@@ -1,4 +1,4 @@
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::iter;
 use std::mem;
 use std::rc::Rc;
@@ -232,6 +232,8 @@ pub struct Translation<'a> {
     made: Vec<GrobId>,
     /// The translator whose hook is currently running.
     running: Option<Maker>,
+    /// Where the music currently being played is located.
+    pub(super) playing: Option<Span>,
     diagnostics: &'a mut Diagnostics,
 }
 
@@ -242,6 +244,8 @@ struct Context {
     parent: Option<ContextId>,
     children: Vec<ContextId>,
     properties: PropertyMap,
+    /// Where the music that set each property is located.
+    origins: HashMap<Symbol, Span>,
     translators: Vec<(Symbol, Box<dyn Translator>)>,
     pending: VecDeque<(GrobId, Maker)>,
 }
@@ -249,8 +253,8 @@ struct Context {
 impl<'a> Translation<'a> {
     pub(super) fn new(layout: &'a Layout, diagnostics: &'a mut Diagnostics) -> Translation<'a> {
         let (contexts, moments, now) = (Vec::new(), Vec::new(), Moment::ZERO);
-        let (grobs, made, running) = (Grobs::default(), Vec::new(), None);
-        Translation { layout, contexts, now, moments, grobs, made, running, diagnostics }
+        let (grobs, made, running, playing) = (Grobs::default(), Vec::new(), None, None);
+        Translation { layout, contexts, now, moments, grobs, made, running, playing, diagnostics }
     }
 
     pub(super) fn finish(self) -> Grobs {
@@ -287,8 +291,19 @@ impl<'a> Translation<'a> {
         self.ancestors(context).find_map(|id| self.contexts[id.0].properties.get(key))
     }
 
+    pub fn origin(&self, context: ContextId, key: Symbol) -> Option<Span> {
+        let has_key = |id: &ContextId| self.contexts[id.0].properties.get(key).is_some();
+        let context = self.ancestors(context).find(has_key)?;
+        self.contexts[context.0].origins.get(&key).copied()
+    }
+
     pub fn set(&mut self, context: ContextId, key: Symbol, value: Value) {
-        self.contexts[context.0].properties.set(key, value);
+        let context = &mut self.contexts[context.0];
+        context.properties.set(key, value);
+        match self.playing {
+            Some(origin) => context.origins.insert(key, origin),
+            None => context.origins.remove(&key),
+        };
     }
 
     pub fn unset(&mut self, context: ContextId, key: Symbol) {
@@ -388,6 +403,7 @@ impl<'a> Translation<'a> {
             parent,
             children: Vec::new(),
             properties: def.properties.clone(),
+            origins: HashMap::new(),
             translators: Vec::new(),
             pending: VecDeque::new(),
         });

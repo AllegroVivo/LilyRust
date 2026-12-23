@@ -356,6 +356,65 @@ fn dot_offsets() {
 
 /// The System's left bound doesn't become its X parent, as a spanner's does. It has no
 /// parents.
+/// Clefs, bar lines and time signatures are made from context properties. They lead to
+/// the command that last set the property, if there was one (D35).
+#[test]
+fn origins_from_context_properties() {
+    let mut out = String::new();
+    for text in [
+        "{ c'1 }",
+        r#"{ \clef "treble_8" c'2 \bar "||" c'2 }"#,
+        r#"{ \clef bass c'1 \clef "bass" c'1 }"#,
+        r"<< { \clef alto \time 3/4 c'2. } { c'2. } >>",
+    ] {
+        writeln!(out, "{text}").unwrap();
+        let (seen, grobs) = seen(text, &[
+            "clef-interface",
+            "clef-modifier-interface",
+            "bar-line-interface",
+            "time-signature-interface",
+        ]);
+        for grob in seen {
+            let origin = grobs.origin(grob);
+            let from = origin.map_or("-", |span| &text[span.start as usize..span.end as usize]);
+            writeln!(out, "    {}: {from}", grobs.def(grob).name).unwrap();
+        }
+    }
+    insta::assert_snapshot!(out, @r#"
+    { c'1 }
+        Clef: -
+        TimeSignature: -
+        BarLine: -
+        Clef: -
+    { \clef "treble_8" c'2 \bar "||" c'2 }
+        Clef: \clef "treble_8"
+        ClefModifier: \clef "treble_8"
+        TimeSignature: -
+        BarLine: \bar "||"
+        Clef: \clef "treble_8"
+        ClefModifier: \clef "treble_8"
+        BarLine: -
+        Clef: \clef "treble_8"
+        ClefModifier: \clef "treble_8"
+    { \clef bass c'1 \clef "bass" c'1 }
+        Clef: \clef bass
+        TimeSignature: -
+        BarLine: -
+        Clef: \clef "bass"
+        BarLine: -
+        Clef: \clef "bass"
+    << { \clef alto \time 3/4 c'2. } { c'2. } >>
+        Clef: \clef alto
+        TimeSignature: \time 3/4
+        Clef: -
+        TimeSignature: \time 3/4
+        BarLine: -
+        Clef: \clef alto
+        BarLine: -
+        Clef: -
+    "#);
+}
+
 #[test]
 fn the_system_has_no_parents() {
     let (columns, grobs) = seen("{ c'4 }", &["paper-column-interface"]);

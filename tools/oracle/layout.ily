@@ -11,6 +11,12 @@
 %   glyph <name> X <extent> Y <extent>
 %   attach <name> <up or down> <x> <y>
 %   setting <grob> <property> <value>
+% And, for the stencils.txt files, the layer of each grob that draws something, and each
+% shape it draws, counted from its own origin (D34):
+%   draw <grob> layer <number>
+%   draw <grob> glyph <name> <x> <y>
+%   draw <grob> box X <extent> Y <extent> blot <diameter>
+%   draw <grob> line X <extent> Y <extent> thickness <number>
 
 #(define layout-made '())
 
@@ -53,6 +59,52 @@
           (map (lambda (entry) (list (list-ref entry 4) (cons 0 (car entry)) (cadr entry)))
                (list-ref expr 5)))
          (else (append-map layout-glyphs (filter pair? (cdr expr))))))
+
+% The shapes in a stencil expression, moved by `x` and `y`, as the probe prints them.
+#(define (layout-shapes expr x y)
+   (let ((box (lambda (kind left right bottom top key width)
+                (list (format #f "~a X ~a Y ~a ~a ~a" kind
+                              (layout-extent (cons (+ x left) (+ x right)))
+                              (layout-extent (cons (+ y bottom) (+ y top)))
+                              key (layout-number width))))))
+     (if (null? expr)
+         '()
+         (case (car expr)
+           ((translate-stencil)
+            (layout-shapes (caddr expr) (+ x (car (cadr expr))) (+ y (cdr (cadr expr)))))
+           ((combine-stencil)
+            (append-map (lambda (part) (layout-shapes part x y)) (cdr expr)))
+           ((named-glyph)
+            (list (format #f "glyph ~a ~a ~a" (caddr expr) (layout-number x) (layout-number y))))
+           ((utf-8-string) (layout-shapes (list-ref expr 3) x y))
+           ((glyph-string)
+            (let ((at x))
+              (map (lambda (entry)
+                     (let ((shape (format #f "glyph ~a ~a ~a" (list-ref entry 4)
+                                          (layout-number (+ at (list-ref entry 2)))
+                                          (layout-number (+ y (list-ref entry 3))))))
+                       (set! at (+ at (car entry)))
+                       shape))
+                   (list-ref expr 5))))
+           ((round-filled-box)
+            (apply (lambda (left right bottom top blot)
+                     (box "box" (- left) right (- bottom) top "blot" blot))
+                   (cdr expr)))
+           ((draw-line)
+            (apply (lambda (width x1 y1 x2 y2)
+                     (box "line" (min x1 x2) (max x1 x2) (min y1 y2) (max y1 y2)
+                          "thickness" width))
+                   (cdr expr)))
+           (else (list (format #f "unknown ~a" (car expr))))))))
+
+#(define (layout-drawing grob labels)
+   (let* ((label (or (assq-ref labels grob) (assq-ref labels (ly:grob-original grob))))
+          (stencil (ly:grob-property grob 'stencil))
+          (shapes (if (ly:stencil? stencil) (layout-shapes (ly:stencil-expr stencil) 0 0) '())))
+     (if (null? shapes)
+         '()
+         (map (lambda (shape) (format #f "draw ~a ~a\n" label shape))
+              (cons (format #f "layer ~a" (ly:grob-property grob 'layer 1)) shapes)))))
 
 #(define layout-settings
    '((StaffSymbol ledger-line-thickness)
@@ -118,6 +170,8 @@
      (format #t "~{~a~}" (sort (layout-metrics grobs) string<?))
      (format #t "~{~a~}" (sort (map (lambda (grob) (layout-line grob system staff origin labels))
                                    grobs)
+                              string<?))
+     (format #t "~{~a~}" (sort (append-map (lambda (grob) (layout-drawing grob labels)) grobs)
                               string<?))))
 
 #(define (layout context)

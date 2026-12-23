@@ -1,0 +1,45 @@
+BarLine@1 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@1 layer 0
+BarLine@2 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@2 layer 0
+BarLine@3 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@3 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@3 layer 0
+Clef@0 glyph clefs.G 0.0000 0.0000
+Clef@0 layer 1
+Dots@0 glyph dots.dot 0.0000 0.0000
+Dots@0 layer 1
+Dots@1 glyph dots.dot 0.0000 0.0000
+Dots@1 layer 1
+Dots@11/8 glyph dots.dot 0.0000 0.0000
+Dots@11/8 layer 1
+NoteHead@0 glyph noteheads.s1 0.0000 0.0000
+NoteHead@0 layer 1
+NoteHead@1 glyph noteheads.s2 0.0000 0.0000
+NoteHead@1 layer 1
+NoteHead@11/8 glyph noteheads.s2 0.0000 0.0000
+NoteHead@11/8 layer 1
+NoteHead@2 glyph noteheads.s0 0.0000 0.0000
+NoteHead@2 layer 1
+NoteHead@3/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@3/4 layer 1
+NoteHead@7/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@7/4 layer 1
+StaffSymbol@0 layer 0
+StaffSymbol@0 line X [0.0500 37.4775] Y [-1.0000 -1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 37.4775] Y [-2.0000 -2.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 37.4775] Y [0.0000 0.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 37.4775] Y [1.0000 1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 37.4775] Y [2.0000 2.0000] thickness 0.1000
+Stem@0 box X [-0.0650 0.0650] Y [-3.0000 0.2410] blot 0.0800
+Stem@0 layer 1
+Stem@1 box X [-0.0650 0.0650] Y [-0.3139 3.0000] blot 0.0800
+Stem@1 layer 1
+Stem@11/8 box X [-0.0650 0.0650] Y [-0.8139 2.5000] blot 0.0800
+Stem@11/8 layer 1
+Stem@3/4 box X [-0.0650 0.0650] Y [-3.3333 -0.1861] blot 0.0800
+Stem@3/4 layer 1
+Stem@7/4 box X [-0.0650 0.0650] Y [-1.3139 2.0000] blot 0.0800
+Stem@7/4 layer 1
+TimeSignature@0 glyph timesig.C44 0.0000 0.0000
+TimeSignature@0 layer 1

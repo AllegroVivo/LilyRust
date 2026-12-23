@@ -102,7 +102,9 @@ impl MusicIterator for Simple {
 
     fn process(&mut self, cx: &mut Translation, now: Moment) {
         if now == Moment::ZERO {
+            cx.playing = self.music.origin();
             (self.action)(&self.music, cx, self.outlet);
+            cx.playing = None;
         }
         self.next = (now < self.length).then_some(self.length);
     }

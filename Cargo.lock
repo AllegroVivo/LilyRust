@@ -97,8 +97,10 @@ dependencies = [
 name = "lily-svg"
 version = "0.1.0"
 dependencies = [
+ "insta",
  "lily-core",
  "lily-font",
+ "lily-syntax",
 ]
 
 [[package]]

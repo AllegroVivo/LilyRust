@@ -15,13 +15,13 @@ column PaperColumn@5/2 when 5/2 x 29.8003
 column NonMusicalPaperColumn@3 when 3 x 34.8863
 BarLine@1 at 16.6258 0.0000 X [16.6258 16.7858] Y [-2.0000 2.0000]
 BarLine@2 at 24.4718 0.0000 X [24.4718 24.6318] Y [-2.0000 2.0000]
-BarLine@3 at 33.8263 0.0000 X [33.8263 34.8863] Y [-2.0000 2.0000]
+BarLine@3 at 33.8263 0.0000 X [33.8263 34.8863] Y [-2.0000 2.0000] from 4:30
 BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
 BreakAlignGroup@0#2 at 0.8000 0.0000 X [0.8000 3.4840] Y empty
-BreakAlignGroup@0#3 at 5.0000 0.0000 X [5.0000 6.6720] Y empty
+BreakAlignGroup@0#3 at 5.0000 0.0000 X [5.0000 6.6720] Y empty from 3:3
 BreakAlignGroup@1#2 at 16.6258 0.0000 X [16.6258 16.7858] Y empty
 BreakAlignGroup@2#2 at 24.4718 0.0000 X [24.4718 24.6318] Y empty
-BreakAlignGroup@3#2 at 33.8263 0.0000 X [33.8263 34.8863] Y empty
+BreakAlignGroup@3#2 at 33.8263 0.0000 X [33.8263 34.8863] Y empty from 4:30
 BreakAlignment@0 at 0.0000 0.0000 X [0.0000 6.6720] Y empty
 BreakAlignment@1 at 16.6258 0.0000 X [16.6258 16.7858] Y empty
 BreakAlignment@2 at 24.4718 0.0000 X [24.4718 24.6318] Y empty
@@ -71,6 +71,6 @@ StemStub@2 at 25.7222 0.0000 X empty Y empty from 4:22
 StemStub@5/2 at 29.8003 0.0000 X empty Y empty from 4:27
 System at 0.0000 0.0000 X empty Y empty
 SystemStartBar@0 at 0.0000 0.0000 X empty Y empty
-TimeSignature@0 at 5.0000 0.0000 X [5.0000 6.6720] Y [-1.4360 1.4440]
+TimeSignature@0 at 5.0000 0.0000 X [5.0000 6.6720] Y [-1.4360 1.4440] from 3:3
 VerticalAlignment@0 at 0.0000 0.0000 X [0.0000 34.8863] Y empty
 VerticalAxisGroup@0 at 0.0000 0.0000 X [0.0000 34.8863] Y [-3.6320 3.3920]

@@ -69,6 +69,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             ])),
             ("stencil", Literal::Procedure(&bar::PRINT)),
             ("thick-thickness", Literal::Procedure(&bar::THICK_THICKNESS)),
+            ("layer", Literal::Number(0.0)),
         ],
     },
     GrobDef {
@@ -232,6 +233,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             ("stencil", Literal::Procedure(&ledger_line::PRINT)),
             ("X-extent", Literal::Bool(false)),
             ("Y-extent", Literal::Bool(false)),
+            ("layer", Literal::Number(0.0)),
         ],
     },
     GrobDef {
@@ -413,6 +415,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             ("line-count", Literal::Number(5.0)),
             ("stencil", Literal::Procedure(&staff_symbol::PRINT)),
             ("thickness", Literal::Procedure(&staff_symbol::THICKNESS)),
+            ("layer", Literal::Number(0.0)),
         ],
     },
     GrobDef {

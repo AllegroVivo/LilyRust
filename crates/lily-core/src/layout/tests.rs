@@ -1,10 +1,11 @@
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::LazyLock;
 
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 use lily_syntax::{Diagnostics, Severity};
 
 use super::{Metrics, Part, Typesetter};
-use crate::{Axis, Duration, Grobs, Layout, Music, Procedure, Rational, Symbol, Value};
+use crate::{Axis, Duration, GrobId, Grobs, Layout, Music, Procedure, Rational, Symbol, Value};
 
 /// Grobs with the System that every layout has.
 fn grobs() -> Grobs {
@@ -160,4 +161,45 @@ fn time_signature_digits_are_centred_on_each_other() {
         panic!("two digits: {middles:?}");
     };
     assert!((three - four).abs() < 1e-9, "{middles:?}");
+}
+
+#[test]
+#[cfg(debug_assertions)]
+#[should_panic(expected = r#"no grob property is called "stem-spacing-convention""#)]
+fn an_unknown_property_panics() {
+    let mut grobs = Grobs::default();
+    let stem = grobs.add("Stem");
+    grobs.get(stem, Symbol::new("stem-spacing-convention"));
+}
+
+#[test]
+#[cfg(debug_assertions)]
+fn every_property_access_checks_the_name() {
+    let accesses: [fn(&mut Grobs, GrobId, Symbol); 6] = [
+        |grobs, grob, key| drop(grobs.get(grob, key).cloned()),
+        |grobs, grob, key| grobs.set(grob, key, Value::Bool(true)),
+        |grobs, grob, key| grobs.set_default(grob, key, Value::Bool(true)),
+        |grobs, grob, key| drop(grobs.object(grob, key).cloned()),
+        |grobs, grob, key| grobs.set_object(grob, key, grob),
+        |grobs, grob, key| grobs.push_object(grob, key, grob),
+    ];
+    for (i, access) in accesses.into_iter().enumerate() {
+        let panics = |key: &str| {
+            let mut grobs = Grobs::default();
+            let stem = grobs.add("Stem");
+            let access = AssertUnwindSafe(|| access(&mut grobs, stem, Symbol::new(key)));
+            catch_unwind(access).is_err()
+        };
+        assert!(!panics("stem"), "access {i} knows `stem`");
+        assert!(panics("stme"), "access {i} doesn't check the name");
+    }
+}
+
+#[test]
+#[cfg(debug_assertions)]
+#[should_panic(expected = r#"no grob has an interface called "paper-ccolumn-interface""#)]
+fn an_unknown_interface_panics() {
+    let mut grobs = Grobs::default();
+    let stem = grobs.add("Stem");
+    grobs.has_interface(stem, "paper-ccolumn-interface");
 }

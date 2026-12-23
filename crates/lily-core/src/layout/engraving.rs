@@ -1,14 +1,16 @@
 use lily_syntax::{Diagnostics, Span};
 
+use std::rc::Rc;
+
 use super::{Interval, Typesetter, staff_symbol};
-use crate::{Axis, GrobId, Grobs, Layout, Moment, Symbol, Value};
+use crate::{Axis, GrobId, Grobs, Layout, Moment, Stencil, Symbol, Value};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Engraving {
     pub extent: [Interval; 2],
     pub staff_lines: Vec<f64>,
     pub columns: Vec<PlacedColumn>,
-    pub grobs: Vec<PlacedGrob>,
+    pub grobs: Vec<PlacedGrob>, // In the order they're drawn
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -28,6 +30,8 @@ pub struct PlacedGrob {
     pub extent: [Interval; 2],
     /// Where the grob is located in its source music.
     pub span: Option<Span>,
+    /// What it draws, counted from `at`.
+    pub stencil: Option<Stencil>,
 }
 
 /// Lays out `grobs`.
@@ -36,10 +40,9 @@ pub fn engrave(grobs: Grobs, layout: &Layout, diagnostics: &mut Diagnostics) -> 
     let system = ts.system();
     let mut extent = [Interval::EMPTY; 2];
     let (mut staff_lines, mut columns, mut grobs) = (Vec::new(), Vec::new(), Vec::new());
-    for id in ts.grobs.ids() {
-        if ts.grobs.is_dead(id) {
-            continue;
-        }
+    let mut ids: Vec<_> = ts.grobs.ids().filter(|&id| !ts.grobs().is_dead(id)).collect();
+    ids.sort_by_cached_key(|&id| ts.number(id, "layer").unwrap_or(1.0) as i64);
+    for id in ids {
         let at = [Axis::X, Axis::Y].map(|axis| ts.coordinate(id, system, axis));
         let covers = [Axis::X, Axis::Y]
             .map(|axis| ts.extent(id, axis).shifted(at[axis as usize]));
@@ -53,8 +56,10 @@ pub fn engrave(grobs: Grobs, layout: &Layout, diagnostics: &mut Diagnostics) -> 
             columns.push(PlacedColumn { id, when, x: at[0] });
         }
         let name = ts.grobs().def(id).name;
-        let span = ts.grobs().event(id).and_then(|event| event.origin());
-        grobs.push(PlacedGrob { id, name, at, extent: covers, span });
+        let span = ts.grobs().origin(id);
+        let stencil = ts.stencil(id).filter(|stencil| !stencil.parts().is_empty());
+        let stencil = stencil.map(Rc::unwrap_or_clone);
+        grobs.push(PlacedGrob { id, name, at, extent: covers, span, stencil });
     }
     Engraving { extent, staff_lines, columns, grobs }
 }

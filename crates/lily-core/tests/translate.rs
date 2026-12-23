@@ -252,6 +252,35 @@ fn listeners_hear_each_class() {
     ");
 }
 
+/// Sets the clef's glyph itself, and notes whether it had an origin before and after.
+struct SetsGlyph {
+    origins: Rc<RefCell<Vec<[bool; 2]>>>,
+}
+
+impl Translator for SetsGlyph {
+    fn process_music(&mut self, cx: &mut Translation, context: ContextId) {
+        let key = Symbol::new("clefGlyph");
+        let before = cx.origin(context, key).is_some();
+        cx.set(context, key, Value::String("clefs.C".into()));
+        self.origins.borrow_mut().push([before, cx.origin(context, key).is_some()]);
+    }
+}
+
+/// A property has an origin only while its value is one that music set (D35).
+#[test]
+fn a_value_set_by_a_translator_has_no_origin() {
+    let origins = Rc::new(RefCell::new(Vec::new()));
+    let mut layout = Layout::default();
+    let shared = origins.clone();
+    layout.add_translator(Symbol::new("Sets_glyph"), move || {
+        Box::new(SetsGlyph { origins: shared.clone() })
+    });
+    let staff = layout.context_mut(Symbol::new("Staff")).expect("a built-in context");
+    staff.consists.push(Symbol::new("Sets_glyph"));
+    assert_eq!(translate_text(r"{ c'1 \clef bass c'1 c'1 }", &layout), "");
+    assert_eq!(origins.take(), [[false, false], [true, false], [false, false], [false, false]]);
+}
+
 #[test]
 fn event_classes_are_most_specific_first() {
     let (music, _) = lower_text(r#"{ c'4 r4 s4 \bar "|" \time 3/4 \clef bass }"#);

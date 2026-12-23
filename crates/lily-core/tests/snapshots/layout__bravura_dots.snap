@@ -16,13 +16,13 @@ column PaperColumn@2 when 2 x 29.5992
 column NonMusicalPaperColumn@3 when 3 x 36.4453
 BarLine@1 at 16.2032 0.0000 X [16.2032 16.3632] Y [-2.0000 2.0000]
 BarLine@2 at 27.5392 0.0000 X [27.5392 27.6992] Y [-2.0000 2.0000]
-BarLine@3 at 35.3853 0.0000 X [35.3853 36.4453] Y [-2.0000 2.0000]
+BarLine@3 at 35.3853 0.0000 X [35.3853 36.4453] Y [-2.0000 2.0000] from 3:28
 BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
 BreakAlignGroup@0#2 at 0.8000 0.0000 X [0.8000 3.4840] Y empty
 BreakAlignGroup@0#3 at 4.9800 0.0000 X [5.0000 6.6760] Y empty
 BreakAlignGroup@1#2 at 16.2032 0.0000 X [16.2032 16.3632] Y empty
 BreakAlignGroup@2#2 at 27.5392 0.0000 X [27.5392 27.6992] Y empty
-BreakAlignGroup@3#2 at 35.3853 0.0000 X [35.3853 36.4453] Y empty
+BreakAlignGroup@3#2 at 35.3853 0.0000 X [35.3853 36.4453] Y empty from 3:28
 BreakAlignment@0 at 0.0000 0.0000 X [0.0000 6.6760] Y empty
 BreakAlignment@1 at 16.2032 0.0000 X [16.2032 16.3632] Y empty
 BreakAlignment@2 at 27.5392 0.0000 X [27.5392 27.6992] Y empty

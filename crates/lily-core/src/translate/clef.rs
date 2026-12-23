@@ -31,8 +31,10 @@ fn make_clef(cx: &mut Translation, context: ContextId, changed: bool) {
         Some(Value::Exact(transposition)) => transposition,
         _ => Rational::ZERO,
     };
+    let origin = cx.origin(context, Symbol::new("clefGlyph"));
     let clef = cx.make_item("Clef", None);
     let grobs = cx.grobs_mut();
+    grobs.set_origin(clef, origin);
     if let Some(glyph) = glyph {
         grobs.set_default(clef, Symbol::new("glyph"), glyph);
     }
@@ -61,6 +63,7 @@ fn make_modifier(cx: &mut Translation, clef: GrobId, steps: Rational, style: Opt
     let direction = if steps > Rational::ZERO { 1 } else { -1 };
     let modifier = cx.make_item("ClefModifier", None);
     let grobs = cx.grobs_mut();
+    grobs.set_origin(modifier, grobs.origin(clef));
     grobs.set_parent(modifier, Axis::X, clef);
     grobs.set_parent(modifier, Axis::Y, clef);
     grobs.set(modifier, Symbol::new("direction"), Value::Exact(Rational::from(direction)));

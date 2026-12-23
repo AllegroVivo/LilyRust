@@ -10,8 +10,14 @@
                       music, which must start on line 2.
   <name>.layout.txt   for each fixture that has one: where layout.ily says LilyPond puts
                       each grob, with its full layout.
+  <name>.stencils.txt for the same fixtures: each grob that draws something, with its
+                      layer and the shapes it draws, from layout.ily's draw lines.
   emmentaler.txt      the glyph, attach and setting lines layout.ily prints for all of
                       those, once each, sorted.
+
+And in crates/lily-core/src/grob:
+
+  properties.txt      the name of every grob property LilyPond has, sorted.
 
 Usage: python tools/oracle/regen.py
 """
@@ -19,9 +25,11 @@ import pathlib
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 ORACLE = pathlib.Path(__file__).resolve().parent
 FIXTURES = ORACLE.parent.parent / "tests" / "fixtures"
+GROB = ORACLE.parent.parent / "crates" / "lily-core" / "src" / "grob"
 METRICS = ("glyph ", "attach ", "setting ")
 
 
@@ -63,44 +71,65 @@ def reduced_layout(folder):
                                         encoding="utf-8")
 
 
-metrics = set()
+def properties(folder):
+    run = lilypond([
+        '\\version "2.24.0"',
+        '#(for-each (lambda (name) (format #t "~a\\n" name)) all-backend-properties)',
+    ], folder, "properties")
+    names = sorted(run.stdout.split())
+    (GROB / "properties.txt").write_bytes("".join(f"{name}\n" for name in names).encode("utf-8"))
+    print("properties.txt", len(names), "lines")
+
+
+def rewrite(folder, source):
+    """Rewrites the files of the fixture `source`, and returns the metrics it uses."""
+    name = source.stem
+    metrics = set()
+    lines = source.read_text(encoding="utf-8").splitlines()
+
+    # The include goes on the \version line, so the line numbers stay the same.
+    run = lilypond([lines[0] + ' \\include "trace.ily"'] + lines[1:], folder, name)
+    trace = run.stdout.replace("\r\n", "\n")
+    place = re.compile(rf"(?:^|[\\/]){re.escape(name)}\.ly:(\d+):(\d+): (warning|error): (.*)")
+    for line in run.stderr.splitlines():
+        if found := place.search(line):
+            trace += "{}:{}: {}: {}\n".format(*found.groups())
+    (FIXTURES / f"{name}.trace.txt").write_bytes(trace.encode("utf-8"))
+    print(f"{name}.trace.txt", len(trace.splitlines()), "lines")
+
+    run = lilypond([lines[0] + ' \\include "reduced.ily" \\include "grobs.ily"'] + lines[1:],
+                   folder, name)
+    grobs = run.stdout.replace("\r\n", "\n")
+    (FIXTURES / f"{name}.grobs.txt").write_bytes(grobs.encode("utf-8"))
+    print(f"{name}.grobs.txt", len(grobs.splitlines()), "lines")
+
+    display = FIXTURES / f"{name}.display.scm"
+    if display.exists():
+        run = lilypond([lines[0], "\\void \\displayMusic " + lines[1]] + lines[2:], folder, name)
+        display.write_bytes(run.stdout.replace("\r\n", "\n").encode("utf-8"))
+        print(display.name, len(run.stdout.splitlines()), "lines")
+
+    layout = FIXTURES / f"{name}.layout.txt"
+    if layout.exists():
+        run = lilypond([lines[0] + ' \\include "layout.ily"'] + lines[1:], folder, name)
+        printed = run.stdout.replace("\r\n", "\n").splitlines(keepends=True)
+        metrics = {line for line in printed if line.startswith(METRICS)}
+        placed = "".join(line for line in printed if not line.startswith((*METRICS, "draw ")))
+        layout.write_bytes(placed.encode("utf-8"))
+        print(layout.name, len(placed.splitlines()), "lines")
+        drawn = [line.removeprefix("draw ") for line in printed if line.startswith("draw ")]
+        (FIXTURES / f"{name}.stencils.txt").write_bytes("".join(drawn).encode("utf-8"))
+        print(f"{name}.stencils.txt", len(drawn), "lines")
+    return metrics
+
+
 with tempfile.TemporaryDirectory() as folder:
     folder = pathlib.Path(folder)
     reduced_layout(folder)
-    for source in sorted(FIXTURES.glob("*.ly")):
-        name = source.stem
-        lines = source.read_text(encoding="utf-8").splitlines()
-
-        # The include goes on the \version line, so the line numbers stay the same.
-        run = lilypond([lines[0] + ' \\include "trace.ily"'] + lines[1:], folder, name)
-        trace = run.stdout.replace("\r\n", "\n")
-        place = re.compile(rf"(?:^|[\\/]){re.escape(name)}\.ly:(\d+):(\d+): (warning|error): (.*)")
-        for line in run.stderr.splitlines():
-            if found := place.search(line):
-                trace += "{}:{}: {}: {}\n".format(*found.groups())
-        (FIXTURES / f"{name}.trace.txt").write_bytes(trace.encode("utf-8"))
-        print(f"{name}.trace.txt", len(trace.splitlines()), "lines")
-
-        run = lilypond([lines[0] + ' \\include "reduced.ily" \\include "grobs.ily"'] + lines[1:],
-                       folder, name)
-        grobs = run.stdout.replace("\r\n", "\n")
-        (FIXTURES / f"{name}.grobs.txt").write_bytes(grobs.encode("utf-8"))
-        print(f"{name}.grobs.txt", len(grobs.splitlines()), "lines")
-
-        display = FIXTURES / f"{name}.display.scm"
-        if display.exists():
-            run = lilypond([lines[0], "\\void \\displayMusic " + lines[1]] + lines[2:], folder, name)
-            display.write_bytes(run.stdout.replace("\r\n", "\n").encode("utf-8"))
-            print(display.name, len(run.stdout.splitlines()), "lines")
-
-        layout = FIXTURES / f"{name}.layout.txt"
-        if layout.exists():
-            run = lilypond([lines[0] + ' \\include "layout.ily"'] + lines[1:], folder, name)
-            printed = run.stdout.replace("\r\n", "\n").splitlines(keepends=True)
-            metrics.update(line for line in printed if line.startswith(METRICS))
-            placed = "".join(line for line in printed if not line.startswith(METRICS))
-            layout.write_bytes(placed.encode("utf-8"))
-            print(layout.name, len(placed.splitlines()), "lines")
+    properties(folder)
+    with ThreadPoolExecutor(8) as pool:
+        used = pool.map(lambda source: rewrite(folder, source), sorted(FIXTURES.glob("*.ly")))
+        metrics = set().union(*used)
 
 (FIXTURES / "emmentaler.txt").write_bytes("".join(sorted(metrics)).encode("utf-8"))
 print("emmentaler.txt", len(metrics), "lines")
