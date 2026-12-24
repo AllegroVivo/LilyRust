@@ -5,7 +5,11 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+clap.workspace = true
+lily.workspace = true
 lily-syntax.workspace = true
-lily-core.workspace = true
 lily-font.workspace = true
 lily-svg.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

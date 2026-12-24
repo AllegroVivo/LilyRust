@@ -18,7 +18,7 @@ use lily_core::{
     smufl_name, translate,
 };
 use lily_font::{BBox, EngravingDefaults, Font, Point};
-use lily_syntax::{Builtins, Diagnostics, SourceMap, parse};
+use lily_syntax::{Builtins, Diagnostics, Severity, SourceMap, parse};
 
 macro_rules! fixture {
     ($name:literal) => {
@@ -492,6 +492,47 @@ fn everything_drawn_leads_to_its_text() {
             assert_eq!(drawn, text.matches(command).count(), "{name}: {command}");
         }
     }
+}
+
+/// Music we can't draw yet is a warning, once for each kind, so that a wrong score is
+/// never silent (D36). Each case goes when its feature arrives.
+#[test]
+fn music_that_is_not_drawn_yet_is_a_warning() {
+    let mut out = String::new();
+    for text in [
+        "{ c'4 d'2. }",
+        "{ c'4 cis' ees' c'8 fis' }",
+        r"{ r4 c'4 c'16 c'8 }",
+        r#"{ c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }"#,
+        "<< { c''4 } { c'4 } { c'4 } >>",
+    ] {
+        let mut sources = SourceMap::default();
+        let id = sources.add("test.ly", text);
+        let mut diagnostics = Diagnostics::default();
+        let parse = parse(sources.file(id), &mut Builtins::default(), &mut diagnostics);
+        let music = lower(&parse, &mut diagnostics);
+        let layout = Layout::default();
+        let grobs = translate(&music[0], &layout, &mut diagnostics).expect("grobs");
+        engrave(grobs, &layout, &mut diagnostics);
+        writeln!(out, "{text}").unwrap();
+        for diagnostic in diagnostics.all() {
+            assert_eq!(diagnostic.severity, Severity::Warning);
+            let from = diagnostic.span.map_or("-", |s| &text[s.start as usize..s.end as usize]);
+            writeln!(out, "    {from}: {}", diagnostic.message).unwrap();
+        }
+    }
+    insta::assert_snapshot!(out, @r#"
+    { c'4 d'2. }
+    { c'4 cis' ees' c'8 fis' }
+        cis': accidentals aren't drawn yet
+        c'8: flags and beams aren't drawn yet
+    { r4 c'4 c'16 c'8 }
+        c'16: flags and beams aren't drawn yet
+    { c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }
+        \clef "treble_8": clef modifier numbers aren't drawn yet
+    << { c''4 } { c'4 } { c'4 } >>
+        -: staves are drawn overlapping for now
+    "#);
 }
 
 /// Spacing rules that no fixture reaches: how far LilyPond puts a moment's first column

@@ -1,9 +1,9 @@
-use lily_syntax::{Diagnostics, Span};
+use lily_syntax::{Diagnostics, Severity, Span};
 
 use std::rc::Rc;
 
 use super::{Interval, Typesetter, staff_symbol};
-use crate::{Axis, GrobId, Grobs, Layout, Moment, Stencil, Symbol, Value};
+use crate::{Axis, GrobId, Grobs, Layout, Moment, Music, Rational, Stencil, Symbol, Value};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Engraving {
@@ -34,8 +34,41 @@ pub struct PlacedGrob {
     pub stencil: Option<Stencil>,
 }
 
+/// What's missing from the drawing of `grob`, if we're unable to draw it entirely yet.
+fn not_drawn(grobs: &Grobs, grob: GrobId) -> Option<&'static str> {
+    let is_altered = |event: &Music| event.pitch().is_some_and(|p| p.alteration() != Rational::ZERO);
+    let is_staff = |&id: &GrobId| grobs.def(id).name == "StaffSymbol";
+    match grobs.def(grob).name {
+        "NoteHead" if grobs.event(grob).is_some_and(is_altered) => {
+            Some("accidentals aren't drawn yet")
+        },
+        "Flag" => Some("flags and beams aren't drawn yet"),
+        "ClefModifier" => Some("clef modifier numbers aren't drawn yet"),
+        "StaffSymbol" if grobs.ids().find(is_staff) != Some(grob) => {
+            Some("staves are drawn overlapping for now")
+        },
+        _ => None,
+    }
+}
+
+/// Warns once about each kind of music that isn't drawn yet.
+fn warn_not_drawn(grobs: &Grobs, diagnostics: &mut Diagnostics) {
+    let mut warned = Vec::new();
+    for grob in grobs.ids() {
+        let Some(message) = not_drawn(grobs, grob).filter(|message| !warned.contains(message)) else {
+            continue;
+        };
+        warned.push(message);
+        match grobs.origin(grob) {
+            Some(origin) => diagnostics.warning(origin, message),
+            None => diagnostics.push_unplaced(Severity::Warning, message.into()),
+        }
+    }
+}
+
 /// Lays out `grobs`.
 pub fn engrave(grobs: Grobs, layout: &Layout, diagnostics: &mut Diagnostics) -> Engraving {
+    warn_not_drawn(&grobs, diagnostics);
     let mut ts = Typesetter::new(grobs, layout, diagnostics);
     let system = ts.system();
     let mut extent = [Interval::EMPTY; 2];

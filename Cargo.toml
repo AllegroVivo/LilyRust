@@ -9,8 +9,10 @@ publish = false
 
 [workspace.dependencies]
 lily-syntax = { path = "crates/lily-syntax" }
+lily = { path = "crates/lily" }
 lily-core = { path = "crates/lily-core" }
 lily-font = { path = "crates/lily-font" }
 lily-svg = { path = "crates/lily-svg" }
+clap = { version = "4.6", features = ["derive"] }
 insta = "1.49.0"
 ttf-parser = { version = "0.25.1", default-features = false, features = ["std"] }

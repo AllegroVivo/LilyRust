@@ -2,12 +2,17 @@
 
 use lily_core::{Engraving, Part};
 use lily_font::{Font, PathCommand};
+use lily_syntax::Span;
 
 /// A staff space in millimetres, when the staff is 20 points high.
 const STAFF_SPACE: f64 = 5.0 * 25.4 / 72.27;
 
 /// Draws `engraving` as an SVG, cropped to the music. `font` is the one it was laid out with.
-pub fn render(engraving: &Engraving, font: &Font) -> String {
+pub fn render(
+    engraving: &Engraving,
+    font: &Font,
+    link: impl Fn(Span) -> Option<String>,
+) -> String {
     let font_name: String = font.name().chars().filter(|c| c.is_alphanumeric()).collect();
     let mut glyphs = Vec::new();
     let mut music = Vec::new();
@@ -15,6 +20,10 @@ pub fn render(engraving: &Engraving, font: &Font) -> String {
         let Some(stencil) = &grob.stencil  else {
             continue;
         };
+        let url = grob.span.and_then(&link).map(|url| url.replace('&', "&amp;"));
+        if let Some(url) = &url {
+            music.push(format!(r#"<a href="{url}" style="color:inherit">"#));
+        }
         music.push(format!(r#"<g class="{}">"#, grob.name));
         let [x, y] = grob.at;
         for part in stencil.parts() {
@@ -35,6 +44,9 @@ pub fn render(engraving: &Engraving, font: &Font) -> String {
             });
         }
         music.push("</g>".into());
+        if url.is_some() {
+            music.push("</a>".into())
+        }
     }
     let scale = number(1.0 / font.units_per_staff_space());
     let outlines: Vec<_> = glyphs.into_iter().map(|name| {

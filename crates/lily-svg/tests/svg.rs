@@ -3,7 +3,7 @@
 
 use lily_core::{Layout, engrave, lower, translate};
 use lily_font::Font;
-use lily_syntax::{Builtins, Diagnostics, SourceMap, parse};
+use lily_syntax::{Builtins, Diagnostics, SourceMap, Span, parse};
 
 macro_rules! fixture {
     ($name:literal) => {
@@ -27,6 +27,10 @@ fn svg(text: &str) -> String {
 
 /// The SVG of `text`, laid out with Bravura and drawn with `font`.
 fn svg_with(text: &str, font: &Font) -> String {
+    linked(text, font, |_| None)
+}
+
+fn linked(text: &str, font: &Font, link: impl Fn(Span) -> Option<String>) -> String {
     let mut sources = SourceMap::default();
     let id = sources.add("test.ly", text);
     let mut diagnostics = Diagnostics::default();
@@ -36,7 +40,7 @@ fn svg_with(text: &str, font: &Font) -> String {
     let grobs = translate(&music[0], &layout, &mut diagnostics).expect("grobs");
     let engraving = engrave(grobs, &layout, &mut diagnostics);
     assert_eq!(diagnostics.render(&sources), "");
-    lily_svg::render(&engraving, font)
+    lily_svg::render(&engraving, font, link)
 }
 
 #[test]
@@ -75,4 +79,43 @@ fn ids_have_no_spaces() {
     let svg = svg_with("{ c'4 }", &font);
     assert!(svg.contains(r#"<path id="BravuraTwo-gClef""#));
     assert!(svg.contains(r##"<use href="#BravuraTwo-gClef""##));
+}
+
+/// Everything with a place in the source links to what `link` gives for it (D36).
+#[test]
+fn links() {
+    let text = r"{ \clef treble c'1 }";
+    let svg = linked(text, Font::bravura(), |span| {
+        let from = &text[span.start as usize..span.end as usize];
+        (from != r"\clef treble").then(|| format!("test:{from}?a&b"))
+    });
+    let start = svg.find("</defs>").expect("the end of the outlines");
+    insta::assert_snapshot!(&svg[start..], @r##"
+    </defs>
+    <g class="LedgerLineSpanner">
+    <rect x="8.1038" y="2.92" width="2.8324" height="0.16" rx="0.08"/>
+    </g>
+    <g class="StaffSymbol">
+    <rect x="0" y="1.935" width="14.622" height="0.13" rx="0.065"/>
+    <rect x="0" y="0.935" width="14.622" height="0.13" rx="0.065"/>
+    <rect x="0" y="-0.065" width="14.622" height="0.13" rx="0.065"/>
+    <rect x="0" y="-1.065" width="14.622" height="0.13" rx="0.065"/>
+    <rect x="0" y="-2.065" width="14.622" height="0.13" rx="0.065"/>
+    </g>
+    <g class="BarLine">
+    <rect x="14.462" y="-2" width="0.16" height="4" rx="0"/>
+    </g>
+    <a href="test:c'1?a&amp;b" style="color:inherit">
+    <g class="NoteHead">
+    <use href="#Bravura-noteheadWhole" x="8.676" y="3"/>
+    </g>
+    </a>
+    <g class="Clef">
+    <use href="#Bravura-gClef" x="0.8" y="1"/>
+    </g>
+    <g class="TimeSignature">
+    <use href="#Bravura-timeSigCommon" x="4.98" y="0"/>
+    </g>
+    </svg>
+    "##);
 }

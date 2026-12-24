@@ -7,7 +7,7 @@ publish.workspace = true
 [dependencies]
 lily-core.workspace = true
 lily-font.workspace = true
+lily-syntax.workspace = true
 
 [dev-dependencies]
 insta.workspace = true
-lily-syntax.workspace = true
