@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 use lily_syntax::{Diagnostics, Severity};
 
-use super::{Metrics, Part, Typesetter};
+use super::{Interval, Metrics, Part, Stencil, Typesetter};
 use crate::{Axis, Duration, GrobId, Grobs, Layout, Music, Procedure, Rational, Symbol, Value};
 
 /// Grobs with the System that every layout has.
@@ -68,6 +68,21 @@ fn a_glyph_the_font_lacks_is_a_warning_and_draws_nothing() {
     };
     assert_eq!(diagnostic.severity, Severity::Warning);
     assert_eq!(diagnostic.message, "the music font has no glyph for dots.dot");
+}
+
+#[test]
+fn everything_in_a_scaled_stencil_is_scaled() {
+    let line = Stencil::round_box(Interval::new(1.0, 2.0), Interval::new(-2.0, 2.0), 0.5);
+    let bbox = BBox { sw: Point { x: 0.0, y: 0.0 }, ne: Point { x: 3.0, y: 1.0 } };
+    let glyph = Stencil::glyph("noteheadBlack", bbox).translated(Axis::X, 4.0);
+    let half = line.combined(glyph).scaled(0.5);
+    assert_eq!(half.extent(Axis::X), Interval::new(0.5, 3.5));
+    assert_eq!(half.extent(Axis::Y), Interval::new(-1.0, 1.0));
+    let extent = [Interval::new(0.5, 1.0), Interval::new(-1.0, 1.0)];
+    assert_eq!(half.parts(), [
+        Part::Box { extent, blot: 0.25 },
+        Part::Glyph { name: "noteheadBlack", at: [2.0, 0.0], size: 0.5 },
+    ]);
 }
 
 /// As LilyPond 2.24 draws them: the second dot two dot widths after the first. Bravura's
@@ -151,7 +166,7 @@ fn time_signature_digits_are_centred_on_each_other() {
     let mut ts = Typesetter::new(grobs, &layout, &mut diagnostics);
     let stencil = ts.stencil(time).expect("a stencil");
     let middles: Vec<f64> = stencil.parts().iter().map(|part| match part {
-        Part::Glyph { name, at } => {
+        Part::Glyph { name, at, .. } => {
             let bbox = Font::bravura().bbox(name).expect("a digit");
             at[0] + (bbox.sw.x + bbox.ne.x) / 2.0
         },

@@ -1,8 +1,8 @@
-use super::Typesetter;
+use super::{Typesetter, log_name};
 use crate::{GrobId, Procedure, Value};
 
 pub(crate) static PRINT: Procedure = Procedure::grob("ly:rest::print", |ts, rest| {
-    let glyph = format!("rests.{}", log(ts, rest));
+    let glyph = format!("rests.{}", log_name(log(ts, rest)));
     ts.glyph(&glyph).into()
 });
 pub(crate) static Y_OFFSET_CALLBACK: Procedure =
@@ -10,6 +10,6 @@ pub(crate) static Y_OFFSET_CALLBACK: Procedure =
         Value::Inexact(if log(ts, rest) == 0 { 1.0 } else { 0.0 })
     });
 
-fn log(ts: &Typesetter<'_>, rest: GrobId) -> i8 {
+pub(super) fn log(ts: &Typesetter<'_>, rest: GrobId) -> i8 {
     ts.grobs().event(rest).and_then(|event| event.duration()).map_or(2, |d| d.log())
 }

@@ -50,7 +50,7 @@ fn calc_positioning_done(ts: &mut Typesetter<'_>, alignment: GrobId) -> Value {
             },
         };
         let offset = start - extent.start;
-        placed.push((group, offset, extent.shifted(offset)));
+        placed.push((group, offset, Interval::new(offset, offset + extent.end)));
     }
     let shift = match placed.last() {
         Some(&(.., reach)) if place == 0 => -reach.end,

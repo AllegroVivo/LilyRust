@@ -1,7 +1,7 @@
 use super::{GrobDef, GrobKind, Literal};
 use crate::layout::{
-    self, axis_group, bar, break_align, clef, dot_column, dots, ledger_line, noteheads, rest,
-    spacing, staff_symbol, stem, timesignature,
+    self, axis_group, bar, break_align, clef, clef_modifier, dot_column, dots, ledger_line,
+    noteheads, rest, spacing, staff_symbol, stem, timesignature,
 };
 
 /// The order of break-aligned items.
@@ -52,6 +52,7 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         defaults: &[
             ("break-align-symbol", Literal::Symbol("staff-bar")),
             ("break-visibility", Literal::Procedure(&bar::CALC_BREAK_VISIBILITY)),
+            ("gap", Literal::Number(0.4)),
             ("glyph", Literal::String("|")),
             ("hair-thickness", Literal::Procedure(&bar::HAIR_THICKNESS)),
             ("kern", Literal::Procedure(&bar::KERN)),
@@ -166,7 +167,14 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
             "side-position-interface",
             "text-interface",
         ],
-        defaults: &[],
+        defaults: &[
+            ("break-visibility", Literal::Procedure(&clef_modifier::BREAK_VISIBILITY)),
+            ("parent-alignment-X", Literal::Procedure(&clef_modifier::PARENT_ALIGNMENT)),
+            ("staff-padding", Literal::Number(0.7)),
+            ("stencil", Literal::Procedure(&clef_modifier::PRINT)),
+            ("X-offset", Literal::Procedure(&clef_modifier::ALIGNED_ON_PARENT)),
+            ("Y-offset", Literal::Procedure(&clef_modifier::ALIGNED_SIDE)),
+        ],
     },
     GrobDef {
         name: "DotColumn",

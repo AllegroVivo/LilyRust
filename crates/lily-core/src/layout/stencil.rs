@@ -20,6 +20,10 @@ impl Interval {
         self.start > self.end
     }
 
+    pub fn center(self) -> f64 {
+        (self.start + self.end) / 2.0
+    }
+
     pub fn length(self) -> f64 {
         if self.is_empty() { 0.0 } else { self.end - self.start }
     }
@@ -32,6 +36,10 @@ impl Interval {
         Interval { start: self.start + by, end: self.end + by }
     }
 
+    pub fn scaled(self, by: f64) -> Interval {
+        Interval { start: self.start * by, end: self.end * by }
+    }
+
     pub fn widened(self, by: Interval) -> Interval {
         Interval { start: self.start + by.start, end: self.end + by.end }
     }
@@ -41,7 +49,7 @@ impl Interval {
     }
 }
 
-/// What a grob draws
+/// What a grob draws.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Stencil {
     parts: Vec<Part>,
@@ -50,8 +58,8 @@ pub struct Stencil {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Part {
-    /// The glyph SMuFL calls `name`, with its origin at `at`.
-    Glyph { name: &'static str, at: [f64; 2] },
+    /// The glyph SMuFL calls `name`, with its origin at `at`, with `size` times the font's size.
+    Glyph { name: &'static str, at: [f64; 2], size: f64 },
     /// A filled box, its corners rounded to a diameter of `blot`.
     Box { extent: [Interval; 2], blot: f64 },
 }
@@ -63,7 +71,7 @@ impl Stencil {
 
     pub(crate) fn glyph(name: &'static str, bbox: BBox) -> Stencil {
         let extent = [Interval::new(bbox.sw.x, bbox.ne.x), Interval::new(bbox.sw.y, bbox.ne.y)];
-        Stencil { parts: vec![Part::Glyph { name, at: [0.0; 2] }], extent }
+        Stencil { parts: vec![Part::Glyph { name, at: [0.0; 2], size: 1.0 }], extent }
     }
 
     pub fn round_box(x: Interval, y: Interval, blot: f64) -> Stencil {
@@ -92,6 +100,23 @@ impl Stencil {
             }
         }
         self.extent[axis] = self.extent[axis].shifted(by);
+        self
+    }
+
+    pub(crate) fn scaled(mut self, by: f64) -> Stencil {
+        for part in &mut self.parts {
+            match part {
+                Part::Glyph { at, size, .. } => {
+                    *at = at.map(|x| x * by);
+                    *size *= by;
+                },
+                Part::Box { extent, blot } => {
+                    *extent = extent.map(|side| side.scaled(by));
+                    *blot *= by;
+                },
+            }
+        }
+        self.extent = self.extent.map(|side| side.scaled(by));
         self
     }
 

@@ -1,0 +1,265 @@
+---
+source: crates/lily-svg/tests/svg.rs
+expression: svg(text)
+---
+<svg xmlns="http://www.w3.org/2000/svg" width="355.86mm" height="10.54mm" viewBox="0 -3 202.5026 6" fill="currentColor">
+<defs>
+<path id="Bravura-augmentationDot" transform="scale(0.004 -0.004)" d="M100 0C100 28 78 50 50 50C22 50 0 28 0 0C0 -28 22 -50 50 -50C78 -50 100 -28 100 0Z"/>
+<path id="Bravura-noteheadWhole" transform="scale(0.004 -0.004)" d="M216 125C83 125 0 70 0 2C0 -65 57 -125 206 -125C370 -125 422 -68 422 2C422 73 309 125 216 125ZM111 63C122 98 159 103 190 103C259 103 314 29 314 -31C314 -38 313 -44 312 -50C307 -75 293 -92 268 -98C258 -101 247 -102 237 -102C228 -102 220 -101 211 -98C194 -93 178 -84 164 -72C156 -65 149 -58 143 -50C123 -27 108 7 108 39C108 47 109 55 111 63Z"/>
+<path id="Bravura-unpitchedPercussionClef1" transform="scale(0.004 -0.004)" d="M160 -235L160 235C160 243 154 250 146 250L14 250C6 250 0 243 0 235L0 -235C0 -243 6 -250 14 -250L146 -250C154 -250 160 -243 160 -235ZM382 235C382 243 376 250 368 250L236 250C228 250 222 243 222 235L222 -235C222 -243 228 -250 236 -250L368 -250C376 -250 382 -243 382 -235Z"/>
+<path id="Bravura-timeSigCommon" transform="scale(0.004 -0.004)" d="M233 251C203 251 168 243 141 231C52 192 5 85 5 -10C5 -19 5 -28 6 -37C11 -91 37 -142 70 -182C108 -228 163 -249 223 -249C398 -249 424 -90 424 -61C424 -39 413 -39 409 -39C401 -39 394 -40 394 -57C394 -186 284 -216 252 -216C171 -216 128 -137 128 28C128 193 204 227 258 227C310 227 331 203 331 193C331 184 328 171 313 171C273 171 250 128 250 97C250 40 299 22 327 22C327 22 403 25 403 108C403 239 252 251 233 251Z"/>
+<path id="Bravura-noteheadBlack" transform="scale(0.004 -0.004)" d="M97 -125C186 -125 295 -43 295 42C295 93 255 125 198 125C88 125 0 44 0 -42C0 -94 43 -125 97 -125Z"/>
+</defs>
+<g class="BarLine">
+<rect x="7.676" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="8.576" y="-2" width="0.16" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="8.896" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="8.896" y="-0.5"/>
+</g>
+<g class="StaffSymbol">
+<rect x="0" y="1.935" width="202.5026" height="0.13" rx="0.065"/>
+<rect x="0" y="0.935" width="202.5026" height="0.13" rx="0.065"/>
+<rect x="0" y="-0.065" width="202.5026" height="0.13" rx="0.065"/>
+<rect x="0" y="-1.065" width="202.5026" height="0.13" rx="0.065"/>
+<rect x="0" y="-2.065" width="202.5026" height="0.13" rx="0.065"/>
+</g>
+<g class="BarLine">
+<rect x="16.382" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="16.942" y="-2" width="0.16" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="24.7881" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="24.7881" y="-0.5"/>
+<rect x="25.3481" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="25.9081" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="34.0941" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="34.9941" y="-2" width="0.16" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="35.3141" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="35.3141" y="-0.5"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="43.4002" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="43.4002" y="-0.5"/>
+<rect x="43.9602" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="44.8602" y="-2" width="0.5" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="45.5202" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="45.5202" y="-0.5"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="53.6062" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="53.6062" y="-0.5"/>
+<rect x="54.1662" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="54.7262" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="55.6262" y="-2" width="0.16" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="55.9462" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="55.9462" y="-0.5"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="64.0323" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="64.0323" y="-0.5"/>
+<rect x="64.5923" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="65.1523" y="-2" width="0.5" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="65.8123" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="65.8123" y="-0.5"/>
+</g>
+<g class="BarLine">
+<rect x="73.8983" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="74.4583" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="75.3583" y="-2" width="0.16" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="83.2044" y="1.5"/>
+<use href="#Bravura-augmentationDot" x="83.2044" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="83.2044" y="-0.5"/>
+<use href="#Bravura-augmentationDot" x="83.2044" y="-1.5"/>
+</g>
+<g class="BarLine">
+<rect x="91.2904" y="1.7" width="0.16" height="0.3" rx="0.08"/>
+<rect x="91.2904" y="0.7" width="0.16" height="0.6" rx="0.08"/>
+<rect x="91.2904" y="-0.3" width="0.16" height="0.6" rx="0.08"/>
+<rect x="91.2904" y="-1.3" width="0.16" height="0.6" rx="0.08"/>
+<rect x="91.2904" y="-2" width="0.16" height="0.3" rx="0.08"/>
+</g>
+<g class="BarLine">
+<rect x="99.1364" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="107.3225" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="108.2225" y="-2" width="0.16" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="116.0685" y="-2.5" width="0.16" height="1" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="123.9146" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="124.8146" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="133.0006" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="133.9006" y="-2" width="0.16" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="134.2206" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="134.2206" y="-0.5"/>
+</g>
+<g class="BarLine">
+<rect x="142.3067" y="-2" width="0.16" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="155.9388" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="156.4988" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="164.6848" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="164.6848" y="-0.5"/>
+<rect x="165.2448" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="166.1448" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="166.7048" y="-2" width="0.5" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="167.3648" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="167.3648" y="-0.5"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="171.5429" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="171.5429" y="-0.5"/>
+<rect x="172.1029" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="172.6629" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="176.9409" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="176.9409" y="-0.5"/>
+<rect x="177.5009" y="-2" width="0.5" height="4" rx="0"/>
+<rect x="178.4009" y="-2" width="0.5" height="4" rx="0"/>
+<use href="#Bravura-augmentationDot" x="179.0609" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="179.0609" y="-0.5"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="183.2389" y="1.5"/>
+<use href="#Bravura-augmentationDot" x="183.2389" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="183.2389" y="-0.5"/>
+<use href="#Bravura-augmentationDot" x="183.2389" y="-1.5"/>
+</g>
+<g class="BarLine">
+<rect x="187.2504" y="-2" width="0.16" height="4" rx="0"/>
+</g>
+<g class="BarLine">
+<rect x="191.1885" y="1.7" width="0.16" height="0.3" rx="0.08"/>
+<rect x="191.1885" y="0.7" width="0.16" height="0.6" rx="0.08"/>
+<rect x="191.1885" y="-0.3" width="0.16" height="0.6" rx="0.08"/>
+<rect x="191.1885" y="-1.3" width="0.16" height="0.6" rx="0.08"/>
+<rect x="191.1885" y="-2" width="0.16" height="0.3" rx="0.08"/>
+</g>
+<g class="BarLine">
+<use href="#Bravura-augmentationDot" x="200.8826" y="0.5"/>
+<use href="#Bravura-augmentationDot" x="200.8826" y="-0.5"/>
+<rect x="201.4426" y="-2" width="0.16" height="4" rx="0"/>
+<rect x="202.0026" y="-2" width="0.5" height="4" rx="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="10.596" y="0"/>
+</g>
+<g class="Clef">
+<use href="#Bravura-unpitchedPercussionClef1" x="0.8" y="0"/>
+</g>
+<g class="TimeSignature">
+<use href="#Bravura-timeSigCommon" x="4.98" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="19.002" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="28.3081" y="1"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="37.6141" y="-0.5"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="47.8202" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="58.2462" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="68.1123" y="1"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="77.4183" y="-0.5"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="85.5044" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="93.3504" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="101.5364" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="110.2825" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="118.1285" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="127.2146" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="136.5206" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="144.3667" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="150.1527" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadWhole" x="158.8988" y="0"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="168.6648" y="1"/>
+</g>
+<g class="Stem">
+<rect x="169.7248" y="-2.5" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="174.0629" y="0.5"/>
+</g>
+<g class="Stem">
+<rect x="175.1229" y="-3" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="180.3609" y="-0.5"/>
+</g>
+<g class="Stem">
+<rect x="180.3609" y="-0.332" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="184.5389" y="-0.5"/>
+</g>
+<g class="Stem">
+<rect x="184.5389" y="-0.332" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="188.3104" y="1"/>
+</g>
+<g class="Stem">
+<rect x="189.3704" y="-2.5" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="192.2485" y="-0.5"/>
+</g>
+<g class="Stem">
+<rect x="192.2485" y="-0.332" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="194.9602" y="1"/>
+</g>
+<g class="Stem">
+<rect x="196.0202" y="-2.5" width="0.12" height="3.332" rx="0.04"/>
+</g>
+<g class="NoteHead">
+<use href="#Bravura-noteheadBlack" x="198.0046" y="-0.5"/>
+</g>
+<g class="Stem">
+<rect x="198.0046" y="-0.332" width="0.12" height="3.332" rx="0.04"/>
+</g>
+</svg>

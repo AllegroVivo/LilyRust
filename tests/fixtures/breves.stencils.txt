@@ -1,0 +1,57 @@
+BarLine@10 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@10 layer 0
+BarLine@13 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@13 layer 0
+BarLine@16 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@16 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@16 layer 0
+BarLine@2 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@2 layer 0
+BarLine@4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@4 layer 0
+BarLine@6 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@6 layer 0
+BarLine@8 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@8 layer 0
+Clef@0 glyph clefs.G 0.0000 0.0000
+Clef@0 layer 1
+Dots@10 glyph dots.dot 0.0000 0.0000
+Dots@10 layer 1
+Dots@13 glyph dots.dot 0.0000 0.0000
+Dots@13 layer 1
+Dots@8 glyph dots.dot 0.0000 0.0000
+Dots@8 layer 1
+LedgerLineSpanner@0 box X [7.8169 11.3439] Y [-3.1000 -2.9000] blot 0.2000
+LedgerLineSpanner@0 layer 0
+NoteHead@0 glyph noteheads.sM1 0.0000 0.0000
+NoteHead@0 layer 1
+NoteHead@10 glyph noteheads.sM1 0.0000 0.0000
+NoteHead@10 layer 1
+NoteHead@19/2 glyph noteheads.s1 0.0000 0.0000
+NoteHead@19/2 layer 1
+NoteHead@2 glyph noteheads.s0 0.0000 0.0000
+NoteHead@2 layer 1
+NoteHead@6 glyph noteheads.sM1 0.0000 0.0000
+NoteHead@6 layer 1
+NoteHead@8 glyph noteheads.s0 0.0000 0.0000
+NoteHead@8 layer 1
+Rest@13 glyph rests.M1 0.0000 0.0000
+Rest@13 layer 1
+Rest@3 glyph rests.0 0.0000 0.0000
+Rest@3 layer 1
+Rest@4 glyph rests.M1 0.0000 0.0000
+Rest@4 layer 1
+StaffSymbol@0 layer 0
+StaffSymbol@0 line X [0.0500 81.6223] Y [-1.0000 -1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 81.6223] Y [-2.0000 -2.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 81.6223] Y [0.0000 0.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 81.6223] Y [1.0000 1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 81.6223] Y [2.0000 2.0000] thickness 0.1000
+Stem@19/2 box X [-0.0650 0.0650] Y [-3.3333 -0.2590] blot 0.0800
+Stem@19/2 layer 1
+TimeSignature@0 glyph four 0.0000 0.0000
+TimeSignature@0 glyph two 0.0683 -2.0001
+TimeSignature@0 layer 1
+TimeSignature@10 glyph six 0.0512 0.0000
+TimeSignature@10 glyph two 0.0000 -2.0001
+TimeSignature@10 layer 1

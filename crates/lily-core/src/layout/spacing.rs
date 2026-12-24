@@ -1,4 +1,4 @@
-use super::{Interval, Typesetter, break_align, stem};
+use super::{Interval, Typesetter, bar, break_align, stem};
 use crate::{Axis, GrobId, Moment, Procedure, Symbol, Value};
 
 pub(crate) static CALC_COMMON_SHORTEST_DURATION: Procedure = Procedure::grob(
@@ -14,6 +14,8 @@ const EXTRA_WIDTH: Interval = Interval { start: -0.1, end: 0.1 };
 const EXTRA_HEIGHT: f64 = 0.23;
 /// The length of stem that corrections are counted in.
 const STEM: f64 = 3.5;
+/// How far a column that draws nothing goes before the next one.
+const LOOSE: f64 = 0.7;
 
 fn calc_common_shortest_duration(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
     let mut measures = vec![Moment::INFINITY];
@@ -55,16 +57,30 @@ fn whole_notes(length: Moment) -> f64 {
 /// Places the live columns along the line.
 pub(super) fn place_columns(ts: &mut Typesetter<'_>) {
     let (mut left, mut x, mut measure) = (None, 0.0, Moment::INFINITY);
+    let mut loose = Vec::new();
     for column in columns(ts) {
-        if !ts.grobs().is_dead(column) {
+        if is_loose(ts, column) {
+            loose.push(column);
+        } else if !ts.grobs().is_dead(column) {
             if let Some(left) = left {
                 x += ideal(ts, left, column, measure).max(gap(ts, left, column) + PADDING);
                 ts.grobs.translate(column, Axis::X, x);
+            }
+            for loose in loose.drain(..) {
+                ts.grobs.translate(loose, Axis::X, x - LOOSE);
             }
             left = Some(column);
         }
         measure = moment(ts, column, "measure-length").unwrap_or(measure);
     }
+}
+
+fn is_loose(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
+    !ts.grobs().is_dead(column)
+        && ts.place(column) == 1
+        && ts.array(column, "elements").into_iter().all(|item| {
+            ts.grobs().is_dead(item) || ts.stencil(item).is_none_or(|s| s.parts().is_empty())
+        })
 }
 
 /// The spring from one column to the next
@@ -106,9 +122,9 @@ fn note_spacing(
     let correction = ts.number(wish, "stem-spacing-correction").unwrap_or(0.0);
     let (stem, next) = (stem(ts, left), stem(ts, right));
     if let Some(bar) = bar(ts, right) {
-        space -= ts.coordinate(bar, right, Axis::X);
+        space -= reach(ts, bar, right, Axis::X).start;
         if let Some(stem) = stem {
-            let shared = stem.y.overlap(ts.extent(bar, Axis::Y)).length();
+            let shared = stem.y.overlap(bar::solid_height(ts, bar)).length();
             space += stem.direction * correction * shared / (2.0 * STEM);
         }
     } else if let (Some(stem), Some(next)) = (stem, next) {
@@ -119,6 +135,11 @@ fn note_spacing(
         } else if rise.abs() > 1.0 {
             let correction = ts.number(wish, "same-direction-correction").unwrap_or(0.0);
             space += correction * rise.signum();
+        }
+    } else if ts.grobs().is_non_musical(right) {
+        let starts = boxes(ts, right).into_iter().map(|[x, _]| x.start);
+        if let Some(start) = starts.min_by(f64::total_cmp) {
+            space = (space + heads.end + EXTRA_WIDTH.end - start) / 2.0;
         }
     }
     Some(space)
@@ -151,7 +172,7 @@ fn staff_spacing(ts: &mut Typesetter<'_>, wish: GrobId, right: GrobId) -> Option
         && stem.direction < 0.0
     {
         let correction = ts.number(wish, "stem-spacing-correction").unwrap_or(0.0);
-        let shared = stem.y.overlap(ts.extent(item, Axis::Y)).length();
+        let shared = stem.y.overlap(bar::solid_height(ts, item)).length();
         space += correction * shared / (2.0 * STEM);
     }
     Some(space)

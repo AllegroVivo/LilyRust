@@ -22,7 +22,13 @@
      ; Layout callbacks that LilyPond gives grobs when they're made.
      X-extent horizontal-skylines
      ; Not kept yet.
-     bounded-by-me))
+     bounded-by-me
+     ; Left over from working out where a dotted rest's dots go.
+     dot-stencil font))
+
+% Those also set these, which other grobs have for good reasons.
+#(define grobs-left-out-of
+   '((DotColumn . padding) (Dots . glyph-name) (Rest . duration-log)))
 
 #(define grobs-names
    (sort (delete-duplicates (append all-backend-properties all-internal-grob-properties))
@@ -81,6 +87,7 @@
    (filter-map
     (lambda (name)
       (and (not (memq name grobs-left-out))
+           (not (member (cons (grob::name grob) name) grobs-left-out-of))
            (let ((data (ly:grob-property-data grob name))
                  (default (assq name (ly:grob-basic-properties grob)))
                  (object (ly:grob-object grob name)))

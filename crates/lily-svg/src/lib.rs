@@ -28,12 +28,17 @@ pub fn render(
         let [x, y] = grob.at;
         for part in stencil.parts() {
             music.push(match *part {
-                Part::Glyph { name, at } => {
+                Part::Glyph { name, at, size } => {
                     if !glyphs.contains(&name) {
                         glyphs.push(name);
                     }
                     let (x, y) = (number(x + at[0]), number(-y - at[1]));
-                    format!(r##"<use href="#{font_name}-{name}" x="{x}" y="{y}"/>"##)
+                    let place = if size == 1.0 {
+                        format!(r#"x="{x}" y="{y}""#)
+                    } else {
+                        format!(r#"transform="translate({x} {y}) scale({})""#, number(size))
+                    };
+                    format!(r##"<use href="#{font_name}-{name}" {place}/>"##)
                 },
                 Part::Box { extent: [across, up], blot } => {
                     let (x, y) = (number(x + across.start), number(-y - up.end));

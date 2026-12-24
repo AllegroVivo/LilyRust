@@ -1,0 +1,184 @@
+---
+source: crates/lily-core/tests/layout.rs
+expression: engraving
+---
+system X [0.0000 78.2572] Y [-4.5000 3.2810]
+staff lines [-2.0, -1.0, 0.0, 1.0, 2.0]
+column NonMusicalPaperColumn@0 when 0 x 0.0000
+column PaperColumn@0 when 0 x 8.6960
+column NonMusicalPaperColumn@1/2 when 1/2 x 11.4250
+column PaperColumn@1/2 when 1/2 x 14.1850
+column PaperColumn@3/4 when 3/4 x 16.9682
+column NonMusicalPaperColumn@1 when 1 x 18.6482
+column PaperColumn@1 when 1 x 22.5369
+column NonMusicalPaperColumn@3/2 when 3/2 x 25.2659
+column PaperColumn@3/2 when 3/2 x 28.0259
+column NonMusicalPaperColumn@2 when 2 x 29.7059
+column PaperColumn@2 when 2 x 33.3779
+column NonMusicalPaperColumn@9/4 when 9/4 x 35.5069
+column PaperColumn@9/4 when 9/4 x 38.5309
+column PaperColumn@5/2 when 5/2 x 41.4090
+column NonMusicalPaperColumn@3 when 3 x 43.0890
+column PaperColumn@3 when 3 x 47.8730
+column NonMusicalPaperColumn@4 when 4 x 51.1990
+column PaperColumn@4 when 4 x 55.7190
+column NonMusicalPaperColumn@5 when 5 x 59.5827
+column PaperColumn@5 when 5 x 63.5651
+column NonMusicalPaperColumn@6 when 6 x 66.7391
+column PaperColumn@6 when 6 x 71.4111
+column NonMusicalPaperColumn@7 when 7 x 78.2572
+BarLine@1 at 21.3722 0.0000 X [21.3722 21.5322] Y [-2.0000 2.0000]
+BarLine@2 at 32.3179 0.0000 X [32.3179 32.4779] Y [-2.0000 2.0000]
+BarLine@3 at 45.8130 0.0000 X [45.8130 45.9730] Y [-2.0000 2.0000]
+BarLine@4 at 53.6590 0.0000 X [53.6590 53.8190] Y [-2.0000 2.0000]
+BarLine@5 at 61.5051 0.0000 X [61.5051 61.6651] Y [-2.0000 2.0000]
+BarLine@6 at 69.3511 0.0000 X [69.3511 69.5111] Y [-2.0000 2.0000]
+BarLine@7 at 77.1972 0.0000 X [77.1972 78.2572] Y [-2.0000 2.0000] from 5:45
+BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
+BreakAlignGroup@0#2 at 0.8200 0.0000 X [0.8000 3.5560] Y empty from 3:3
+BreakAlignGroup@0#3 at 5.0000 0.0000 X [5.0200 6.6960] Y empty
+BreakAlignGroup@1#2 at 21.3722 0.0000 X [21.3722 21.5322] Y empty
+BreakAlignGroup@1#3 at 18.6482 0.0000 X [18.6482 20.6722] Y empty from 3:40
+BreakAlignGroup@1/2#2 at 11.4250 0.0000 X [11.4250 13.1850] Y empty from 3:17
+BreakAlignGroup@2#2 at 32.3179 0.0000 X [32.3179 32.4779] Y empty
+BreakAlignGroup@2#3 at 29.7659 0.0000 X [29.7059 31.6179] Y empty from 4:3
+BreakAlignGroup@3#2 at 45.8130 0.0000 X [45.8130 45.9730] Y empty
+BreakAlignGroup@3#3 at 43.0890 0.0000 X [43.0890 45.1130] Y empty from 4:45
+BreakAlignGroup@3/2#2 at 25.2659 0.0000 X [25.2659 27.0259] Y empty from 3:55
+BreakAlignGroup@4#2 at 53.6590 0.0000 X [53.6590 53.8190] Y empty
+BreakAlignGroup@4#3 at 51.1990 0.0000 X [51.1990 52.9590] Y empty from 4:65
+BreakAlignGroup@5#2 at 61.5051 0.0000 X [61.5051 61.6651] Y empty
+BreakAlignGroup@5#3 at 59.5827 0.0000 X [59.5827 60.8051] Y empty from 5:3
+BreakAlignGroup@6#2 at 69.3511 0.0000 X [69.3511 69.5111] Y empty
+BreakAlignGroup@6#3 at 66.7991 0.0000 X [66.7391 68.6511] Y empty from 5:26
+BreakAlignGroup@7#2 at 77.1972 0.0000 X [77.1972 78.2572] Y empty from 5:45
+BreakAlignGroup@9/4#2 at 35.5069 0.0000 X [35.5069 37.5309] Y empty from 4:23
+BreakAlignment@0 at 0.0000 0.0000 X [0.0000 6.6960] Y empty
+BreakAlignment@1 at 18.6482 0.0000 X [18.6482 21.5322] Y empty
+BreakAlignment@1/2 at 11.4250 0.0000 X [11.4250 13.1850] Y empty
+BreakAlignment@2 at 29.7059 0.0000 X [29.7059 32.4779] Y empty
+BreakAlignment@3 at 43.0890 0.0000 X [43.0890 45.9730] Y empty
+BreakAlignment@3/2 at 25.2659 0.0000 X [25.2659 27.0259] Y empty
+BreakAlignment@4 at 51.1990 0.0000 X [51.1990 53.8190] Y empty
+BreakAlignment@5 at 59.5827 0.0000 X [59.5827 61.6651] Y empty
+BreakAlignment@6 at 66.7391 0.0000 X [66.7391 69.5111] Y empty
+BreakAlignment@7 at 78.2572 0.0000 X [77.1972 78.2572] Y empty
+BreakAlignment@9/4 at 35.5069 0.0000 X [35.5069 37.5309] Y empty
+Clef@0 at 0.8200 1.0000 X [0.8000 3.5560] Y [-1.5400 2.0480] from 3:3
+Clef@1 at 18.6482 0.0000 X [18.6482 20.6722] Y [-1.3280 1.3280] from 3:40
+Clef@1/2 at 11.4250 -1.0000 X [11.4250 13.1850] Y [-2.8200 1.8280] from 3:17
+Clef@2 at 29.7659 1.0000 X [29.7059 31.6179] Y [-0.6560 1.6800] from 4:3
+Clef@3 at 43.0890 0.0000 X [43.0890 45.1130] Y [-1.3280 1.3280] from 4:45
+Clef@3/2 at 25.2659 -1.0000 X [25.2659 27.0259] Y [-2.8200 1.8280] from 3:55
+Clef@4 at 51.1990 -1.0000 X [51.1990 52.9590] Y [-2.8200 1.8280] from 4:65
+Clef@5 at 59.5827 0.0000 X [59.5827 60.8051] Y [-0.8000 0.8000] from 5:3
+Clef@6 at 66.7991 1.0000 X [66.7391 68.6511] Y [-0.6560 1.6800] from 5:26
+Clef@9/4 at 35.5069 1.0000 X [35.5069 37.5309] Y [-0.3280 2.3280] from 4:23
+ClefModifier@2 at 29.7527 2.7650 X [29.7527 31.1887] Y [2.2490 3.2810] from 4:3
+ClefModifier@3 at 43.6910 -2.7650 X [43.6910 44.5110] Y [-3.2590 -2.2710] from 4:45
+ClefModifier@3/2 at 25.5599 -3.3140 X [25.5599 26.3799] Y [-3.8080 -2.8200] from 3:55
+ClefModifier@4 at 51.7570 2.7650 X [51.7570 52.5770] Y [2.2710 3.2590] from 4:65
+ClefModifier@6 at 66.9983 -2.7650 X [66.9983 67.8183] Y [-3.2590 -2.2710] from 5:26
+LedgerLineSpanner@0 at 0.0000 0.0000 X empty Y empty
+LeftEdge@0 at 0.0000 0.0000 X [0.0000 0.0000] Y [0.0000 0.0000]
+NonMusicalPaperColumn@0 at 0.0000 0.0000 X [0.0000 6.6960] Y empty
+NonMusicalPaperColumn@1 at 18.6482 0.0000 X [18.6482 21.5322] Y empty
+NonMusicalPaperColumn@1/2 at 11.4250 0.0000 X [11.4250 13.1850] Y empty
+NonMusicalPaperColumn@2 at 29.7059 0.0000 X [29.7059 32.4779] Y empty
+NonMusicalPaperColumn@3 at 43.0890 0.0000 X [43.0890 45.9730] Y empty
+NonMusicalPaperColumn@3/2 at 25.2659 0.0000 X [25.2659 27.0259] Y empty
+NonMusicalPaperColumn@4 at 51.1990 0.0000 X [51.1990 53.8190] Y empty
+NonMusicalPaperColumn@5 at 59.5827 0.0000 X [59.5827 61.6651] Y empty
+NonMusicalPaperColumn@6 at 66.7391 0.0000 X [66.7391 69.5111] Y empty
+NonMusicalPaperColumn@7 at 78.2572 0.0000 X [77.1972 78.2572] Y empty
+NonMusicalPaperColumn@9/4 at 35.5069 0.0000 X [35.5069 37.5309] Y empty
+NoteColumn@0 at 8.6960 0.0000 X [8.6960 9.8760] Y [-1.0000 3.0000] from 3:14
+NoteColumn@1 at 22.5369 0.0000 X [22.5369 23.7169] Y [-3.3333 0.5000] from 3:51
+NoteColumn@1/2 at 14.1850 0.0000 X [14.1850 15.3650] Y [-3.0000 1.0000] from 3:30
+NoteColumn@2 at 33.3779 0.0000 X [33.3779 34.5579] Y [-4.5000 0.0000] from 4:19
+NoteColumn@3 at 47.8730 0.0000 X [47.8730 49.5610] Y [-0.5000 0.5000] from 4:60
+NoteColumn@3/2 at 28.0259 0.0000 X [28.0259 29.2059] Y [-3.0000 1.0000] from 3:72
+NoteColumn@3/4 at 16.9682 0.0000 X [16.9682 18.1482] Y [-1.0000 3.0000] from 3:35
+NoteColumn@4 at 55.7190 0.0000 X [55.7190 57.4070] Y [-3.5000 -2.5000] from 4:82
+NoteColumn@5 at 63.5651 0.0000 X [63.5651 65.2531] Y [-0.5000 0.5000] from 5:20
+NoteColumn@5/2 at 41.4090 0.0000 X [41.4090 42.5890] Y [-2.5000 1.5000] from 4:39
+NoteColumn@6 at 71.4111 0.0000 X [71.4111 73.0991] Y [-1.0000 0.0000] from 5:41
+NoteColumn@9/4 at 38.5309 0.0000 X [38.5309 39.7109] Y [-2.5000 1.5000] from 4:35
+NoteHead@0 at 8.6960 -0.5000 X [8.6960 9.8760] Y [-1.0000 0.0000] from 3:14
+NoteHead@1 at 22.5369 0.0000 X [22.5369 23.7169] Y [-0.5000 0.5000] from 3:51
+NoteHead@1/2 at 14.1850 0.5000 X [14.1850 15.3650] Y [0.0000 1.0000] from 3:30
+NoteHead@2 at 33.3779 -4.0000 X [33.3779 34.5579] Y [-4.5000 -3.5000] from 4:19
+NoteHead@3 at 47.8730 0.0000 X [47.8730 49.5610] Y [-0.5000 0.5000] from 4:60
+NoteHead@3/2 at 28.0259 0.5000 X [28.0259 29.2059] Y [0.0000 1.0000] from 3:72
+NoteHead@3/4 at 16.9682 -0.5000 X [16.9682 18.1482] Y [-1.0000 0.0000] from 3:35
+NoteHead@4 at 55.7190 -3.0000 X [55.7190 57.4070] Y [-3.5000 -2.5000] from 4:82
+NoteHead@5 at 63.5651 0.0000 X [63.5651 65.2531] Y [-0.5000 0.5000] from 5:20
+NoteHead@5/2 at 41.4090 1.0000 X [41.4090 42.5890] Y [0.5000 1.5000] from 4:39
+NoteHead@6 at 71.4111 -0.5000 X [71.4111 73.0991] Y [-1.0000 0.0000] from 5:41
+NoteHead@9/4 at 38.5309 1.0000 X [38.5309 39.7109] Y [0.5000 1.5000] from 4:35
+NoteSpacing@0 at 8.6960 0.0000 X empty Y empty from 3:14
+NoteSpacing@1 at 22.5369 0.0000 X empty Y empty from 3:51
+NoteSpacing@1/2 at 14.1850 0.0000 X empty Y empty from 3:30
+NoteSpacing@2 at 33.3779 0.0000 X empty Y empty from 4:19
+NoteSpacing@3 at 47.8730 0.0000 X empty Y empty from 4:60
+NoteSpacing@3/2 at 28.0259 0.0000 X empty Y empty from 3:72
+NoteSpacing@3/4 at 16.9682 0.0000 X empty Y empty from 3:35
+NoteSpacing@4 at 55.7190 0.0000 X empty Y empty from 4:82
+NoteSpacing@5 at 63.5651 0.0000 X empty Y empty from 5:20
+NoteSpacing@5/2 at 41.4090 0.0000 X empty Y empty from 4:39
+NoteSpacing@6 at 71.4111 0.0000 X empty Y empty from 5:41
+NoteSpacing@9/4 at 38.5309 0.0000 X empty Y empty from 4:35
+PaperColumn@0 at 8.6960 0.0000 X [8.6960 9.8760] Y empty
+PaperColumn@1 at 22.5369 0.0000 X [22.5369 23.7169] Y empty
+PaperColumn@1/2 at 14.1850 0.0000 X [14.1850 15.3650] Y empty
+PaperColumn@2 at 33.3779 0.0000 X [33.3779 34.5579] Y empty
+PaperColumn@3 at 47.8730 0.0000 X [47.8730 49.5610] Y empty
+PaperColumn@3/2 at 28.0259 0.0000 X [28.0259 29.2059] Y empty
+PaperColumn@3/4 at 16.9682 0.0000 X [16.9682 18.1482] Y empty
+PaperColumn@4 at 55.7190 0.0000 X [55.7190 57.4070] Y empty
+PaperColumn@5 at 63.5651 0.0000 X [63.5651 65.2531] Y empty
+PaperColumn@5/2 at 41.4090 0.0000 X [41.4090 42.5890] Y empty
+PaperColumn@6 at 71.4111 0.0000 X [71.4111 73.0991] Y empty
+PaperColumn@9/4 at 38.5309 0.0000 X [38.5309 39.7109] Y empty
+SpacingSpanner@0 at 0.0000 0.0000 X empty Y empty
+StaffSpacing@0 at 0.0000 0.0000 X empty Y empty
+StaffSpacing@1 at 18.6482 0.0000 X empty Y empty
+StaffSpacing@1/2 at 11.4250 0.0000 X empty Y empty
+StaffSpacing@2 at 29.7059 0.0000 X empty Y empty
+StaffSpacing@3 at 43.0890 0.0000 X empty Y empty
+StaffSpacing@3/2 at 25.2659 0.0000 X empty Y empty
+StaffSpacing@4 at 51.1990 0.0000 X empty Y empty
+StaffSpacing@5 at 59.5827 0.0000 X empty Y empty
+StaffSpacing@6 at 66.7391 0.0000 X empty Y empty
+StaffSpacing@7 at 78.2572 0.0000 X empty Y empty
+StaffSpacing@9/4 at 35.5069 0.0000 X empty Y empty
+StaffSymbol@0 at 0.0000 0.0000 X [0.0650 78.1922] Y [-2.0650 2.0650]
+Stem@0 at 9.8160 0.0000 X [9.7560 9.8760] Y [-0.3320 3.0000] from 3:14
+Stem@1 at 22.5969 0.0000 X [22.5369 22.6569] Y [-3.3333 -0.1680] from 3:51
+Stem@1/2 at 14.2450 0.0000 X [14.1850 14.3050] Y [-3.0000 0.3320] from 3:30
+Stem@2 at 34.4979 0.0000 X [34.4379 34.5579] Y [-3.8320 0.0000] from 4:19
+Stem@3 at 48.7170 0.0000 X empty Y empty from 4:60
+Stem@3/2 at 28.0859 0.0000 X [28.0259 28.1459] Y [-3.0000 0.3320] from 3:72
+Stem@3/4 at 18.0882 0.0000 X [18.0282 18.1482] Y [-0.3320 3.0000] from 3:35
+Stem@4 at 56.5630 0.0000 X empty Y empty from 4:82
+Stem@5 at 64.4091 0.0000 X empty Y empty from 5:20
+Stem@5/2 at 41.4690 0.0000 X [41.4090 41.5290] Y [-2.5000 0.8320] from 4:39
+Stem@6 at 72.2551 0.0000 X empty Y empty from 5:41
+Stem@9/4 at 38.5909 0.0000 X [38.5309 38.6509] Y [-2.5000 0.8320] from 4:35
+StemStub@0 at 8.6960 0.0000 X empty Y empty from 3:14
+StemStub@1 at 22.5369 0.0000 X empty Y empty from 3:51
+StemStub@1/2 at 14.1850 0.0000 X empty Y empty from 3:30
+StemStub@2 at 33.3779 0.0000 X empty Y empty from 4:19
+StemStub@3 at 47.8730 0.0000 X empty Y empty from 4:60
+StemStub@3/2 at 28.0259 0.0000 X empty Y empty from 3:72
+StemStub@3/4 at 16.9682 0.0000 X empty Y empty from 3:35
+StemStub@4 at 55.7190 0.0000 X empty Y empty from 4:82
+StemStub@5 at 63.5651 0.0000 X empty Y empty from 5:20
+StemStub@5/2 at 41.4090 0.0000 X empty Y empty from 4:39
+StemStub@6 at 71.4111 0.0000 X empty Y empty from 5:41
+StemStub@9/4 at 38.5309 0.0000 X empty Y empty from 4:35
+System at 0.0000 0.0000 X empty Y empty
+SystemStartBar@0 at 0.0000 0.0000 X empty Y empty
+TimeSignature@0 at 5.0000 0.0000 X [5.0200 6.6960] Y [-0.9960 1.0040]
+VerticalAlignment@0 at 0.0000 0.0000 X [0.0000 78.2572] Y empty
+VerticalAxisGroup@0 at 0.0000 0.0000 X [0.0000 78.2572] Y [-4.5000 3.2810]

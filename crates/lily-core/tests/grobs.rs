@@ -44,6 +44,10 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("dot-columns"),
     grobs!("break-points"),
     grobs!("spacing"),
+    grobs!("clef-changes"),
+    grobs!("short-rests"),
+    grobs!("breves"),
+    grobs!("bar-lines"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");

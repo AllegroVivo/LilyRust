@@ -2,8 +2,10 @@ use lily_syntax::{Diagnostics, Severity, Span};
 
 use std::rc::Rc;
 
-use super::{Interval, Typesetter, staff_symbol};
-use crate::{Axis, GrobId, Grobs, Layout, Moment, Music, Rational, Stencil, Symbol, Value};
+use super::{Interval, Typesetter, bar, clef_modifier, staff_symbol};
+use crate::{
+    Axis, GrobId, Grobs, Layout, Moment, Music, Object, Rational, Stencil, Symbol, Value,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Engraving {
@@ -43,12 +45,30 @@ fn not_drawn(grobs: &Grobs, grob: GrobId) -> Option<&'static str> {
             Some("accidentals aren't drawn yet")
         },
         "Flag" => Some("flags and beams aren't drawn yet"),
-        "ClefModifier" => Some("clef modifier numbers aren't drawn yet"),
+        "ClefModifier" if clef_modifier::glyph(grobs, grob).is_none() => {
+            Some("clef modifier numbers other than a plain 8 or 15 aren't drawn yet")
+        },
+        "BarLine" if !bar::is_drawn(grobs, grob) => {
+            Some("this kind of bar line isn't available yet")
+        },
+        "Stem" if has_second(grobs, grob) => {
+            Some("notes a second or less apart are drawn as overlapping for now")
+        },
         "StaffSymbol" if grobs.ids().find(is_staff) != Some(grob) => {
             Some("staves are drawn overlapping for now")
         },
         _ => None,
     }
+}
+
+fn has_second(grobs: &Grobs, stem: GrobId) -> bool {
+    let Some(Object::Array(heads)) = grobs.object(stem, Symbol::new("note-heads")) else {
+        return false;
+    };
+    let position = |&head: &GrobId| grobs.get(head, Symbol::new("staff-position"))?.number();
+    let mut positions: Vec<f64> = heads.iter().filter_map(position).collect();
+    positions.sort_by(f64::total_cmp);
+    positions.windows(2).any(|pair| pair[1] - pair[0] < 2.0)
 }
 
 /// Warns once about each kind of music that isn't drawn yet.

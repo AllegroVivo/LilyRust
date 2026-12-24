@@ -17,6 +17,10 @@
 %   draw <grob> glyph <name> <x> <y>
 %   draw <grob> box X <extent> Y <extent> blot <diameter>
 %   draw <grob> line X <extent> Y <extent> thickness <number>
+%   draw <grob> dashes X <extent> Y <extent> thickness <number> on <length> off <length>
+%        phase <how far into the first dash it starts>
+% The digits of a clef's number are printed as one glyph, clefs.8 or clefs.15, since they're
+% smaller than the time signature digits with the same names.
 
 #(define layout-made '())
 
@@ -67,7 +71,7 @@
                               (layout-extent (cons (+ x left) (+ x right)))
                               (layout-extent (cons (+ y bottom) (+ y top)))
                               key (layout-number width))))))
-     (if (null? expr)
+     (if (not (pair? expr)) ; \bar "" has an empty stencil.
          '()
          (case (car expr)
            ((translate-stencil)
@@ -95,12 +99,29 @@
                      (box "line" (min x1 x2) (max x1 x2) (min y1 y2) (max y1 y2)
                           "thickness" width))
                    (cdr expr)))
+           ((dashed-line)
+            (apply (lambda (width on off x1 y1 phase)
+                     (list (format #f "~a on ~a off ~a phase ~a"
+                                   (car (box "dashes" (min 0 x1) (max 0 x1) (min 0 y1) (max 0 y1)
+                                             "thickness" width))
+                                   (layout-number on) (layout-number off) (layout-number phase))))
+                   (cdr expr)))
            (else (list (format #f "unknown ~a" (car expr))))))))
+
+% The name of a clef number's glyph, or #f for other grobs.
+#(define (layout-clef-number grob)
+   (and (eq? (grob::name grob) 'ClefModifier)
+        (string-append "clefs." (cadr (ly:grob-property grob 'text)))))
 
 #(define (layout-drawing grob labels)
    (let* ((label (or (assq-ref labels grob) (assq-ref labels (ly:grob-original grob))))
           (stencil (ly:grob-property grob 'stencil))
-          (shapes (if (ly:stencil? stencil) (layout-shapes (ly:stencil-expr stencil) 0 0) '())))
+          (number (layout-clef-number grob))
+          (all (if (ly:stencil? stencil) (layout-shapes (ly:stencil-expr stencil) 0 0) '()))
+          (shapes (if number
+                      (let ((at (cddr (string-split (car all) #\space))))
+                        (list (format #f "glyph ~a~{ ~a~}" number at)))
+                      all)))
      (if (null? shapes)
          '()
          (map (lambda (shape) (format #f "draw ~a ~a\n" label shape))
@@ -139,7 +160,13 @@
     (append-map
      (lambda (grob)
        (let* ((stencil (ly:grob-property grob 'stencil))
-              (glyphs (if (ly:stencil? stencil) (layout-glyphs (ly:stencil-expr stencil)) '()))
+              (number (layout-clef-number grob))
+              (all (if (ly:stencil? stencil) (layout-glyphs (ly:stencil-expr stencil)) '()))
+              (glyphs (if number
+                          (list (list number
+                                      (cons 0 (apply + (map cdadr all)))
+                                      (cons (apply min (map caaddr all)) (apply max (map cdaddr all)))))
+                          all))
               (attach (ly:grob-property grob 'stem-attachment))
               (stem (ly:grob-object grob 'stem))
               (settings (or (assq-ref layout-settings (grob::name grob)) '())))
@@ -182,6 +209,9 @@
           (set! layout-made (append layout-made
                                     (list (list grob (grob::name grob) (ly:context-current-moment context))))))))
        (make-engraver)))
+
+% One line, however long the music is.
+\paper { paper-width = 2000\mm line-width = 1900\mm ragged-right = ##t }
 
 \layout {
   \context {

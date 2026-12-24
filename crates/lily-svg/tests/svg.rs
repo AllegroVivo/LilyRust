@@ -1,4 +1,4 @@
-//! The SVG of each M1 fixture and `spacing`, with Bravura (D34). What each grob draws is
+//! The SVG of each fixture that lily-core lays out, with Bravura (D34). What each grob draws is
 //! compared with LilyPond in lily-core's layout tests.
 
 use lily_core::{Layout, engrave, lower, translate};
@@ -19,6 +19,10 @@ const FIXTURES: &[(&str, &str)] = &[
     fixture!("time-3-4"),
     fixture!("time-2-2"),
     fixture!("spacing"),
+    fixture!("clef-changes"),
+    fixture!("short-rests"),
+    fixture!("breves"),
+    fixture!("bar-lines"),
 ];
 
 fn svg(text: &str) -> String {

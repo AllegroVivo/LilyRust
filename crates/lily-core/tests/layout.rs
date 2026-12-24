@@ -1,6 +1,7 @@
 //! Layout (D33). Each M1 fixture's `.layout.txt` is what LilyPond 2.24.4 printed with
 //! `tools/oracle/layout.ily`: each live grob's offset from its column, the system and its
-//! staff, and its extents. So is `spacing`'s, for the spacing rules the others don't reach.
+//! staff, and its extents. So is `spacing`'s, for the spacing rules the others don't reach,
+//! and so are the fixtures of what came after M1.
 //! We lay the fixtures out with the metrics LilyPond used, from
 //! `tests/fixtures/emmentaler.txt`, and compare within 0.001 staff spaces. With Bravura's
 //! metrics the `Engraving` is a snapshot. Each fixture's `.stencils.txt` is what each grob
@@ -39,12 +40,37 @@ const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("time-3-4"),
     fixture!("time-2-2"),
     fixture!("spacing"),
+    fixture!("clef-changes"),
+    fixture!("short-rests"),
+    fixture!("breves"),
+    fixture!("bar-lines"),
 ];
+
+/// Where we differ from LilyPond on purpose (D38), and by how much at most: a clef's number
+/// is next to the clef's box, not its outline, and dashes are centred on the staff lines.
+const LOOSE: &[(&str, &str, f64)] = &[
+    ("clef-changes", "ClefModifier@3/2", 0.005),
+    ("clef-changes", "ClefModifier@4", 0.041),
+    ("clef-changes", "VerticalAxisGroup@0", 0.041),
+    ("bar-lines", "BarLine@9", 0.1),
+    ("bar-lines", "BarLine@77/4", 0.1),
+    // An empty key signature, until step 2 of Milestone 2.
+    ("bar-lines", "KeySignature@0", 0.13),
+    ("bar-lines", "BreakAlignGroup@0#4", 0.13),
+];
+
+fn tolerance(fixture: &str, label: &str) -> f64 {
+    let loose = LOOSE.iter().find(|&&(name, grob, _)| name == fixture && grob == label);
+    loose.map_or(0.001, |&(.., by)| by + 0.0001)
+}
 
 /// A field of a probe line: a number, an extent, or `None` for an empty extent.
 type Field = (String, Option<Vec<f64>>);
 /// A probe line's label and fields.
 type Fields = (String, Vec<Field>);
+
+/// SMuFL has no such glyph. We draw the normal one, 0.8 times as large.
+const SMALL_PERCUSSION: &str = "clefs.percussion_change";
 
 /// LilyPond's `line-thickness`, which its line weights are counted in.
 const LINE_THICKNESS: f64 = 0.1;
@@ -89,7 +115,9 @@ fn emmentaler(text: &str) -> Emmentaler {
         text.lines().map(|line| line.split_whitespace().collect()).collect();
     let mut boxes = Vec::new();
     for words in &lines {
-        if let ["glyph", name, "X", left, right, "Y", bottom, top] = words[..] {
+        if let ["glyph", name, "X", left, right, "Y", bottom, top] = words[..]
+            && name != SMALL_PERCUSSION
+        {
             let sw = Point { x: number(left), y: number(bottom) };
             let ne = Point { x: number(right), y: number(top) };
             boxes.push((smufl(name), BBox { sw, ne }));
@@ -304,6 +332,8 @@ fn print(engraving: &Engraving, labels: &[(GrobId, String)], sources: &SourceMap
     out + &grobs.concat()
 }
 
+/// What a line says. A DotColumn's X extent is left out: LilyPond works it out too early for
+/// a rest's dots, and the Dots in it have their own.
 fn fields(line: &str) -> Fields {
     let mut words = line.split_whitespace();
     let label = words.next().expect("a label").to_string();
@@ -316,7 +346,9 @@ fn fields(line: &str) -> Fields {
             },
             word => Some(vec![number(word)]),
         };
-        fields.push((key.to_string(), value));
+        if key != "X" || !label.starts_with("DotColumn@") {
+            fields.push((key.to_string(), value));
+        }
     }
     (label, fields)
 }
@@ -328,10 +360,10 @@ fn lilyponds(line: &str) -> Fields {
     (label, fields)
 }
 
-/// Whether the fields match, each number within 0.001.
-fn close(ours: &[Field], theirs: &[Field]) -> bool {
+/// Whether the fields match, each number within `by`.
+fn close(ours: &[Field], theirs: &[Field], by: f64) -> bool {
     let near = |x: &[f64], y: &[f64]| {
-        x.len() == y.len() && x.iter().zip(y).all(|(x, y)| (x - y).abs() <= 0.001)
+        x.len() == y.len() && x.iter().zip(y).all(|(x, y)| (x - y).abs() <= by)
     };
     ours.len() == theirs.len() && ours.iter().zip(theirs).all(|((a, x), (b, y))| {
         a == b && match (x, y) {
@@ -351,7 +383,7 @@ fn layout_matches_lilypond_with_its_metrics() {
         for (label, fields) in &theirs {
             match ours.iter().find(|(ours, _)| ours == label) {
                 None => writeln!(out, "{name}: {label} is missing").unwrap(),
-                Some((_, ours)) if !close(ours, fields) => {
+                Some((_, ours)) if !close(ours, fields, tolerance(name, label)) => {
                     let lines = format!("  ours     {ours:?}\n  LilyPond {fields:?}");
                     writeln!(out, "{name}: {label}\n{lines}").unwrap();
                 },
@@ -378,23 +410,36 @@ fn layout_with_bravura() {
     }
 }
 
-/// A glyph's SMuFL name and where it is, or `box`, its extents and its blot.
+/// A glyph's SMuFL name, where it is and its size, or `box`, its extents and its blot.
 type Shape = (&'static str, Vec<f64>);
 
 fn shapes(stencil: &Stencil) -> Vec<Shape> {
     stencil.parts().iter().map(|part| match *part {
-        Part::Glyph { name, at } => (name, at.to_vec()),
+        Part::Glyph { name, at: [x, y], size } => (name, vec![x, y, size]),
         Part::Box { extent: [x, y], blot } => ("box", vec![x.start, x.end, y.start, y.end, blot]),
     }).collect()
 }
 
-/// A shape the probe printed. LilyPond's staff lines have round ends, so a line covers the
-/// same area as a box with round corners.
-fn lilyponds_shape(line: &str) -> Shape {
-    match line.split_whitespace().collect::<Vec<_>>()[..] {
-        ["glyph", name, x, y] => (smufl(name), vec![number(x), number(y)]),
+/// The shapes in a line the probe printed. LilyPond's staff lines and dashes have round
+/// ends, so each covers the same area as a box with round corners.
+fn lilyponds_shapes(line: &str) -> Vec<Shape> {
+    let shape = match line.split_whitespace().collect::<Vec<_>>()[..] {
+        ["glyph", SMALL_PERCUSSION, x, y] => {
+            (smufl("clefs.percussion"), vec![number(x), number(y), 0.8])
+        },
+        ["glyph", name, x, y] => (smufl(name), vec![number(x), number(y), 1.0]),
         ["box", "X", left, right, "Y", bottom, top, "blot", blot] => {
             ("box", [left, right, bottom, top, blot].map(number).to_vec())
+        },
+        ["dashes", "X", x, _, "Y", bottom, top, "thickness", width, "on", on, "off", off, "phase", phase] => {
+            let [x, bottom, top, width, on, off, phase] =
+                [x, bottom, top, width, on, off, phase].map(number);
+            let half = width / 2.0;
+            let starts = (0..).map(|i| bottom - phase + f64::from(i) * (on + off));
+            return starts.take_while(|&start| start < top).map(|start| {
+                let (from, to) = (start.max(bottom), (start + on).min(top));
+                ("box", vec![x - half, x + half, from - half, to + half, width])
+            }).collect();
         },
         ["line", "X", left, right, "Y", bottom, top, "thickness", thickness] => {
             let [left, right, bottom, top, thickness] =
@@ -403,7 +448,8 @@ fn lilyponds_shape(line: &str) -> Shape {
             ("box", vec![left - half, right + half, bottom - half, top + half, thickness])
         },
         _ => panic!("the probe printed an unknown shape: {line}"),
-    }
+    };
+    vec![shape]
 }
 
 #[test]
@@ -426,13 +472,15 @@ fn drawings_match_lilypond_with_its_metrics() {
                     layers.push(number(layer));
                     continue;
                 }
-                let (kind, at) = lilyponds_shape(line);
-                let same = left.iter().position(|(ours, x)| {
-                    *ours == kind && x.iter().zip(&at).all(|(x, y)| (x - y).abs() <= 0.001)
-                });
-                match same {
-                    Some(i) => drop(left.remove(i)),
-                    None => writeln!(out, "{name}: {label} has no {kind} {at:?}").unwrap(),
+                let by = tolerance(name, label);
+                for (kind, at) in lilyponds_shapes(line) {
+                    let same = left.iter().position(|(ours, x)| {
+                        *ours == kind && x.iter().zip(&at).all(|(x, y)| (x - y).abs() <= by)
+                    });
+                    match same {
+                        Some(i) => drop(left.remove(i)),
+                        None => writeln!(out, "{name}: {label} has no {kind} {at:?}").unwrap(),
+                    }
                 }
             }
             for (kind, at) in left {
@@ -481,6 +529,8 @@ fn everything_drawn_leads_to_its_text() {
             if let Some(&(_, command)) = commands.iter().find(|(kind, _)| *kind == grob.name) {
                 assert!(from.is_none_or(|from| from.starts_with(command)), "{place}");
                 found.extend(from.map(|_| command));
+            } else if grob.name == "ClefModifier" {
+                assert!(from.is_some_and(|from| from.starts_with(r"\clef")), "{place}");
             } else if unwritten.contains(&grob.name) {
                 assert!(from.is_none(), "{place}");
             } else {
@@ -489,7 +539,9 @@ fn everything_drawn_leads_to_its_text() {
         }
         for (_, command) in commands {
             let drawn = found.iter().filter(|&&found| found == command).count();
-            assert_eq!(drawn, text.matches(command).count(), "{name}: {command}");
+            // `\bar ""` draws nothing.
+            let written = text.matches(command).count() - text.matches(&format!("{command} \"\"")).count();
+            assert_eq!(drawn, written, "{name}: {command}");
         }
     }
 }
@@ -504,6 +556,9 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
         "{ c'4 cis' ees' c'8 fis' }",
         r"{ r4 c'4 c'16 c'8 }",
         r#"{ c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }"#,
+        r#"{ c'4 \clef "treble_9" c'4 \clef "treble^(8)" c'2 }"#,
+        r#"{ c'1 \bar "|:" c'1 \bar "S" c'1 \bar "|." }"#,
+        "{ g'4 << e' c' >> << d' f' e' >> << c' c' >> }",
         "<< { c''4 } { c'4 } { c'4 } >>",
     ] {
         let mut sources = SourceMap::default();
@@ -529,7 +584,12 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     { r4 c'4 c'16 c'8 }
         c'16: flags and beams aren't drawn yet
     { c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }
-        \clef "treble_8": clef modifier numbers aren't drawn yet
+    { c'4 \clef "treble_9" c'4 \clef "treble^(8)" c'2 }
+        \clef "treble_9": clef modifier numbers other than a plain 8 or 15 aren't drawn yet
+    { c'1 \bar "|:" c'1 \bar "S" c'1 \bar "|." }
+        \bar "|:": this kind of bar line isn't available yet
+    { g'4 << e' c' >> << d' f' e' >> << c' c' >> }
+        d': notes a second or less apart are drawn as overlapping for now
     << { c''4 } { c'4 } { c'4 } >>
         -: staves are drawn overlapping for now
     "#);
@@ -554,6 +614,13 @@ fn gaps_match_lilypond() {
         (&format!("{{ {quarters} b'4*1/64 b'4*1/64 b'4*31/32 b' b' b' }}"), (513, 256), 1.8042),
         // LilyPond has 1.7743 here, since it follows the curves of the heads.
         (&format!("{{ {quarters} e''4*1/64 b'4*1/64 b'4*31/32 b' b' b' }}"), (513, 256), 1.8042),
+        // A clef in the middle of a measure goes closer, whether the note has a dot or not.
+        ("{ c'2. \\clef bass c4 }", (3, 4), 3.2773),
+        // So does a time signature, which can go closer still.
+        ("{ c'2 \\time 3/4 c'4 }", (1, 2), 2.8764),
+        // Nothing to draw keeps the usual distance from a note.
+        ("{ c'4 }", (1, 4), 3.0022),
+        ("{ c'4 \\bar \"\" }", (1, 4), 3.0023),
         // A time signature keeps more room after it than a note does.
         ("{ s4 b'4 s2 b'1 }", (1, 4), 10.498),
     ];

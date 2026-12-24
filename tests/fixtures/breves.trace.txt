@@ -1,0 +1,65 @@
+0 Score#1 created in Global
+0 Score#1 hears time-signature-event
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 hears note-event (ly:make-pitch 0 0)
+0 Voice#3 hears note-event (ly:make-pitch 0 0)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "2")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 2)
+2 Score#1 hears note-event (ly:make-pitch 0 6)
+2 Staff#2 hears note-event (ly:make-pitch 0 6)
+2 Voice#3 hears note-event (ly:make-pitch 0 6)
+2 Score#1 currentBarNumber = 2
+3 Score#1 hears rest-event
+3 Staff#2 hears rest-event
+3 Voice#3 hears rest-event
+3 Staff#2 hasStaffSpacing = unset
+3 Score#1 measurePosition = (moment "1")
+4 Score#1 hears rest-event
+4 Staff#2 hears rest-event
+4 Voice#3 hears rest-event
+4 Staff#2 hasStaffSpacing = #t
+4 Score#1 measurePosition = (moment "0")
+4 Score#1 currentBarNumber = 3
+6 Score#1 hears note-event (ly:make-pitch 1 3)
+6 Staff#2 hears note-event (ly:make-pitch 1 3)
+6 Voice#3 hears note-event (ly:make-pitch 1 3)
+6 Score#1 currentBarNumber = 4
+8 Score#1 hears note-event (ly:make-pitch 0 5)
+8 Staff#2 hears note-event (ly:make-pitch 0 5)
+8 Voice#3 hears note-event (ly:make-pitch 0 5)
+8 Score#1 currentBarNumber = 5
+19/2 Score#1 hears note-event (ly:make-pitch 0 6)
+19/2 Staff#2 hears note-event (ly:make-pitch 0 6)
+19/2 Voice#3 hears note-event (ly:make-pitch 0 6)
+19/2 Staff#2 hasStaffSpacing = unset
+19/2 Score#1 measurePosition = (moment "3/2")
+10 Score#1 hears time-signature-event
+10 Staff#2 hears time-signature-event
+10 Voice#3 hears time-signature-event
+10 Score#1 hears note-event (ly:make-pitch 0 4)
+10 Staff#2 hears note-event (ly:make-pitch 0 4)
+10 Voice#3 hears note-event (ly:make-pitch 0 4)
+10 Staff#2 hasStaffSpacing = #t
+10 Score#1 measurePosition = (moment "0")
+10 Score#1 measureLength = (moment "3")
+10 Score#1 currentBarNumber = 6
+10 Score#1 timeSignatureFraction = (6 . 2)
+13 Score#1 hears rest-event
+13 Staff#2 hears rest-event
+13 Voice#3 hears rest-event
+13 Score#1 currentBarNumber = 7
+16 Score#1 hears bar-event
+16 Staff#2 hears bar-event
+16 Voice#3 hears bar-event
+16 Score#1 currentBarNumber = 8
+16 Score#1 whichBar = "|."

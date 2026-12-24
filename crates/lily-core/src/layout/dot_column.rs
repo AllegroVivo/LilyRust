@@ -1,4 +1,4 @@
-use super::Typesetter;
+use super::{Typesetter, rest};
 use crate::{Axis, GrobId, Procedure, Value};
 
 pub(crate) static SIDE_POSITION: Procedure = 
@@ -27,9 +27,17 @@ fn calc_positioning_done(ts: &mut Typesetter<'_>, column: GrobId) -> Value {
         let head = ts.grobs().parent(dots, Axis::Y).expect("dots hang from their head");
         let staff = ts.object(dots, "staff-symbol").expect("dots are on a staff");
         let position = (2.0 * ts.coordinate(head, staff, Axis::Y)).round();
-        if position % 2.0 == 0.0 {
-            ts.grobs.translate(dots, Axis::Y, 0.5);
-        }
+        let up = if ts.grobs().has_interface(head, "rest-interface") {
+            match rest::log(ts, head) {
+                0 => -0.5,
+                log => 0.5 + f64::from((log - 3).max(0) / 2),
+            }
+        } else if position % 2.0 == 0.0 {
+            0.5
+        } else {
+            0.0
+        };
+        ts.grobs.translate(dots, Axis::Y, up);
     }
     Value::Bool(true)
 }

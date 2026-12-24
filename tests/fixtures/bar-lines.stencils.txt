@@ -1,0 +1,183 @@
+BarLine@0 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@0 box X [0.9000 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@0 glyph dots.dot 1.3900 -0.5000
+BarLine@0 glyph dots.dot 1.3900 0.5000
+BarLine@0 layer 0
+BarLine@1 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@1 box X [0.4900 0.6800] Y [-2.0000 2.0000] blot 0.0000
+BarLine@1 layer 0
+BarLine@10 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@10 layer 0
+BarLine@11 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@11 box X [0.9000 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@11 layer 0
+BarLine@12 box X [0.0000 0.1900] Y [1.5000 2.5000] blot 0.0000
+BarLine@12 layer 0
+BarLine@13 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@13 box X [0.9000 1.5000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@13 layer 0
+BarLine@14 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@14 box X [0.9000 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@14 glyph dots.dot 1.3900 -0.5000
+BarLine@14 glyph dots.dot 1.3900 0.5000
+BarLine@14 layer 0
+BarLine@15 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@15 layer 0
+BarLine@17 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@17 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@17 layer 0
+BarLine@18 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@18 box X [0.9000 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@18 box X [1.3900 1.9900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@18 glyph dots.dot -0.7500 -0.5000
+BarLine@18 glyph dots.dot -0.7500 0.5000
+BarLine@18 glyph dots.dot 2.2900 -0.5000
+BarLine@18 glyph dots.dot 2.2900 0.5000
+BarLine@18 layer 0
+BarLine@19 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@19 layer 0
+BarLine@2 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@2 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@2 glyph dots.dot -0.7500 -0.5000
+BarLine@2 glyph dots.dot -0.7500 0.5000
+BarLine@2 layer 0
+BarLine@20 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@20 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@20 glyph dots.dot -0.7500 -0.5000
+BarLine@20 glyph dots.dot -0.7500 0.5000
+BarLine@20 layer 0
+BarLine@3 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@3 box X [0.9000 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@3 glyph dots.dot 1.3900 -0.5000
+BarLine@3 glyph dots.dot 1.3900 0.5000
+BarLine@3 layer 0
+BarLine@37/2 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@37/2 box X [0.9000 1.5000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@37/2 glyph dots.dot -0.7500 -0.5000
+BarLine@37/2 glyph dots.dot -0.7500 0.5000
+BarLine@37/2 glyph dots.dot 1.8000 -0.5000
+BarLine@37/2 glyph dots.dot 1.8000 0.5000
+BarLine@37/2 layer 0
+BarLine@4 box X [0.0000 0.6000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@4 box X [0.9000 1.5000] Y [-2.0000 2.0000] blot 0.0000
+BarLine@4 glyph dots.dot -0.7500 -0.5000
+BarLine@4 glyph dots.dot -0.7500 0.5000
+BarLine@4 glyph dots.dot 1.8000 -0.5000
+BarLine@4 glyph dots.dot 1.8000 0.5000
+BarLine@4 layer 0
+BarLine@5 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@5 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@5 box X [1.3900 1.5800] Y [-2.0000 2.0000] blot 0.0000
+BarLine@5 glyph dots.dot -0.7500 -0.5000
+BarLine@5 glyph dots.dot -0.7500 0.5000
+BarLine@5 glyph dots.dot 1.8800 -0.5000
+BarLine@5 glyph dots.dot 1.8800 0.5000
+BarLine@5 layer 0
+BarLine@6 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@6 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@6 glyph dots.dot -0.7500 -0.5000
+BarLine@6 glyph dots.dot -0.7500 0.5000
+BarLine@6 glyph dots.dot 1.3900 -0.5000
+BarLine@6 glyph dots.dot 1.3900 0.5000
+BarLine@6 layer 0
+BarLine@7 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@7 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@7 box X [1.3900 1.5800] Y [-2.0000 2.0000] blot 0.0000
+BarLine@7 layer 0
+BarLine@73/4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@73/4 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@73/4 glyph dots.dot -0.7500 -0.5000
+BarLine@73/4 glyph dots.dot -0.7500 0.5000
+BarLine@73/4 layer 0
+BarLine@75/4 glyph dots.dot 0.0000 -0.5000
+BarLine@75/4 glyph dots.dot 0.0000 -1.5000
+BarLine@75/4 glyph dots.dot 0.0000 0.5000
+BarLine@75/4 glyph dots.dot 0.0000 1.5000
+BarLine@75/4 layer 0
+BarLine@77/4 dashes X [0.0950 0.0950] Y [-1.9000 1.9000] thickness 0.1900 on 0.4100 off 0.5900 phase 0.2550
+BarLine@77/4 layer 0
+BarLine@8 glyph dots.dot 0.0000 -0.5000
+BarLine@8 glyph dots.dot 0.0000 -1.5000
+BarLine@8 glyph dots.dot 0.0000 0.5000
+BarLine@8 glyph dots.dot 0.0000 1.5000
+BarLine@8 layer 0
+BarLine@9 dashes X [0.0950 0.0950] Y [-1.9000 1.9000] thickness 0.1900 on 0.4100 off 0.5900 phase 0.2550
+BarLine@9 layer 0
+Clef@0 glyph clefs.percussion 0.0000 0.0000
+Clef@0 layer 1
+NoteHead@0 glyph noteheads.s0 0.0000 0.0000
+NoteHead@0 layer 1
+NoteHead@1 glyph noteheads.s0 0.0000 0.0000
+NoteHead@1 layer 1
+NoteHead@10 glyph noteheads.s0 0.0000 0.0000
+NoteHead@10 layer 1
+NoteHead@11 glyph noteheads.s0 0.0000 0.0000
+NoteHead@11 layer 1
+NoteHead@12 glyph noteheads.s0 0.0000 0.0000
+NoteHead@12 layer 1
+NoteHead@13 glyph noteheads.s0 0.0000 0.0000
+NoteHead@13 layer 1
+NoteHead@14 glyph noteheads.s0 0.0000 0.0000
+NoteHead@14 layer 1
+NoteHead@15 glyph noteheads.s0 0.0000 0.0000
+NoteHead@15 layer 1
+NoteHead@16 glyph noteheads.s0 0.0000 0.0000
+NoteHead@16 layer 1
+NoteHead@17 glyph noteheads.s0 0.0000 0.0000
+NoteHead@17 layer 1
+NoteHead@18 glyph noteheads.s2 0.0000 0.0000
+NoteHead@18 layer 1
+NoteHead@19 glyph noteheads.s2 0.0000 0.0000
+NoteHead@19 layer 1
+NoteHead@2 glyph noteheads.s0 0.0000 0.0000
+NoteHead@2 layer 1
+NoteHead@3 glyph noteheads.s0 0.0000 0.0000
+NoteHead@3 layer 1
+NoteHead@37/2 glyph noteheads.s2 0.0000 0.0000
+NoteHead@37/2 layer 1
+NoteHead@39/2 glyph noteheads.s2 0.0000 0.0000
+NoteHead@39/2 layer 1
+NoteHead@4 glyph noteheads.s0 0.0000 0.0000
+NoteHead@4 layer 1
+NoteHead@5 glyph noteheads.s0 0.0000 0.0000
+NoteHead@5 layer 1
+NoteHead@6 glyph noteheads.s0 0.0000 0.0000
+NoteHead@6 layer 1
+NoteHead@7 glyph noteheads.s0 0.0000 0.0000
+NoteHead@7 layer 1
+NoteHead@73/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@73/4 layer 1
+NoteHead@75/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@75/4 layer 1
+NoteHead@77/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@77/4 layer 1
+NoteHead@79/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@79/4 layer 1
+NoteHead@8 glyph noteheads.s0 0.0000 0.0000
+NoteHead@8 layer 1
+NoteHead@9 glyph noteheads.s0 0.0000 0.0000
+NoteHead@9 layer 1
+StaffSymbol@0 layer 0
+StaffSymbol@0 line X [0.0500 211.6035] Y [-1.0000 -1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 211.6035] Y [-2.0000 -2.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 211.6035] Y [0.0000 0.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 211.6035] Y [1.0000 1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 211.6035] Y [2.0000 2.0000] thickness 0.1000
+Stem@18 box X [-0.0650 0.0650] Y [-0.8139 2.5000] blot 0.0800
+Stem@18 layer 1
+Stem@19 box X [-0.0650 0.0650] Y [-0.8139 2.5000] blot 0.0800
+Stem@19 layer 1
+Stem@37/2 box X [-0.0650 0.0650] Y [-3.0000 0.3139] blot 0.0800
+Stem@37/2 layer 1
+Stem@39/2 box X [-0.0650 0.0650] Y [-0.8139 2.5000] blot 0.0800
+Stem@39/2 layer 1
+Stem@73/4 box X [-0.0650 0.0650] Y [-0.3139 3.0000] blot 0.0800
+Stem@73/4 layer 1
+Stem@75/4 box X [-0.0650 0.0650] Y [-3.0000 0.3139] blot 0.0800
+Stem@75/4 layer 1
+Stem@77/4 box X [-0.0650 0.0650] Y [-3.0000 0.3139] blot 0.0800
+Stem@77/4 layer 1
+Stem@79/4 box X [-0.0650 0.0650] Y [-3.0000 0.3139] blot 0.0800
+Stem@79/4 layer 1
+TimeSignature@0 glyph timesig.C44 0.0000 0.0000
+TimeSignature@0 layer 1

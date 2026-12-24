@@ -2,6 +2,7 @@ pub(crate) mod axis_group;
 pub(crate) mod bar;
 pub(crate) mod break_align;
 pub(crate) mod clef;
+pub(crate) mod clef_modifier;
 pub(crate) mod dot_column;
 pub(crate) mod dots;
 mod engraving;
@@ -46,6 +47,10 @@ pub(crate) static STAFF_POSITION: Procedure =
 
 fn staff_position(ts: &mut Typesetter<'_>, grob: GrobId) -> Value {
     Value::Inexact(ts.number(grob, "staff-position").unwrap_or(0.0) / 2.0)
+}
+
+fn log_name(log: i8) -> String {
+    log.to_string().replace('-', "M")
 }
 
 pub struct Typesetter<'a> {

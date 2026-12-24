@@ -1,4 +1,4 @@
-use super::{Typesetter, smufl_name};
+use super::{Typesetter, log_name, smufl_name};
 use crate::{Axis, GrobId, Procedure, Value};
 
 pub(crate) static PRINT: Procedure = Procedure::grob("ly:note-head::print", |ts, head| {
@@ -10,7 +10,7 @@ pub(crate) static CALC_STEM_ATTACHMENT: Procedure =
 
 fn glyph_name(ts: &Typesetter<'_>, head: GrobId) -> String {
     let log = ts.grobs().event(head).and_then(|event| event.duration()).map_or(2, |d| d.log());
-    format!("noteheads.s{}", log.min(2))
+    format!("noteheads.s{}", log_name(log.min(2)))
 }
 
 /// Where the stem meets the head, for the stem's direction.
