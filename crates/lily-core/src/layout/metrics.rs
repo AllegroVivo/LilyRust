@@ -1,3 +1,10 @@
+//! What layout reads from a music font and LilyPond's glyph names in SMuFL's terms.
+//!
+//! [`Metrics`] is a trait so that tests can lay music out with LilyPond's own glyph boxes
+//! in place of Bravura's, and compare the positions with LilyPond's.
+//!
+//! See D33 in `docs/decisions.md`.
+
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 
 /// What layout needs from a music font.

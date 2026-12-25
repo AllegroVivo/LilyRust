@@ -1,3 +1,21 @@
+//! Gives every grob a position, an extent, and a stencil.
+//!
+//! Layout runs after translation. [`engrave`] makes a [`Typesetter`], which kills hidden
+//! items and places the columns, then reads every live grob into an [`Engraving`] for a
+//! backend to draw.
+//!
+//! Everything else is worked out on demand. A grob property can hold a [`Procedure`],
+//! which runs the first time layout reads the property, and its result replaces it. The
+//! submodules hold these procedures, mostly one module for each kind of grob, and
+//! `grob/defs.rs` defines which properties the procedures fill in.
+//!
+//! Distances are in staff spaces, with y pointing up, except where a property utilizes
+//! LilyPond's units:
+//! - `staff-position` and a stem's `length` are in half staff spaces.
+//! - Line weights such as `thickness` are in multiples of [`LINE_THICKNESS`].
+//!
+//! See D33 (layout) and D34 (stencils) in `docs/decisions.md`.
+
 pub(crate) mod axis_group;
 pub(crate) mod bar;
 pub(crate) mod break_align;

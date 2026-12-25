@@ -1,3 +1,13 @@
+//! The result of the `layout()` function.
+//!
+//! An [`Engraving`] is plain data with no `Music` or property values in it, so it can be
+//! sent to another thread. Backends need only this and the font.
+//!
+//! Music that can't be drawn yet is warned about in [`not_drawn`]. When a feature arrives,
+//! its arm should be removed.
+//!
+//! See D33, D34 and D36 in `docs/decisions.md`.
+
 use lily_syntax::{Diagnostics, Severity, Span};
 
 use std::rc::Rc;
