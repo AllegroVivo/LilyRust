@@ -133,6 +133,22 @@ r4
   1:8: error: syntax error, unexpected '}', expecting pitch
 { \key g
   1:9: error: syntax error, unexpected end of input, expecting mode such as \major
+{ \partial c'4 }
+  1:12: error: wrong type for argument 1.  Expecting duration, found c'4
+{ \partial 3 c'4 }
+  1:12: error: not a duration
+{ \partial treble }
+  1:12: error: wrong type for argument 1.  Expecting duration, found "treble"
+{ \partial 3/4 c'4 }
+  1:12: error: wrong type for argument 1.  Expecting duration, found 3/4
+{ \partial \major }
+  1:12: error: wrong type for argument 1.  Expecting duration, found \major
+{ \partial | }
+  1:12: error: wrong type for argument 1.  Expecting duration, found |
+{ \partial }
+  1:12: error: syntax error, unexpected '}', expecting duration
+{ \partial
+  1:11: error: syntax error, unexpected end of input, expecting duration
 \major { c4 }
   1:1: warning: Ignoring non-music expression
 { \minor c4 }

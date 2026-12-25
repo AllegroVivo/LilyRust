@@ -74,9 +74,13 @@ impl Lowering<'_> {
     }
 
     fn duration(&mut self, written: Option<ast::Duration>) -> Option<Duration> {
-        let Some(written) = written else {
-            return Some(self.default_duration);
-        };
+        if let Some(written) = written {
+            self.default_duration = self.written_duration(&written)?;
+        }
+        Some(self.default_duration)
+    }
+
+    fn written_duration(&mut self, written: &ast::Duration) -> Option<Duration> {
         let log = written.log(self.parse)?;
         let span = written.syntax().span();
         let mut factor = Some(Rational::ONE);
@@ -93,12 +97,11 @@ impl Lowering<'_> {
             };
         }
         let dots = u32::try_from(written.dots()).expect("a file under 4 GiB has fewer dots");
-        let Some(duration) = factor.and_then(|factor| Duration::new(log, dots, factor)) else {
+        let duration = factor.and_then(|factor| Duration::new(log, dots, factor));
+        if duration.is_none() {
             self.diagnostics.error(span, "duration out of range");
-            return None;
-        };
-        self.default_duration = duration;
-        Some(duration)
+        }
+        duration
     }
 
     fn call(&mut self, call: &ast::Call, origin: Span) -> Option<Music> {
@@ -120,6 +123,7 @@ impl Lowering<'_> {
             ("key", [Argument::Pitch(tonic), Argument::Mode(mode)]) => {
                 self.key(tonic, mode, origin)
             },
+            ("partial", [Argument::Duration(left)]) => self.partial(left, origin),
             ("bar", [Argument::String(bar)]) => {
                 Some(make("BarEvent", origin, [("bar-type", string(&bar.value()?))]))
             },
@@ -193,6 +197,15 @@ impl Lowering<'_> {
         Some(make("KeyChangeEvent", origin, [
             ("pitch-alist", key::alist(key::steps(tonic, mode))),
             ("tonic", Value::Pitch(tonic)),
+        ]))
+    }
+    
+    fn partial(&mut self, left: &ast::Duration, origin: Span) -> Option<Music> {
+        let left = Value::Duration(self.written_duration(left)?);
+        let partial = make("PartialSet", origin, [("duration", left)]);
+        Some(make("ContextSpeccedMusic", origin, [
+            ("context-type", symbol("Timing")),
+            ("element", Value::Music(partial)),
         ]))
     }
 

@@ -47,6 +47,8 @@ pub struct Source {
 
 pub struct ContextDef {
     pub name: Symbol,
+    /// Other names it can be found by.
+    pub aliases: Vec<Symbol>,
     /// The kind of context made below this one for music that needs a bottom context.
     pub default_child: Option<Symbol>,
     /// The translators in each context of this kind.
@@ -162,6 +164,8 @@ impl Default for Layout {
             translators: Vec::new(),
             metrics: Font::bravura(),
         };
+        let score = layout.context_mut(Symbol::new("Score")).expect("made above");
+        score.aliases.push(Symbol::new("Timing"));
         layout.add_translator(Symbol::new("Paper_column_engraver"), || {
             Box::new(PaperColumns::default())
         });
@@ -217,6 +221,7 @@ fn def(
 ) -> ContextDef {
     ContextDef {
         name: Symbol::new(name),
+        aliases: Vec::new(),
         default_child: default_child.map(Symbol::new),
         consists: consists.iter().map(|name| Symbol::new(name)).collect(),
         properties,
@@ -281,6 +286,11 @@ impl<'a> Translation<'a> {
     /// The kind of context `context` is.
     pub fn name(&self, context: ContextId) -> Symbol {
         self.contexts[context.0].name
+    }
+
+    fn answers_to(&self, context: ContextId, name: Symbol) -> bool {
+        let kind = self.name(context);
+        kind == name || self.layout.context(kind).is_some_and(|def| def.aliases.contains(&name))
     }
 
     pub fn parent(&self, context: ContextId) -> Option<ContextId> {
@@ -429,7 +439,7 @@ impl<'a> Translation<'a> {
     /// The context of kind `name` that is `from` or above it, else the first one below it,
     /// else a new one made below `from` through default children.
     pub(super) fn find_or_create(&mut self, from: ContextId, name: Symbol) -> ContextId {
-        if let Some(found) = self.ancestors(from).find(|&id| self.name(id) == name) {
+        if let Some(found) = self.ancestors(from).find(|&id| self.answers_to(id, name)) {
             return found;
         }
         match self.find_below(from, name) {
@@ -544,7 +554,7 @@ impl<'a> Translation<'a> {
     /// The first context of kind `name` below `context`, depth first.
     fn find_below(&self, context: ContextId, name: Symbol) -> Option<ContextId> {
         self.contexts[context.0].children.iter().find_map(|&child| {
-            if self.name(child) == name { Some(child) } else { self.find_below(child, name) }
+            if self.answers_to(child, name) { Some(child) } else { self.find_below(child, name) }
         })
     }
 
@@ -556,7 +566,7 @@ impl<'a> Translation<'a> {
     /// Makes default children below `context` until one is of kind `name` or has no default child.\
     fn make_below(&mut self, mut context: ContextId, name: Option<Symbol>) -> ContextId {
         let layout = self.layout;
-        while Some(self.name(context)) != name
+        while !name.is_some_and(|name| self.answers_to(context, name))
             && let Some(def) = layout.context(self.name(context))
             && let Some(child) = def.default_child
         {

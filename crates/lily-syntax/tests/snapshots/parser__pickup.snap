@@ -1,0 +1,130 @@
+---
+source: crates/lily-syntax/tests/parser.rs
+expression: dump(&parse)
+---
+File @0..146
+  Version @0..17
+    EscapedWord @0..8 "\\version"
+    Whitespace @8..9 " "
+    String @9..17 "\"2.24.0\""
+  Whitespace @17..18 "\n"
+  Sequential @18..145
+    LBrace @18..19 "{"
+    Whitespace @19..22 "\n  "
+    Call @22..31
+      EscapedWord @22..27 "\\time" -> Function
+      Whitespace @27..28 " "
+      Fraction @28..31
+        Fraction @28..31 "3/4"
+    Whitespace @31..32 " "
+    Call @32..42
+      EscapedWord @32..40 "\\partial" -> Function
+      Whitespace @40..41 " "
+      Duration @41..42
+        Unsigned @41..42 "4"
+    Whitespace @42..45 "\n  "
+    Note @45..48
+      Pitch @45..47
+        Word @45..46 "e" -> NoteName(2, 0/1)
+        Quote @46..47 "'"
+      Duration @47..48
+        Unsigned @47..48 "4"
+    Whitespace @48..49 " "
+    BarCheck @49..50
+      Pipe @49..50 "|"
+    Whitespace @50..51 " "
+    Note @51..54
+      Pitch @51..53
+        Word @51..52 "g" -> NoteName(4, 0/1)
+        Quote @52..53 "'"
+      Duration @53..54
+        Unsigned @53..54 "2"
+    Whitespace @54..55 " "
+    Note @55..58
+      Pitch @55..57
+        Word @55..56 "a" -> NoteName(5, 0/1)
+        Quote @56..57 "'"
+      Duration @57..58
+        Unsigned @57..58 "4"
+    Whitespace @58..59 " "
+    BarCheck @59..60
+      Pipe @59..60 "|"
+    Whitespace @60..61 " "
+    Note @61..65
+      Pitch @61..63
+        Word @61..62 "b" -> NoteName(6, 0/1)
+        Quote @62..63 "'"
+      Duration @63..65
+        Unsigned @63..64 "2"
+        Dot @64..65 "."
+    Whitespace @65..66 " "
+    BarCheck @66..67
+      Pipe @66..67 "|"
+    Whitespace @67..70 "\n  "
+    Call @70..79
+      EscapedWord @70..75 "\\time" -> Function
+      Whitespace @75..76 " "
+      Fraction @76..79
+        Fraction @76..79 "4/4"
+    Whitespace @79..80 " "
+    Call @80..91
+      EscapedWord @80..88 "\\partial" -> Function
+      Whitespace @88..89 " "
+      Duration @89..91
+        Unsigned @89..90 "2"
+        Dot @90..91 "."
+    Whitespace @91..92 " "
+    Note @92..95
+      Pitch @92..94
+        Word @92..93 "a" -> NoteName(5, 0/1)
+        Quote @93..94 "'"
+      Duration @94..95
+        Unsigned @94..95 "2"
+    Whitespace @95..96 " "
+    Note @96..99
+      Pitch @96..98
+        Word @96..97 "g" -> NoteName(4, 0/1)
+        Quote @97..98 "'"
+      Duration @98..99
+        Unsigned @98..99 "4"
+    Whitespace @99..100 " "
+    BarCheck @100..101
+      Pipe @100..101 "|"
+    Whitespace @101..102 " "
+    Call @102..114
+      EscapedWord @102..110 "\\partial" -> Function
+      Whitespace @110..111 " "
+      Duration @111..114
+        Unsigned @111..112 "8"
+        Star @112..113 "*"
+        Unsigned @113..114 "2"
+    Whitespace @114..115 " "
+    Rest @115..117
+      Word @115..116 "r"
+      Duration @116..117
+        Unsigned @116..117 "4"
+    Whitespace @117..118 " "
+    BarCheck @118..119
+      Pipe @118..119 "|"
+    Whitespace @119..120 " "
+    Call @120..129
+      EscapedWord @120..125 "\\time" -> Function
+      Whitespace @125..126 " "
+      Fraction @126..129
+        Fraction @126..129 "2/4"
+    Whitespace @129..130 " "
+    Note @130..133
+      Pitch @130..132
+        Word @130..131 "g" -> NoteName(4, 0/1)
+        Quote @131..132 "'"
+      Duration @132..133
+        Unsigned @132..133 "2"
+    Whitespace @133..134 " "
+    Call @134..143
+      EscapedWord @134..138 "\\bar" -> Function
+      Whitespace @138..139 " "
+      String @139..143
+        String @139..143 "\"|.\""
+    Whitespace @143..144 "\n"
+    RBrace @144..145 "}"
+  Whitespace @145..146 "\n"

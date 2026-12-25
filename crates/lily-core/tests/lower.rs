@@ -161,6 +161,8 @@ fn durations_carry_over() {
         (r"{ c2 } { c }", r"{ c2 } { c2 }"),
         (r"{ \breve c }", r"{ \breve c\breve }"),
         (r"{ c4*2*3 c4*1/2*3/4 }", r"{ c4*6 c4*3/8 }"),
+        // A `\partial` leaves the duration alone.
+        (r"{ c2 \partial 4. c }", r"{ c2 \partial 4. c2 }"),
     ];
     for (text, expected) in cases {
         assert_same(text, expected);
@@ -355,6 +357,7 @@ fn numbers_that_dont_fit() {
         r"{ c2 d4*4294967296 e }".to_string(),
         r"{ c2 d4*4294967295*4294967295*4294967295 e }".to_string(),
         format!(r"{{ c2 d4{dots} e }}"),
+        r"{ c2 \partial 4*1/0 d }".to_string(),
         r"{ \time 4294967296/4 c }".to_string(),
         r"{ \time 4/4294967296 c }".to_string(),
         r"{ \time 2,4294967296 4/4 c }".to_string(),
@@ -392,6 +395,13 @@ fn numbers_that_dont_fit() {
         (make-music 'NoteEvent 'duration (ly:make-duration 1) 'pitch (ly:make-pitch -1 2))))
     1:7: error: duration out of range
 
+    { c2 \partial 4*1/0 d }
+    (make-music 'SequentialMusic
+      'elements (list
+        (make-music 'NoteEvent 'duration (ly:make-duration 1) 'pitch (ly:make-pitch -1 0))
+        (make-music 'NoteEvent 'duration (ly:make-duration 1) 'pitch (ly:make-pitch -1 1))))
+    1:15: error: division by zero
+
     { \time 4294967296/4 c }
     (make-music 'SequentialMusic
       'elements (list
@@ -425,6 +435,8 @@ fn reported_problems_lower_to_nothing() {
         (r"\relative #(foo) { c }", r"{ c }"),
         (r"{ c4 , d }", r"{ c4 d }"),
         (r"{ c4 \bar }", r"{ c4 }"),
+        (r"{ c2 \partial 3 d }", r"{ c2 d }"),
+        (r"{ \partial c4 }", r"{ }"),
     ];
     for (text, expected) in cases {
         let (music, diagnostics) = lower_text(text);

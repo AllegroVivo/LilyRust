@@ -1,7 +1,7 @@
 use std::rc::Rc;
 
 use super::{ContextId, Translation, Translator};
-use crate::{Music, Symbol, Value};
+use crate::{Moment, Music, Symbol, Value};
 
 /// Makes a time signature wherever the time signature is set.
 #[derive(Default)]
@@ -23,6 +23,10 @@ impl Translator for TimeSignatures {
 
     fn process_music(&mut self, cx: &mut Translation, context: ContextId) {
         let event = self.event.take();
+        if let Some(event) = &event && is_mid_measure(cx, context) {
+            let origin = event.origin().expect("lowered music has an origin");
+            cx.warning(origin, "mid-measure time signature without \\partial");
+        }
         let fraction = cx.get(context, Symbol::new("timeSignatureFraction")).cloned();
         if same(&fraction, &self.last) {
             return;
@@ -40,6 +44,13 @@ impl Translator for TimeSignatures {
         }
         self.last = fraction;
     }
+}
+
+/// Whether a measure has started.
+fn is_mid_measure(cx: &Translation, context: ContextId) -> bool {
+    let position = cx.get(context, Symbol::new("measurePosition"));
+    matches!(position, Some(&Value::Moment(position)) if position > Moment::ZERO)
+        && cx.get(context, Symbol::new("partialLength")).is_none()
 }
 
 /// Whether `a` is the exact same fraction `b`.

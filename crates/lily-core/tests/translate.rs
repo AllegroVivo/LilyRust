@@ -51,6 +51,10 @@ const TRACES: &[(&str, &str, &str)] = &[
     trace!("key-rare"),
     trace!("key-modes"),
     trace!("key-events"),
+    trace!("pickup"),
+    trace!("partials"),
+    trace!("mid-measure"),
+    trace!("measures"),
 ];
 
 /// The properties `trace.ily` prints, for each kind of context.
@@ -212,6 +216,47 @@ fn the_first_measure_follows_the_score_definition() {
     score.properties.set(Symbol::new("timeSignatureFraction"), fraction);
     assert_eq!(translate_text("{ c'2. | c'2. | }", &layout), "");
     assert_eq!(translate_text("{ c'1 | }", &layout), "1:7: warning: barcheck failed at: 1/4\n");
+}
+
+/// LilyPond agrees, with `Timing_translator` and `\alias Timing` moved to `\Staff`.
+#[test]
+fn each_staff_can_keep_its_own_time() {
+    let mut layout = Layout::default();
+    let translator = Symbol::new("Timing_translator");
+    let score = layout.context_mut(Symbol::new("Score")).expect("a built-in context");
+    let numbers = Symbol::new("Bar_number_engraver");
+    score.consists.retain(|&name| name != translator && name != numbers);
+    let aliases = std::mem::take(&mut score.aliases);
+    let staff = layout.context_mut(Symbol::new("Staff")).expect("a built-in context");
+    staff.consists.insert(0, translator);
+    staff.aliases = aliases;
+    let text = r"<< { c'1 \time 3/4 c'2. | c'2. | } { c'2 \partial 4 c'4 | c'1 | } { c'1 | c'2 | } >>";
+    assert_eq!(translate_text(text, &layout), "1:79: warning: barcheck failed at: 1/2\n");
+}
+
+/// `\clef` looks for a Staff, and finds or makes a context that goes by that name.
+/// LilyPond finds a TabStaff this way.
+#[test]
+fn contexts_are_found_and_made_by_their_other_names() {
+    let mut layout = Layout::default();
+    let (staff, other) = (Symbol::new("Staff"), Symbol::new("OtherStaff"));
+    let score = layout.context_mut(Symbol::new("Score")).expect("a built-in context");
+    score.default_child = Some(other);
+    let def = layout.context_mut(staff).expect("a built-in context");
+    def.name = other;
+    def.aliases.push(staff);
+    // The glyph of the first clef, and how many staves there are.
+    let staves = |text: &str| {
+        let (music, _) = lower_text(text);
+        let grobs = translate(&music[0], &layout, &mut Diagnostics::default()).expect("grobs");
+        let mut clefs = grobs.ids().filter(|&grob| grobs.def(grob).name == "Clef");
+        let clef = clefs.next().expect("a clef");
+        let glyph = write(grobs.get(clef, Symbol::new("glyph")).expect("a glyph"));
+        (glyph, grobs.ids().filter(|&grob| grobs.def(grob).name == "StaffSymbol").count())
+    };
+    assert_eq!(staves(r"{ \clef bass c1 }"), (r#""clefs.F""#.into(), 1));
+    let both = r"<< { \clef bass c1 } { \clef alto c1 } >>";
+    assert_eq!(staves(both), (r#""clefs.C""#.into(), 1));
 }
 
 #[test]

@@ -1,4 +1,4 @@
-use super::Typesetter;
+use super::{Typesetter, staff_symbol};
 use crate::{Axis, GrobId, Grobs, Markup, Procedure, Symbol, Value};
 
 pub(crate) static PRINT: Procedure = Procedure::grob("ly:text-interface::print", print);
@@ -69,7 +69,8 @@ fn aligned_side(ts: &mut Typesetter<'_>, number: GrobId) -> Value {
     let staff = ts.object(clef, "staff-symbol").expect("a clef is on a staff");
     let padding = ts.number(number, "staff-padding").unwrap_or(0.0);
     let clef_at = ts.coordinate(clef, staff, Axis::Y);
-    let [clef, own, staff] = [clef, number, staff].map(|grob| ts.extent(grob, Axis::Y));
+    let staff = staff_symbol::height(ts, staff);
+    let [clef, own] = [clef, number].map(|grob| ts.extent(grob, Axis::Y));
     Value::Inexact(if is_above(ts, number) {
         (clef.end - own.start).max(staff.end + padding - clef_at)
     } else {

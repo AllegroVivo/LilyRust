@@ -36,6 +36,7 @@ impl Bindings for Builtins {
                 Param::required(ParamType::Mode),
             ]),
             "language" => Binding::Language,
+            "partial" => function(&[Param::required(ParamType::Duration)]),
             "breve" => Binding::Duration { log: -1 },
             "longa" => Binding::Duration { log: -2 },
             "maxima" => Binding::Duration { log: -3 },

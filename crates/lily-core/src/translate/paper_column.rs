@@ -42,10 +42,12 @@ impl Translator for PaperColumns {
 
     fn process_music(&mut self, cx: &mut Translation, context: ContextId) {
         let (command, _) = self.columns();
-        let at_start = Some(&Value::Moment(Moment::ZERO));
-        if cx.get(context, Symbol::new("measurePosition")) == at_start
-            && let Some(length) = cx.get(context, Symbol::new("measureLength")).cloned()
-        {
+        if let Some(&Value::Moment(position)) = cx.get(context, Symbol::new("measurePosition"))
+            && let Some(&Value::Moment(length)) = cx.get(context, Symbol::new("measureLength"))
+            && position <= Moment::ZERO
+            && (position.main() / length.main()).den() == 1
+        { 
+            let length = Value::Moment(length);
             cx.grobs_mut().set(command, Symbol::new("measure-length"), length);
         }
     }

@@ -53,6 +53,10 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("key-rare"),
     grobs!("key-modes"),
     grobs!("key-events"),
+    grobs!("pickup"),
+    grobs!("partials"),
+    grobs!("mid-measure"),
+    grobs!("measures"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");

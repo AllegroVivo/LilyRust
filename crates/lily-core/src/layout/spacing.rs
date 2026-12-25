@@ -1,4 +1,4 @@
-use super::{Interval, Typesetter, bar, break_align, stem};
+use super::{Interval, Typesetter, bar, break_align, staff_symbol, stem};
 use crate::{Axis, GrobId, Moment, Procedure, Symbol, Value};
 
 pub(crate) static CALC_COMMON_SHORTEST_DURATION: Procedure = Procedure::grob(
@@ -16,6 +16,9 @@ const EXTRA_HEIGHT: f64 = 0.23;
 const STEM: f64 = 3.5;
 /// How far a column that draws nothing goes before the next one.
 const LOOSE: f64 = 0.7;
+/// How much of the spacing increment a measure of skips gets for each common shortest
+/// duration in it.
+const SKIPS: f64 = 0.8;
 
 fn calc_common_shortest_duration(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
     let mut measures = vec![Moment::INFINITY];
@@ -54,60 +57,103 @@ fn whole_notes(length: Moment) -> f64 {
     main.num() as f64 / main.den() as f64
 }
 
+/// The measure that the columns being placed are in.
+#[derive(Copy, Clone)]
+struct Measure {
+    /// The column it starts at, or `None` before the first one.
+    start: Option<GrobId>,
+    length: Moment,
+    is_full: bool,
+}
+
 /// Places the live columns along the line.
 pub(super) fn place_columns(ts: &mut Typesetter<'_>) {
-    let (mut left, mut x, mut measure) = (None, 0.0, Moment::INFINITY);
+    let columns = columns(ts);
+    let mut measure = Measure { start: None, length: Moment::INFINITY, is_full: false };
+    let (mut left, mut x) = (None, 0.0);
     let mut loose = Vec::new();
-    for column in columns(ts) {
-        if is_loose(ts, column) {
+    for (index, &column) in columns.iter().enumerate() {
+        let is_loose = is_loose(ts, &columns, index);
+        let is_placed = !is_loose && !ts.grobs().is_dead(column);
+        if is_loose {
             loose.push(column);
-        } else if !ts.grobs().is_dead(column) {
-            if let Some(left) = left {
-                x += ideal(ts, left, column, measure).max(gap(ts, left, column) + PADDING);
+        } else if is_placed {
+            if let Some((left, measure)) = left {
+                let gap = gap(ts, columns[left], column);
+                x += ideal(ts, &columns[left..=index], measure).max(gap + PADDING);
                 ts.grobs.translate(column, Axis::X, x);
             }
             for loose in loose.drain(..) {
                 ts.grobs.translate(loose, Axis::X, x - LOOSE);
             }
-            left = Some(column);
         }
-        measure = moment(ts, column, "measure-length").unwrap_or(measure);
+        if let Some(length) = moment(ts, column, "measure-length") {
+            // Command columns alternate with musical ones, so the next one is two along.
+            let next = columns.get(index + 2).filter(|&&next| !ts.grobs().is_dead(next));
+            let half = whole_notes(length) / 2.0;
+            let is_full = next.is_some_and(|&next| whole_notes(between(ts, column, next)) > half);
+            measure = Measure { start: Some(column), length, is_full };
+        }
+        if is_placed {
+            left = Some((index, measure));
+        }
     }
 }
 
-fn is_loose(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
-    !ts.grobs().is_dead(column)
-        && ts.place(column) == 1
+fn is_loose(ts: &mut Typesetter<'_>, columns: &[GrobId], index: usize) -> bool {
+    let (column, grobs) = (columns[index], ts.grobs());
+    let is_live = |column: &&GrobId| !grobs.is_dead(**column);
+    let before = columns[..index].iter().rfind(is_live);
+    let after = columns[index + 1..].iter().find(is_live);
+    let is_musical = |side: Option<&GrobId>| side.is_some_and(|&side| !grobs.is_non_musical(side));
+    is_live(&&column)
+        && is_musical(before)
+        && is_musical(after)
         && ts.array(column, "elements").into_iter().all(|item| {
-            ts.grobs().is_dead(item) || ts.stencil(item).is_none_or(|s| s.parts().is_empty())
+            ts.grobs.is_dead(item) || ts.stencil(item).is_none_or(|s| s.parts().is_empty())
         })
 }
 
 /// The spring from one column to the next
-fn ideal(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId, measure: Moment) -> f64 {
+fn ideal(ts: &mut Typesetter<'_>, columns: &[GrobId], measure: Measure) -> f64 {
+    let (left, right) = (columns[0], columns[columns.len() - 1]);
+    let is_skipped = ts.grobs().is_non_musical(left) && ts.grobs().is_non_musical(right);
+    let wishes = if is_skipped { Vec::new() } else { ts.array(left, "spacing-wishes") };
     let mut asked = Vec::new();
-    for wish in ts.array(left, "spacing-wishes") {
+    for wish in wishes {
         if ts.array(wish, "right-items").iter().any(|&item| ts.column(item) == right) {
             asked.extend(if ts.grobs().has_interface(wish, "note-spacing-interface") {
                 note_spacing(ts, wish, right, measure)
             } else {
-                staff_spacing(ts, wish, right)
+                staff_spacing(ts, wish, right, measure)
             });
         }
     }
-    if asked.is_empty() {
-        let time = between(ts, left, right);
-        gap(ts, left, right) + room(ts, left, time)
-    } else {
-        asked.iter().sum::<f64>() / asked.len() as f64
+    if !asked.is_empty() {
+        return asked.iter().sum::<f64>() / asked.len() as f64;
     }
+    let is_silent = moment(ts, columns[1], "shortest-playing-duration") == Some(Moment::INFINITY);
+    let room = if is_skipped && is_silent && can_break(ts, left) && can_break(ts, right) {
+        let length = if measure.start.is_some() { whole_notes(measure.length) } else { 1.0 };
+        SKIPS * length / shortest(ts, left) * increment(ts, left)
+    } else {
+        let time = whole_notes(between(ts, left, right));
+        room(ts, left, time)
+    };
+    gap(ts, left, right) + room
+}
+
+/// Whether the line could end at `column`.
+fn can_break(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
+    let permission = ts.property(column, Symbol::new("line-break-permission"));
+    !matches!(permission, Some(Value::List(never)) if never.is_empty())
 }
 
 fn note_spacing(
     ts: &mut Typesetter<'_>,
     wish: GrobId,
     right: GrobId,
-    measure: Moment,
+    measure: Measure,
 ) -> Option<f64> {
     let left = ts.column(wish);
     let mut heads = Interval::EMPTY;
@@ -116,8 +162,9 @@ fn note_spacing(
             heads = heads.union(reach(ts, item, left, Axis::X));
         }
     }
-    let playing = whole_notes(moment(ts, left, "shortest-playing-duration")?.min(measure));
-    let share = between(ts, left, right) / playing;
+    let playing = moment(ts, left, "shortest-playing-duration")?.min(measure.length);
+    let playing = whole_notes(playing);
+    let share = whole_notes(between(ts, left, right).min(measure.length)) / playing;
     let mut space = heads.end + room(ts, left, playing) * share - increment(ts, left);
     let correction = ts.number(wish, "stem-spacing-correction").unwrap_or(0.0);
     let (stem, next) = (stem(ts, left), stem(ts, right));
@@ -137,16 +184,23 @@ fn note_spacing(
             space += correction * rise.signum();
         }
     } else if ts.grobs().is_non_musical(right) {
-        let starts = boxes(ts, right).into_iter().map(|[x, _]| x.start);
-        if let Some(start) = starts.min_by(f64::total_cmp) {
-            let halfway = (space + heads.end + EXTRA_WIDTH.end - start) / 2.0;
-            space = halfway.max(space - ts.extent(right, Axis::X).end);
+        let width = ts.extent(right, Axis::X);
+        if !width.is_empty() {
+            let mut items = ts.array(left, "elements");
+            items.retain(|&item| !ts.grobs().has_interface(item, "dots-interface"));
+            let halfway = (space + gap_after(ts, &items, right)) / 2.0;
+            space = halfway.max(space - width.end);
         }
     }
     Some(space)
 }
 
-fn staff_spacing(ts: &mut Typesetter<'_>, wish: GrobId, right: GrobId) -> Option<f64> {
+fn staff_spacing(
+    ts: &mut Typesetter<'_>,
+    wish: GrobId,
+    right: GrobId,
+    measure: Measure,
+) -> Option<f64> {
     let left = ts.column(wish);
     let mut last: Option<(GrobId, Interval)> = None;
     for item in ts.array(left, "elements") {
@@ -163,9 +217,7 @@ fn staff_spacing(ts: &mut Typesetter<'_>, wish: GrobId, right: GrobId) -> Option
         return first;
     }
     let mut space = break_align::next_start(ts, item, reach, Symbol::new("next-note")).or(first)?;
-    if let Some(measure) = moment(ts, left, "measure-length")
-        && moment(ts, right, "shortest-playing-duration")? >= measure
-    {
+    if measure.start == Some(left) && measure.is_full {
         space += ts.number(left, "full-measure-extra-space").unwrap_or(0.0);
     }
     if bar(ts, left) == Some(item)
@@ -181,12 +233,17 @@ fn staff_spacing(ts: &mut Typesetter<'_>, wish: GrobId, right: GrobId) -> Option
 
 /// How much room `time` gets.
 fn room(ts: &mut Typesetter<'_>, column: GrobId, time: f64) -> f64 {
-    let spanner = spanner(ts, column);
-    let shortest = moment(ts, spanner, "common-shortest-duration").map_or(0.125, whole_notes);
-    let ratio = time / shortest;
+    let ratio = time / shortest(ts, column);
     let more = if ratio < 1.0 { ratio - 1.0 } else { ratio.log2() };
+    let spanner = spanner(ts, column);
     let space = ts.number(spanner, "shortest-duration-space").unwrap_or(2.0);
     (space + more) * increment(ts, column)
+}
+
+/// The common shortest duration in whole notes.
+fn shortest(ts: &mut Typesetter<'_>, column: GrobId) -> f64 {
+    let spanner = spanner(ts, column);
+    moment(ts, spanner, "common-shortest-duration").map_or(0.125, whole_notes)
 }
 
 fn increment(ts: &mut Typesetter<'_>, column: GrobId) -> f64 {
@@ -199,11 +256,11 @@ fn spanner(ts: &mut Typesetter<'_>, column: GrobId) -> GrobId {
 }
 
 /// The time from one column to another.
-fn between(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> f64 {
+fn between(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> Moment {
     let [left, right] = [left, right].map(|column| {
         moment(ts, column, "when").expect("a column has a time")
     });
-    whole_notes(right - left)
+    right - left
 }
 
 /// The extent of `grob` counted from `from`.
@@ -241,7 +298,13 @@ pub(super) fn bar(ts: &mut Typesetter<'_>, column: GrobId) -> Option<GrobId> {
 }
 
 fn gap(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> f64 {
-    let (left, right) = (boxes(ts, left), boxes(ts, right));
+    let items = ts.array(left, "elements");
+    gap_after(ts, &items, right)
+}
+
+fn gap_after(ts: &mut Typesetter<'_>, items: &[GrobId], right: GrobId) -> f64 {
+    let next = ts.array(right, "elements");
+    let (left, right) = (boxes(ts, items), boxes(ts, &next));
     let mut gap = 0.0;
     for [x, y] in &left {
         for [next_x, next_y] in &right {
@@ -253,23 +316,43 @@ fn gap(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> f64 {
     gap
 }
 
-fn boxes(ts: &mut Typesetter<'_>, column: GrobId) -> Vec<[Interval; 2]> {
-    let system = ts.system();
+fn boxes(ts: &mut Typesetter<'_>, items: &[GrobId]) -> Vec<[Interval; 2]> {
     let mut boxes = Vec::new();
-    for item in ts.array(column, "elements") {
+    for &item in items {
         if ts.grobs().is_dead(item) || ts.stencil(item).is_none() {
             continue;
         }
         let width = ts.property(item, Symbol::new("extra-spacing-width"));
         let width = width.and_then(|width| width.interval()).unwrap_or(EXTRA_WIDTH);
+        let column = ts.column(item);
         let x = reach(ts, item, column, Axis::X).widened(width);
-        let y = if ts.grobs().is_non_musical(item) {
-            Interval::new(f64::NEG_INFINITY, f64::INFINITY)
-        } else {
-            let height = Interval::new(-EXTRA_HEIGHT, EXTRA_HEIGHT);
-            reach(ts, item, system, Axis::Y).widened(height)
-        };
-        boxes.push([x, y]);
+        boxes.push([x, height(ts, item)]);
     }
     boxes
+}
+
+/// The heights where `item` keeps other items away.
+fn height(ts: &mut Typesetter<'_>, item: GrobId) -> Interval {
+    let system = ts.system();
+    if !ts.grobs().is_non_musical(item) {
+        let extra = Interval::new(-EXTRA_HEIGHT, EXTRA_HEIGHT);
+        return reach(ts, item, system, Axis::Y).widened(extra);
+    }
+    let is_clef = ts.grobs().has_interface(item, "clef-interface")
+        || ts.grobs.has_interface(item, "clef-modifier-interface");
+    if !is_clef {
+        return Interval::new(f64::NEG_INFINITY, f64::INFINITY);
+    }
+    let mut y = reach(ts, item, system, Axis::Y);
+    if let Some(staff) = ts.object(item, "staff-symbol") {
+        let at = ts.coordinate(staff, system, Axis::Y);
+        let staff = staff_symbol::height(ts, staff).shifted(at);
+        if y.start < staff.start {
+            y.start = f64::NEG_INFINITY;
+        }
+        if y.end > staff.end {
+            y.end = f64::INFINITY;
+        }
+    }
+    y
 }

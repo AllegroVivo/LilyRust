@@ -150,6 +150,10 @@ fn builtin_functions_and_their_signatures() {
         bindings.escaped("key"),
         function(&[Param::required(ParamType::Pitch), Param::required(ParamType::Mode)])
     );
+    assert_eq!(
+        bindings.escaped("partial"),
+        function(&[Param::required(ParamType::Duration)])
+    );
     assert_eq!(bindings.escaped("language"), Some(Binding::Language));
 }
 

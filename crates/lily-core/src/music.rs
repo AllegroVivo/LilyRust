@@ -95,6 +95,7 @@ impl Music {
             "SimultaneousMusic" => self.elements().iter().try_fold(Moment::ZERO, |longest, music| {
                 Some(longest.max(music.length()?))
             }),
+            "PartialSet" => Some(Moment::ZERO),
             _ => match (self.duration(), self.element()) {
                 (Some(duration), _) => Some(duration.length()),
                 (None, Some(element)) => element.length(),

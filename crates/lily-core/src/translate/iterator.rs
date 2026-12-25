@@ -34,6 +34,7 @@ const ITERATORS: &[(&str, Constructor)] = &[
     ("BarEvent", event),
     ("KeyChangeEvent", event),
     ("TimeSignatureMusic", |music, _, outlet| simple(music, outlet, time_signature)),
+    ("PartialSet", |music, _, outlet| simple(music, outlet, partial)),
     ("BarCheck", |music, _, outlet| simple(music, outlet, bar_check)),
     ("PropertySet", |music, _, outlet| simple(music, outlet, set_property)),
     ("ApplyContext", |music, _, outlet| simple(music, outlet, apply_context)),
@@ -223,13 +224,23 @@ fn time_signature(music: &Music, cx: &mut Translation, outlet: ContextId) {
     if let (Some(numerator), Some(denominator)) =
         (music.get(Symbol::new("numerator")), music.get(Symbol::new("denominator")))
     {
-        let score = cx.find_or_create(outlet, Symbol::new("Score"));
+        let timing = cx.find_or_create(outlet, Symbol::new("Timing"));
         let fraction = Value::Pair(Rc::new((numerator, denominator)));
         let length = measure_length(Some(&fraction));
-        cx.set(score, Symbol::new("measureLength"), Value::Moment(length));
-        cx.set(score, Symbol::new("timeSignatureFraction"), fraction);
+        cx.set(timing, Symbol::new("measureLength"), Value::Moment(length));
+        cx.set(timing, Symbol::new("timeSignatureFraction"), fraction);
     }
     cx.send(outlet, music);
+}
+
+fn partial(music: &Music, cx: &mut Translation, outlet: ContextId) {
+    let left = music.duration().expect("a PartialSet has a duration").length();
+    let partial = Symbol::new("partialLength");
+    if cx.now() == Moment::ZERO {
+        cx.set(outlet, Symbol::new("measurePosition"), Value::Moment(Moment::ZERO - left));
+    } else if cx.get(outlet, partial).is_none() {
+        cx.set(outlet, partial, Value::Moment(left));
+    }
 }
 
 /// Warns unless the bar check is at the start of a measure.

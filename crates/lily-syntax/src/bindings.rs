@@ -48,6 +48,7 @@ pub enum ParamType {
     Fraction,       // `3/4`
     NumbersList,    // numbers separated by commas - `2,2` or `4`
     Mode,           // the name of a mode - `\major`
+    Duration,       // `4.` or `\breve`, including multipliers
 }
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]

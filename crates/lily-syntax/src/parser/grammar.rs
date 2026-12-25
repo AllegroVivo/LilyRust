@@ -330,6 +330,7 @@ impl Parser<'_> {
             ParamType::Fraction => token.kind == TokenKind::Fraction,
             ParamType::NumbersList => token.kind == TokenKind::Unsigned,
             ParamType::Mode => self.is_mode(token),
+            ParamType::Duration => self.is_duration(token),
         }
     }
 
@@ -388,6 +389,7 @@ impl Parser<'_> {
             }
             ParamType::NumbersList => self.number_list(),
             ParamType::Mode => self.mode(),
+            ParamType::Duration => self.duration(),
         }
     }
     
@@ -505,6 +507,7 @@ fn type_name(ty: ParamType) -> &'static str {
         ParamType::Fraction => "fraction, as pair",
         ParamType::NumbersList => "number list",
         ParamType::Mode => "mode such as \\major",
+        ParamType::Duration => "duration",
     }
 }
 

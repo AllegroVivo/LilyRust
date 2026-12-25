@@ -31,8 +31,12 @@ impl Translator for Timing {
 
     /// A `\bar` lasts one timestep.
     fn start_timestep(&mut self, cx: &mut Translation, context: ContextId) {
-        let mut position = moment(cx, context, "measurePosition") + (cx.now() - self.last);
         let length = moment(cx, context, "measureLength");
+        let before = match cx.get(context, Symbol::new("partialLength")) {
+            Some(&Value::Moment(left)) => length - left,
+            _ => moment(cx, context, "measurePosition"),
+        };
+        let mut position = before + (cx.now() - self.last);
         let mut bar = match cx.get(context, Symbol::new("currentBarNumber")) {
             Some(&Value::Exact(bar)) => bar,
             _ => panic!("currentBarNumber is a number"),
@@ -45,6 +49,7 @@ impl Translator for Timing {
         cx.set(context, Symbol::new("measurePosition"), Value::Moment(position));
         cx.set(context, Symbol::new("currentBarNumber"), Value::Exact(bar));
         cx.unset(context, Symbol::new("whichBar"));
+        cx.unset(context, Symbol::new("partialLength"));
         if position == Moment::ZERO {
             cx.set(context, Symbol::new("measureStartNow"), Value::Bool(true));
         }
@@ -53,7 +58,11 @@ impl Translator for Timing {
     /// Only the translators in this context and below see `measureStartNow`.
     fn stop_timestep(&mut self, cx: &mut Translation, context: ContextId) {
         cx.unset(context, Symbol::new("measureStartNow"));
-        let left = moment(cx, context, "measureLength") - moment(cx, context, "measurePosition");
+        let length = moment(cx, context, "measureLength");
+        let mut left = length - moment(cx, context, "measurePosition");
+        while left > length {
+            left = left - length;
+        }
         cx.add_moment(cx.now() + left);
     }
 }

@@ -18,7 +18,7 @@ pub(crate) static LEDGER_LINE_THICKNESS: Procedure =
 
 fn print(ts: &mut Typesetter<'_>, staff: GrobId) -> Value {
     let right = ts.grobs().bound(staff, Side::Right).expect("a staff ends");
-    let thickness = ts.number(staff, "thickness").unwrap_or(1.0) * LINE_THICKNESS;
+    let thickness = line_thickness(ts, staff);
     let half = thickness / 2.0;
     let width = match bar(ts, right) {
         Some(bar) => ts.coordinate(bar, staff, Axis::X) + ts.extent(bar, Axis::X).end,
@@ -31,6 +31,16 @@ fn print(ts: &mut Typesetter<'_>, staff: GrobId) -> Value {
         stencil = stencil.combined(Stencil::round_box(x, y, thickness));
     }
     stencil.with_extent(Axis::X, Interval::new(half, width - half)).into()
+}
+
+pub(super) fn height(ts: &mut Typesetter<'_>, staff: GrobId) -> Interval {
+    let half = line_thickness(ts, staff) / 2.0;
+    let lines = heights(ts, staff).into_iter().map(|y| Interval::new(y - half, y + half));
+    lines.fold(Interval::EMPTY, Interval::union)
+}
+
+fn line_thickness(ts: &mut Typesetter<'_>, staff: GrobId) -> f64 {
+    ts.number(staff, "thickness").unwrap_or(1.0) * LINE_THICKNESS
 }
 
 pub(super) fn heights(ts: &mut Typesetter<'_>, staff: GrobId) -> Vec<f64> {

@@ -1,0 +1,61 @@
+BarLine@1 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@1 layer 0
+BarLine@1/4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@1/4 layer 0
+BarLine@11/4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@11/4 layer 0
+BarLine@13/4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@13/4 box X [0.4900 1.0900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@13/4 layer 0
+BarLine@5/2 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@5/2 layer 0
+BarLine@7/4 box X [0.0000 0.1900] Y [-2.0000 2.0000] blot 0.0000
+BarLine@7/4 layer 0
+Clef@0 glyph clefs.G 0.0000 0.0000
+Clef@0 layer 1
+Dots@1 glyph dots.dot 0.0000 0.0000
+Dots@1 layer 1
+NoteHead@0 glyph noteheads.s2 0.0000 0.0000
+NoteHead@0 layer 1
+NoteHead@1 glyph noteheads.s1 0.0000 0.0000
+NoteHead@1 layer 1
+NoteHead@1/4 glyph noteheads.s1 0.0000 0.0000
+NoteHead@1/4 layer 1
+NoteHead@11/4 glyph noteheads.s1 0.0000 0.0000
+NoteHead@11/4 layer 1
+NoteHead@3/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@3/4 layer 1
+NoteHead@7/4 glyph noteheads.s1 0.0000 0.0000
+NoteHead@7/4 layer 1
+NoteHead@9/4 glyph noteheads.s2 0.0000 0.0000
+NoteHead@9/4 layer 1
+Rest@5/2 glyph rests.2 0.0000 0.0000
+Rest@5/2 layer 1
+StaffSymbol@0 layer 0
+StaffSymbol@0 line X [0.0500 54.3317] Y [-1.0000 -1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 54.3317] Y [-2.0000 -2.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 54.3317] Y [0.0000 0.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 54.3317] Y [1.0000 1.0000] thickness 0.1000
+StaffSymbol@0 line X [0.0500 54.3317] Y [2.0000 2.0000] thickness 0.1000
+Stem@0 box X [-0.0650 0.0650] Y [-1.8139 1.5000] blot 0.0800
+Stem@0 layer 1
+Stem@1 box X [-0.0650 0.0650] Y [-3.3333 -0.2590] blot 0.0800
+Stem@1 layer 1
+Stem@1/4 box X [-0.0650 0.0650] Y [-0.7410 2.5000] blot 0.0800
+Stem@1/4 layer 1
+Stem@11/4 box X [-0.0650 0.0650] Y [-0.7410 2.5000] blot 0.0800
+Stem@11/4 layer 1
+Stem@3/4 box X [-0.0650 0.0650] Y [-0.3139 3.0000] blot 0.0800
+Stem@3/4 layer 1
+Stem@7/4 box X [-0.0650 0.0650] Y [-0.2410 3.0000] blot 0.0800
+Stem@7/4 layer 1
+Stem@9/4 box X [-0.0650 0.0650] Y [-0.8139 2.5000] blot 0.0800
+Stem@9/4 layer 1
+TimeSignature@0 glyph four 0.0000 -2.0160
+TimeSignature@0 glyph three 0.1366 0.0000
+TimeSignature@0 layer 1
+TimeSignature@11/4 glyph four 0.0000 -2.0160
+TimeSignature@11/4 glyph two 0.0683 0.0000
+TimeSignature@11/4 layer 1
+TimeSignature@7/4 glyph timesig.C44 0.0000 0.0000
+TimeSignature@7/4 layer 1

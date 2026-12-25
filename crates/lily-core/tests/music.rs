@@ -172,7 +172,12 @@ fn length() {
     let together = with("SimultaneousMusic", "elements", elements([half, eighth]));
     let wrapped = with("RelativeOctaveMusic", "element", Value::Music(lasting(2, Rational::ONE)));
     let check = Music::new(sym("BarCheck"), None);
-    let sequence = with("SequentialMusic", "elements", elements([together, wrapped, check]));
+    // The duration of a `\partial` is how much of the measure is left.
+    let quarter = Value::Duration(Duration::new(2, 0, Rational::ONE).unwrap());
+    let partial = with("PartialSet", "duration", quarter);
+    let partial = with("ContextSpeccedMusic", "element", Value::Music(partial));
+    let together_with = elements([together, wrapped, check, partial]);
+    let sequence = with("SequentialMusic", "elements", together_with);
     assert_eq!(sequence.length(), Some(Moment::new(Rational::new(3, 4))));
     assert_eq!(Music::new(sym("SimultaneousMusic"), None).length(), Some(Moment::ZERO));
 

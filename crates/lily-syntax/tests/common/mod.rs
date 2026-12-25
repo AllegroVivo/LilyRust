@@ -41,6 +41,7 @@ pub const FIXTURES: &[(&str, &str)] = &[
     ("stems", include_str!("../../../../tests/fixtures/stems.ly")),
     ("rests", include_str!("../../../../tests/fixtures/rests.ly")),
     ("time-3-4", include_str!("../../../../tests/fixtures/time-3-4.ly")),
+    ("pickup", include_str!("../../../../tests/fixtures/pickup.ly")),
     ("time-2-2", include_str!("../../../../tests/fixtures/time-2-2.ly")),
 ];
 
@@ -111,6 +112,14 @@ pub const PROBLEMS: &[&str] = &[
     "{ \\key g }",
     "{ \\key }",
     "{ \\key g",
+    "{ \\partial c'4 }",
+    "{ \\partial 3 c'4 }",
+    "{ \\partial treble }",
+    "{ \\partial 3/4 c'4 }",
+    "{ \\partial \\major }",
+    "{ \\partial | }",
+    "{ \\partial }",
+    "{ \\partial",
     // Modes where they don't go.
     "\\major { c4 }",
     "{ \\minor c4 }",

@@ -154,6 +154,7 @@ impl Printer<'_> {
                 let detail = mode.alterations(self.parse).map_or("no mode".into(), alterations);
                 self.line(mode.syntax(), detail);
             },
+            Argument::Duration(duration) => self.duration(duration),
             Argument::Music(music) => self.music(music),
         }
     }
@@ -175,6 +176,7 @@ fn type_name(ty: ParamType) -> &'static str {
         ParamType::Fraction => "fraction",
         ParamType::NumbersList => "number list",
         ParamType::Mode => "mode",
+        ParamType::Duration => "duration",
     }
 }
 

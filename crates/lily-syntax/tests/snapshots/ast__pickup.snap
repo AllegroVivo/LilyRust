@@ -1,0 +1,49 @@
+---
+source: crates/lily-syntax/tests/ast.rs
+expression: views(&parse)
+---
+File @0..146
+  Version @0..17 "2.24.0"
+  Sequential @18..145
+    Call @22..31 \time (number list?, fraction)
+      Fraction @28..31 3/4
+    Call @32..42 \partial (duration)
+      Duration @41..42 4 = log 2
+    Note @45..48
+      Pitch @45..47 e' = step 2, alter 0/1, octave 1
+      Duration @47..48 4 = log 2
+    BarCheck @49..50
+    Note @51..54
+      Pitch @51..53 g' = step 4, alter 0/1, octave 1
+      Duration @53..54 2 = log 1
+    Note @55..58
+      Pitch @55..57 a' = step 5, alter 0/1, octave 1
+      Duration @57..58 4 = log 2
+    BarCheck @59..60
+    Note @61..65
+      Pitch @61..63 b' = step 6, alter 0/1, octave 1
+      Duration @63..65 2. = log 1, dots 1
+    BarCheck @66..67
+    Call @70..79 \time (number list?, fraction)
+      Fraction @76..79 4/4
+    Call @80..91 \partial (duration)
+      Duration @89..91 2. = log 1, dots 1
+    Note @92..95
+      Pitch @92..94 a' = step 5, alter 0/1, octave 1
+      Duration @94..95 2 = log 1
+    Note @96..99
+      Pitch @96..98 g' = step 4, alter 0/1, octave 1
+      Duration @98..99 4 = log 2
+    BarCheck @100..101
+    Call @102..114 \partial (duration)
+      Duration @111..114 8*2 = log 3, times 2/1
+    Rest @115..117
+      Duration @116..117 4 = log 2
+    BarCheck @118..119
+    Call @120..129 \time (number list?, fraction)
+      Fraction @126..129 2/4
+    Note @130..133
+      Pitch @130..132 g' = step 4, alter 0/1, octave 1
+      Duration @132..133 2 = log 1
+    Call @134..143 \bar (string)
+      String @139..143 "|."

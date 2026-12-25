@@ -47,6 +47,8 @@ const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("key-clefs"),
     fixture!("key-changes"),
     fixture!("key-rare"),
+    fixture!("pickup"),
+    fixture!("measures"),
 ];
 
 /// Where we differ from LilyPond on purpose (D38), and by how much at most: a clef's number
@@ -641,7 +643,7 @@ fn gaps_match_lilypond() {
         // A clef in the middle of a measure goes closer, whether the note has a dot or not.
         ("{ c'2. \\clef bass c4 }", (3, 4), 3.2773),
         // So does a time signature, which can go closer still.
-        ("{ c'2 \\time 3/4 c'4 }", (1, 2), 2.8764),
+        ("{ c'2 \\partial 4 \\time 3/4 c'4 }", (1, 2), 2.8764),
         // After a long note, all of the clef comes before the room for the note ends.
         ("{ \\time 3/2 f'1*5/4 \\clef bass c4 }", (5, 4), 4.3041),
         // So does a key signature with few signs, or few naturals.
@@ -649,7 +651,7 @@ fn gaps_match_lilypond() {
         ("{ c'2 \\key bes \\major g'2 }", (1, 2), 2.8764),
         ("{ \\key g \\major g'2 \\key c \\major g'2 }", (1, 2), 3.6087),
         ("{ \\key d \\major g'2 \\key c \\major g'2 }", (1, 2), 2.8764),
-        ("{ \\key g \\major g'2 \\key c \\major \\time 2/4 g'2 }", (1, 2), 2.8764),
+        ("{ \\key g \\major g'2 \\key c \\major \\partial 2 \\time 2/4 g'2 }", (1, 2), 2.8764),
         ("{ r2. \\key f \\major r4 }", (3, 4), 4.18),
         // A key signature at the end of a line keeps some room after it, even an empty one
         // after naturals.
@@ -663,6 +665,24 @@ fn gaps_match_lilypond() {
         ("{ c'4 \\bar \"\" }", (1, 4), 3.0023),
         // A time signature keeps more room after it than a note does.
         ("{ s4 b'4 s2 b'1 }", (1, 4), 10.498),
+        // A clef change lets notes above or below it come closer.
+        ("{ a''2 \\clef bass r2 }", (1, 2), 2.3027),
+        ("{ \\clef bass d'''1*3/4 \\clef french r4 }", (3, 4), 3.51),
+        ("{ \\clef bass c,,1*3/4 \\clef tenor r4 }", (3, 4), 3.366),
+        // Except past an end of the clef that sticks out of the staff.
+        ("{ \\clef bass d'''1*3/4 \\clef treble r4 }", (3, 4), 3.862),
+        ("{ \\clef bass c,,1*3/4 \\clef french r4 }", (3, 4), 3.862),
+        // The small 8 on a clef counts too.
+        ("{ b1*3/4 \\clef \"bass_8\" r4 }", (3, 4), 3.6827),
+        ("{ b1*3/4 \\clef \"bass^8\" r4 }", (3, 4), 3.4153),
+        // Skipped measures get room for their length, whatever the time signature.
+        ("{ \\time 3/2 s1. | c'1. }", (3, 2), 15.0482),
+        // Before the first measure, they get as much as a whole note.
+        ("{ \\partial 2 s2 | c'1 }", (1, 2), 12.72),
+        // In a long pickup, the measure starts partway through the first note.
+        ("{ \\partial 1*3/2 c'1. | c'1 }", (3, 2), 6.762),
+        // A note longer than the measure gets no more room than the measure.
+        ("{ \\partial 1*2 c'1*2 | c'1 }", (2, 1), 6.06),
     ];
     for (text, (num, den), lilypond) in cases {
         let columns = laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, _, _| {

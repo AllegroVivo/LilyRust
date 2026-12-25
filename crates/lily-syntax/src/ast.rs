@@ -73,7 +73,7 @@ view_enum! {
 
 view_enum! {
     /// An argument of a call, as written. `Scheme` and `Error` arguments are `Music`.
-    Argument { Pitch, String, Fraction, NumberList, Mode, Music }
+    Argument { Pitch, String, Fraction, NumberList, Mode, Duration, Music }
 }
 
 impl File {

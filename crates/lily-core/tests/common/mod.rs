@@ -27,6 +27,7 @@ pub const FIXTURES: &[(&str, &str, &str)] = &[
     fixture!("stems"),
     fixture!("rests"),
     fixture!("time-3-4"),
+    fixture!("pickup"),
     fixture!("time-2-2"),
     fixture!("spacing"),
     fixture!("key-modes"),
