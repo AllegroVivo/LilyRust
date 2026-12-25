@@ -41,3 +41,20 @@ pub(crate) fn alist(signs: impl IntoIterator<Item = Sign>) -> Value {
         Value::pair(Value::Exact(Rational::from(step)), Value::Exact(alteration))
     }).collect())
 }
+
+pub(crate) fn signs(alist: Option<&Value>) -> Vec<Sign> {
+    let Some(Value::List(entries)) = alist else {
+        return Vec::new();
+    };
+    entries.iter().filter_map(|entry| match entry {
+        Value::Pair(pair) => match **pair {
+            (Value::Exact(step), Value::Exact(alteration)) => Some((step.num(), alteration)),
+            _ => None,
+        },
+        _ => None,
+    }).collect()
+}
+
+pub(crate) fn alteration(signs: &[Sign], step: i64) -> Rational {
+    signs.iter().find(|sign| sign.0 == step).map_or(Rational::ZERO, |sign| sign.1)
+}

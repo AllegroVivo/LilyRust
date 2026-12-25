@@ -30,36 +30,43 @@ fn calc_positioning_done(ts: &mut Typesetter<'_>, alignment: GrobId) -> Value {
     };
     let mut groups = Vec::new();
     for group in ts.array(alignment, "elements") {
-        let extent = ts.extent(group, Axis::X);
-        if !extent.is_empty() {
-            let symbol = ts.property(group, Symbol::new("break-align-symbol"));
-            let rank = order.iter().position(|name| Some(name) == symbol.as_ref());
+        if let Some(Value::Symbol(symbol)) = ts.property(group, Symbol::new("break-align-symbol")) {
+            let rank = order.iter().position(|name| *name == Value::Symbol(symbol));
+            let extent = ts.extent(group, Axis::X);
             groups.push((rank.unwrap_or(order.len()), group, symbol, extent));
         }
     }
     groups.sort_by_key(|&(rank, ..)| rank);
-    let mut placed: Vec<(GrobId, f64, Interval)> = Vec::new();
-    for (_, group, symbol, extent) in groups {
-        let start = match placed.last() {
-            None => 0.0,
-            Some(&(left, _, reach)) => match (ts.array(left, "elements").first(), symbol) {
-                (Some(&item), Some(Value::Symbol(next))) => {
-                    next_start(ts, item, reach, next).unwrap_or(reach.end)
-                },
-                _ => reach.end,
-            },
+    let right_edge = Symbol::new("right-edge");
+    let last_shown = groups.iter().rposition(|(.., extent)| !extent.is_empty());
+    let mut last = None;
+    let mut placed = Vec::new();
+    for (index, (_, group, symbol, extent)) in groups.into_iter().enumerate() {
+        let offset = if !extent.is_empty() {
+            let offset = start_after(ts, last, symbol) - extent.start;
+            last = Some((group, Interval::new(offset, offset + extent.end)));
+            offset
+        } else if Some(index) > last_shown {
+            start_after(ts, last, right_edge)
+        } else {
+            last.map_or(0.0, |(_, reach)| reach.start)
         };
-        let offset = start - extent.start;
-        placed.push((group, offset, Interval::new(offset, offset + extent.end)));
+        placed.push((group, offset));
     }
-    let shift = match placed.last() {
-        Some(&(.., reach)) if place == 0 => -reach.end,
-        _ => 0.0,
-    };
-    for (group, offset, _) in placed {
+    let shift = if place == 0 { -start_after(ts, last, right_edge) } else { 0.0 };
+    for (group, offset) in placed {
         ts.grobs.translate(group, Axis::X, offset + shift);
     }
     Value::Bool(true)
+}
+
+/// Where `next` starts after `last`.
+fn start_after(ts: &mut Typesetter<'_>, last: Option<(GrobId, Interval)>, next: Symbol) -> f64 {
+    let Some((group, reach)) = last else {
+        return 0.0;
+    };
+    let item = ts.array(group, "elements")[0];
+    next_start(ts, item, reach, next).unwrap_or(reach.end)
 }
 
 /// Where `next` starts after `item`, which covers `reach`.

@@ -1,0 +1,155 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears key-change-event
+0 Staff#2 hears key-change-event
+0 Voice#3 hears key-change-event
+0 Score#1 hears note-event (ly:make-pitch 1 0)
+0 Staff#2 hears note-event (ly:make-pitch 1 0)
+0 Voice#3 hears note-event (ly:make-pitch 1 0)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1/4 Score#1 hears key-change-event
+1/4 Staff#2 hears key-change-event
+1/4 Voice#3 hears key-change-event
+1/4 Score#1 hears note-event (ly:make-pitch 1 0)
+1/4 Staff#2 hears note-event (ly:make-pitch 1 0)
+1/4 Voice#3 hears note-event (ly:make-pitch 1 0)
+1/4 Score#1 measurePosition = (moment "1/4")
+1/2 Score#1 hears key-change-event
+1/2 Staff#2 hears key-change-event
+1/2 Voice#3 hears key-change-event
+1/2 Score#1 hears note-event (ly:make-pitch 1 0)
+1/2 Staff#2 hears note-event (ly:make-pitch 1 0)
+1/2 Voice#3 hears note-event (ly:make-pitch 1 0)
+1/2 Score#1 measurePosition = (moment "1/2")
+3/4 Score#1 hears key-change-event
+3/4 Staff#2 hears key-change-event
+3/4 Voice#3 hears key-change-event
+3/4 Score#1 hears note-event (ly:make-pitch 1 0)
+3/4 Staff#2 hears note-event (ly:make-pitch 1 0)
+3/4 Voice#3 hears note-event (ly:make-pitch 1 0)
+3/4 Score#1 measurePosition = (moment "3/4")
+1 Score#1 hears key-change-event
+1 Staff#2 hears key-change-event
+1 Voice#3 hears key-change-event
+1 Score#1 hears note-event (ly:make-pitch 1 0)
+1 Staff#2 hears note-event (ly:make-pitch 1 0)
+1 Voice#3 hears note-event (ly:make-pitch 1 0)
+1 Score#1 measurePosition = (moment "0")
+1 Score#1 currentBarNumber = 2
+5/4 Score#1 hears key-change-event
+5/4 Staff#2 hears key-change-event
+5/4 Voice#3 hears key-change-event
+5/4 Score#1 hears note-event (ly:make-pitch 1 0)
+5/4 Staff#2 hears note-event (ly:make-pitch 1 0)
+5/4 Voice#3 hears note-event (ly:make-pitch 1 0)
+5/4 Score#1 measurePosition = (moment "1/4")
+3/2 Score#1 hears key-change-event
+3/2 Staff#2 hears key-change-event
+3/2 Voice#3 hears key-change-event
+3/2 Score#1 hears note-event (ly:make-pitch 1 0)
+3/2 Staff#2 hears note-event (ly:make-pitch 1 0)
+3/2 Voice#3 hears note-event (ly:make-pitch 1 0)
+3/2 Score#1 measurePosition = (moment "1/2")
+7/4 Score#1 hears key-change-event
+7/4 Staff#2 hears key-change-event
+7/4 Voice#3 hears key-change-event
+7/4 Score#1 hears note-event (ly:make-pitch 1 0)
+7/4 Staff#2 hears note-event (ly:make-pitch 1 0)
+7/4 Voice#3 hears note-event (ly:make-pitch 1 0)
+7/4 Score#1 measurePosition = (moment "3/4")
+2 Score#1 hears key-change-event
+2 Staff#2 hears key-change-event
+2 Voice#3 hears key-change-event
+2 Score#1 hears note-event (ly:make-pitch 1 0)
+2 Staff#2 hears note-event (ly:make-pitch 1 0)
+2 Voice#3 hears note-event (ly:make-pitch 1 0)
+2 Score#1 measurePosition = (moment "0")
+2 Score#1 currentBarNumber = 3
+3 Score#1 hears key-change-event
+3 Staff#2 hears key-change-event
+3 Voice#3 hears key-change-event
+3 Score#1 hears note-event (ly:make-pitch 0 4)
+3 Staff#2 hears note-event (ly:make-pitch 0 4)
+3 Voice#3 hears note-event (ly:make-pitch 0 4)
+3 Score#1 currentBarNumber = 4
+13/4 Score#1 hears key-change-event
+13/4 Staff#2 hears key-change-event
+13/4 Voice#3 hears key-change-event
+13/4 Score#1 hears note-event (ly:make-pitch 0 1 -1/2)
+13/4 Staff#2 hears note-event (ly:make-pitch 0 1 -1/2)
+13/4 Voice#3 hears note-event (ly:make-pitch 0 1 -1/2)
+13/4 Score#1 measurePosition = (moment "1/4")
+7/2 Score#1 hears key-change-event
+7/2 Staff#2 hears key-change-event
+7/2 Voice#3 hears key-change-event
+7/2 Score#1 hears note-event (ly:make-pitch 0 2)
+7/2 Staff#2 hears note-event (ly:make-pitch 0 2)
+7/2 Voice#3 hears note-event (ly:make-pitch 0 2)
+7/2 Score#1 measurePosition = (moment "1/2")
+15/4 Score#1 hears key-change-event
+15/4 Staff#2 hears key-change-event
+15/4 Voice#3 hears key-change-event
+15/4 Score#1 hears note-event (ly:make-pitch 1 4)
+15/4 Staff#2 hears note-event (ly:make-pitch 1 4)
+15/4 Voice#3 hears note-event (ly:make-pitch 1 4)
+15/4 Score#1 measurePosition = (moment "3/4")
+4 Score#1 hears key-change-event
+4 Staff#2 hears key-change-event
+4 Voice#3 hears key-change-event
+4 Score#1 hears note-event (ly:make-pitch 2 0 -1/2)
+4 Staff#2 hears note-event (ly:make-pitch 2 0 -1/2)
+4 Voice#3 hears note-event (ly:make-pitch 2 0 -1/2)
+4 Score#1 measurePosition = (moment "0")
+4 Score#1 currentBarNumber = 5
+17/4 Score#1 hears key-change-event
+17/4 Staff#2 hears key-change-event
+17/4 Voice#3 hears key-change-event
+17/4 Score#1 hears note-event (ly:make-pitch 2 0 -1/2)
+17/4 Staff#2 hears note-event (ly:make-pitch 2 0 -1/2)
+17/4 Voice#3 hears note-event (ly:make-pitch 2 0 -1/2)
+17/4 Score#1 measurePosition = (moment "1/4")
+9/2 Score#1 hears key-change-event
+9/2 Staff#2 hears key-change-event
+9/2 Voice#3 hears key-change-event
+9/2 Score#1 hears note-event (ly:make-pitch 1 6)
+9/2 Staff#2 hears note-event (ly:make-pitch 1 6)
+9/2 Voice#3 hears note-event (ly:make-pitch 1 6)
+9/2 Score#1 measurePosition = (moment "1/2")
+19/4 Score#1 hears key-change-event
+19/4 Staff#2 hears key-change-event
+19/4 Voice#3 hears key-change-event
+19/4 Score#1 hears note-event (ly:make-pitch 1 4 -1/2)
+19/4 Staff#2 hears note-event (ly:make-pitch 1 4 -1/2)
+19/4 Voice#3 hears note-event (ly:make-pitch 1 4 -1/2)
+19/4 Score#1 measurePosition = (moment "3/4")
+5 Score#1 hears key-change-event
+5 Staff#2 hears key-change-event
+5 Voice#3 hears key-change-event
+5 Score#1 hears note-event (ly:make-pitch 1 6 -1/2)
+5 Staff#2 hears note-event (ly:make-pitch 1 6 -1/2)
+5 Voice#3 hears note-event (ly:make-pitch 1 6 -1/2)
+5 Score#1 measurePosition = (moment "0")
+5 Score#1 currentBarNumber = 6
+11/2 Score#1 hears key-change-event
+11/2 Staff#2 hears key-change-event
+11/2 Voice#3 hears key-change-event
+11/2 Score#1 hears note-event (ly:make-pitch 0 3 1/2)
+11/2 Staff#2 hears note-event (ly:make-pitch 0 3 1/2)
+11/2 Voice#3 hears note-event (ly:make-pitch 0 3 1/2)
+11/2 Score#1 measurePosition = (moment "1/2")
+6 Score#1 hears bar-event
+6 Staff#2 hears bar-event
+6 Voice#3 hears bar-event
+6 Score#1 measurePosition = (moment "0")
+6 Score#1 currentBarNumber = 7
+6 Score#1 whichBar = "|."

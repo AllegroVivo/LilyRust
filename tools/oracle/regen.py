@@ -3,7 +3,8 @@
 
   <name>.trace.txt    for every fixture: what trace.ily prints while LilyPond translates
                       it, then LilyPond's warnings and errors about the fixture, as
-                      line:col: severity: message. Ones with no place in it are left out.
+                      line:col: severity: message. Ones with no place in it are left out,
+                      and so are the ones in LEFT_OUT.
   <name>.grobs.txt    for every fixture: what grobs.ily prints, with only the translators
                       in translators.txt, in the contexts it names.
   <name>.display.scm  for each fixture that has one: what \\displayMusic prints for the
@@ -31,6 +32,8 @@ ORACLE = pathlib.Path(__file__).resolve().parent
 FIXTURES = ORACLE.parent.parent / "tests" / "fixtures"
 GROB = ORACLE.parent.parent / "crates" / "lily-core" / "src" / "grob"
 METRICS = ("glyph ", "attach ", "setting ")
+# LilyPond says this about every key with quarter tones, though it draws them (D39).
+LEFT_OUT = ("Incomplete keyAlterationOrder for key signature",)
 
 
 def lilypond(lines, folder, name):
@@ -92,7 +95,7 @@ def rewrite(folder, source):
     trace = run.stdout.replace("\r\n", "\n")
     place = re.compile(rf"(?:^|[\\/]){re.escape(name)}\.ly:(\d+):(\d+): (warning|error): (.*)")
     for line in run.stderr.splitlines():
-        if found := place.search(line):
+        if (found := place.search(line)) and found[4] not in LEFT_OUT:
             trace += "{}:{}: {}: {}\n".format(*found.groups())
     (FIXTURES / f"{name}.trace.txt").write_bytes(trace.encode("utf-8"))
     print(f"{name}.trace.txt", len(trace.splitlines()), "lines")

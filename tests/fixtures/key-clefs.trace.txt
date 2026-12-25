@@ -1,0 +1,216 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears key-change-event
+0 Staff#2 hears key-change-event
+0 Voice#3 hears key-change-event
+0 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+0 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+0 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+0 Staff#2 clefGlyph = "clefs.C"
+0 Staff#2 clefPosition = 0
+0 Staff#2 middleCClefPosition = 0
+0 Staff#2 middleCPosition = 0
+0 Staff#2 clefTransposition = 0
+0 Staff#2 clefTranspositionStyle = default
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1 Score#1 hears key-change-event
+1 Staff#2 hears key-change-event
+1 Voice#3 hears key-change-event
+1 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+1 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+1 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+1 Score#1 currentBarNumber = 2
+2 Score#1 hears key-change-event
+2 Staff#2 hears key-change-event
+2 Voice#3 hears key-change-event
+2 Score#1 hears note-event (ly:make-pitch 0 4 1/2)
+2 Staff#2 hears note-event (ly:make-pitch 0 4 1/2)
+2 Voice#3 hears note-event (ly:make-pitch 0 4 1/2)
+2 Staff#2 clefGlyph = "clefs.G"
+2 Staff#2 clefPosition = -2
+2 Staff#2 middleCClefPosition = -6
+2 Staff#2 middleCPosition = -6
+2 Score#1 currentBarNumber = 3
+3 Score#1 hears key-change-event
+3 Staff#2 hears key-change-event
+3 Voice#3 hears key-change-event
+3 Score#1 hears note-event (ly:make-pitch 0 4 -1/2)
+3 Staff#2 hears note-event (ly:make-pitch 0 4 -1/2)
+3 Voice#3 hears note-event (ly:make-pitch 0 4 -1/2)
+3 Score#1 currentBarNumber = 4
+4 Score#1 hears key-change-event
+4 Staff#2 hears key-change-event
+4 Voice#3 hears key-change-event
+4 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+4 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+4 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+4 Staff#2 clefGlyph = "clefs.C"
+4 Staff#2 clefPosition = 2
+4 Staff#2 middleCClefPosition = 2
+4 Staff#2 middleCPosition = 2
+4 Score#1 currentBarNumber = 5
+5 Score#1 hears key-change-event
+5 Staff#2 hears key-change-event
+5 Voice#3 hears key-change-event
+5 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+5 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+5 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+5 Score#1 currentBarNumber = 6
+6 Score#1 hears key-change-event
+6 Staff#2 hears key-change-event
+6 Voice#3 hears key-change-event
+6 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+6 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+6 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+6 Staff#2 clefPosition = -4
+6 Staff#2 middleCClefPosition = -4
+6 Staff#2 middleCPosition = -4
+6 Score#1 currentBarNumber = 7
+7 Score#1 hears key-change-event
+7 Staff#2 hears key-change-event
+7 Voice#3 hears key-change-event
+7 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+7 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+7 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+7 Score#1 currentBarNumber = 8
+8 Score#1 hears key-change-event
+8 Staff#2 hears key-change-event
+8 Voice#3 hears key-change-event
+8 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+8 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+8 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+8 Staff#2 clefPosition = 4
+8 Staff#2 middleCClefPosition = 4
+8 Staff#2 middleCPosition = 4
+8 Score#1 currentBarNumber = 9
+9 Score#1 hears key-change-event
+9 Staff#2 hears key-change-event
+9 Voice#3 hears key-change-event
+9 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+9 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+9 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+9 Score#1 currentBarNumber = 10
+10 Score#1 hears key-change-event
+10 Staff#2 hears key-change-event
+10 Voice#3 hears key-change-event
+10 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+10 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+10 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+10 Staff#2 clefPosition = -2
+10 Staff#2 middleCClefPosition = -2
+10 Staff#2 middleCPosition = -2
+10 Score#1 currentBarNumber = 11
+11 Score#1 hears key-change-event
+11 Staff#2 hears key-change-event
+11 Voice#3 hears key-change-event
+11 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+11 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+11 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+11 Score#1 currentBarNumber = 12
+12 Score#1 hears key-change-event
+12 Staff#2 hears key-change-event
+12 Voice#3 hears key-change-event
+12 Score#1 hears note-event (ly:make-pitch -1 0 1/2)
+12 Staff#2 hears note-event (ly:make-pitch -1 0 1/2)
+12 Voice#3 hears note-event (ly:make-pitch -1 0 1/2)
+12 Staff#2 clefGlyph = "clefs.F"
+12 Staff#2 clefPosition = 2
+12 Staff#2 middleCClefPosition = 6
+12 Staff#2 middleCPosition = 6
+12 Score#1 currentBarNumber = 13
+13 Score#1 hears key-change-event
+13 Staff#2 hears key-change-event
+13 Voice#3 hears key-change-event
+13 Score#1 hears note-event (ly:make-pitch -1 0 -1/2)
+13 Staff#2 hears note-event (ly:make-pitch -1 0 -1/2)
+13 Voice#3 hears note-event (ly:make-pitch -1 0 -1/2)
+13 Score#1 currentBarNumber = 14
+14 Score#1 hears key-change-event
+14 Staff#2 hears key-change-event
+14 Voice#3 hears key-change-event
+14 Score#1 hears note-event (ly:make-pitch 0 4 1/2)
+14 Staff#2 hears note-event (ly:make-pitch 0 4 1/2)
+14 Voice#3 hears note-event (ly:make-pitch 0 4 1/2)
+14 Staff#2 clefGlyph = "clefs.G"
+14 Staff#2 clefPosition = -4
+14 Staff#2 middleCClefPosition = -8
+14 Staff#2 middleCPosition = -8
+14 Score#1 currentBarNumber = 15
+15 Score#1 hears key-change-event
+15 Staff#2 hears key-change-event
+15 Voice#3 hears key-change-event
+15 Score#1 hears note-event (ly:make-pitch 0 4 -1/2)
+15 Staff#2 hears note-event (ly:make-pitch 0 4 -1/2)
+15 Voice#3 hears note-event (ly:make-pitch 0 4 -1/2)
+15 Score#1 currentBarNumber = 16
+16 Score#1 hears key-change-event
+16 Staff#2 hears key-change-event
+16 Voice#3 hears key-change-event
+16 Score#1 hears note-event (ly:make-pitch -1 0 1/2)
+16 Staff#2 hears note-event (ly:make-pitch -1 0 1/2)
+16 Voice#3 hears note-event (ly:make-pitch -1 0 1/2)
+16 Staff#2 clefGlyph = "clefs.F"
+16 Staff#2 clefPosition = 0
+16 Staff#2 middleCClefPosition = 4
+16 Staff#2 middleCPosition = 4
+16 Score#1 currentBarNumber = 17
+17 Score#1 hears key-change-event
+17 Staff#2 hears key-change-event
+17 Voice#3 hears key-change-event
+17 Score#1 hears note-event (ly:make-pitch -1 0 -1/2)
+17 Staff#2 hears note-event (ly:make-pitch -1 0 -1/2)
+17 Voice#3 hears note-event (ly:make-pitch -1 0 -1/2)
+17 Score#1 currentBarNumber = 18
+18 Score#1 hears key-change-event
+18 Staff#2 hears key-change-event
+18 Voice#3 hears key-change-event
+18 Score#1 hears note-event (ly:make-pitch -1 0 1/2)
+18 Staff#2 hears note-event (ly:make-pitch -1 0 1/2)
+18 Voice#3 hears note-event (ly:make-pitch -1 0 1/2)
+18 Staff#2 clefPosition = 4
+18 Staff#2 middleCClefPosition = 8
+18 Staff#2 middleCPosition = 8
+18 Score#1 currentBarNumber = 19
+19 Score#1 hears key-change-event
+19 Staff#2 hears key-change-event
+19 Voice#3 hears key-change-event
+19 Score#1 hears note-event (ly:make-pitch -1 0 -1/2)
+19 Staff#2 hears note-event (ly:make-pitch -1 0 -1/2)
+19 Voice#3 hears note-event (ly:make-pitch -1 0 -1/2)
+19 Score#1 currentBarNumber = 20
+20 Score#1 hears key-change-event
+20 Staff#2 hears key-change-event
+20 Voice#3 hears key-change-event
+20 Score#1 hears note-event (ly:make-pitch 0 0 1/2)
+20 Staff#2 hears note-event (ly:make-pitch 0 0 1/2)
+20 Voice#3 hears note-event (ly:make-pitch 0 0 1/2)
+20 Staff#2 clefGlyph = "clefs.percussion"
+20 Staff#2 clefPosition = 0
+20 Staff#2 middleCClefPosition = 0
+20 Staff#2 middleCPosition = 0
+20 Score#1 currentBarNumber = 21
+21 Score#1 hears key-change-event
+21 Staff#2 hears key-change-event
+21 Voice#3 hears key-change-event
+21 Score#1 hears note-event (ly:make-pitch 0 0 -1/2)
+21 Staff#2 hears note-event (ly:make-pitch 0 0 -1/2)
+21 Voice#3 hears note-event (ly:make-pitch 0 0 -1/2)
+21 Score#1 currentBarNumber = 22
+22 Score#1 hears key-change-event
+22 Staff#2 hears key-change-event
+22 Voice#3 hears key-change-event
+22 Score#1 hears note-event (ly:make-pitch 0 0)
+22 Staff#2 hears note-event (ly:make-pitch 0 0)
+22 Voice#3 hears note-event (ly:make-pitch 0 0)
+22 Score#1 currentBarNumber = 23
+23 Score#1 hears bar-event
+23 Staff#2 hears bar-event
+23 Voice#3 hears bar-event
+23 Score#1 currentBarNumber = 24
+23 Score#1 whichBar = "|."

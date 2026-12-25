@@ -48,6 +48,11 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("short-rests"),
     grobs!("breves"),
     grobs!("bar-lines"),
+    grobs!("key-clefs"),
+    grobs!("key-changes"),
+    grobs!("key-rare"),
+    grobs!("key-modes"),
+    grobs!("key-events"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");
@@ -360,8 +365,8 @@ fn dot_offsets() {
 
 /// The System's left bound doesn't become its X parent, as a spanner's does. It has no
 /// parents.
-/// Clefs, bar lines and time signatures are made from context properties. They lead to
-/// the command that last set the property, if there was one (D35).
+/// Clefs, bar lines, time signatures and key signatures are made from context properties.
+/// They lead to the command that last set the property, if there was one (D35).
 #[test]
 fn origins_from_context_properties() {
     let mut out = String::new();
@@ -370,6 +375,7 @@ fn origins_from_context_properties() {
         r#"{ \clef "treble_8" c'2 \bar "||" c'2 }"#,
         r#"{ \clef bass c'1 \clef "bass" c'1 }"#,
         r"<< { \clef alto \time 3/4 c'2. } { c'2. } >>",
+        r"{ c'1 \key g \major g'1 g'1 \key f \major g'1 }",
     ] {
         writeln!(out, "{text}").unwrap();
         let (seen, grobs) = seen(text, &[
@@ -377,6 +383,7 @@ fn origins_from_context_properties() {
             "clef-modifier-interface",
             "bar-line-interface",
             "time-signature-interface",
+            "key-signature-interface",
         ]);
         for grob in seen {
             let origin = grobs.origin(grob);
@@ -390,6 +397,7 @@ fn origins_from_context_properties() {
         TimeSignature: -
         BarLine: -
         Clef: -
+        KeySignature: -
     { \clef "treble_8" c'2 \bar "||" c'2 }
         Clef: \clef "treble_8"
         ClefModifier: \clef "treble_8"
@@ -397,16 +405,20 @@ fn origins_from_context_properties() {
         BarLine: \bar "||"
         Clef: \clef "treble_8"
         ClefModifier: \clef "treble_8"
+        KeySignature: -
         BarLine: -
         Clef: \clef "treble_8"
         ClefModifier: \clef "treble_8"
+        KeySignature: -
     { \clef bass c'1 \clef "bass" c'1 }
         Clef: \clef bass
         TimeSignature: -
         BarLine: -
         Clef: \clef "bass"
+        KeySignature: -
         BarLine: -
         Clef: \clef "bass"
+        KeySignature: -
     << { \clef alto \time 3/4 c'2. } { c'2. } >>
         Clef: \clef alto
         TimeSignature: \time 3/4
@@ -414,8 +426,26 @@ fn origins_from_context_properties() {
         TimeSignature: \time 3/4
         BarLine: -
         Clef: \clef alto
+        KeySignature: -
         BarLine: -
         Clef: -
+        KeySignature: -
+    { c'1 \key g \major g'1 g'1 \key f \major g'1 }
+        Clef: -
+        TimeSignature: -
+        BarLine: -
+        Clef: -
+        KeySignature: \key g \major
+        BarLine: -
+        Clef: -
+        KeySignature: \key g \major
+        BarLine: -
+        Clef: -
+        KeySignature: \key f \major
+        KeyCancellation: \key f \major
+        BarLine: -
+        Clef: -
+        KeySignature: \key f \major
     "#);
 }
 

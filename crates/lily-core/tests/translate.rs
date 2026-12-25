@@ -46,6 +46,11 @@ const TRACES: &[(&str, &str, &str)] = &[
     trace!("short-rests"),
     trace!("breves"),
     trace!("bar-lines"),
+    trace!("key-clefs"),
+    trace!("key-changes"),
+    trace!("key-rare"),
+    trace!("key-modes"),
+    trace!("key-events"),
 ];
 
 /// The properties `trace.ily` prints, for each kind of context.
@@ -172,9 +177,12 @@ fn trace(text: &str) -> String {
         let def = layout.context_mut(Symbol::new(kind)).expect("a built-in context");
         def.consists.push(Symbol::new("Trace"));
     }
+    // LilyPond draws accidentals, and we will in step 4 of Milestone 2.
+    let ours = "accidentals aren't drawn yet\n";
     let diagnostics = translate_text(text, &layout);
+    let lines = diagnostics.split_inclusive('\n').filter(|line| !line.ends_with(ours));
     let out = log.borrow().out.clone();
-    out + &diagnostics
+    out + &lines.collect::<String>()
 }
 
 #[test]

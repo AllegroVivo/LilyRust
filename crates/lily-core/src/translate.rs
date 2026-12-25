@@ -133,6 +133,7 @@ const EVENT_CLASSES: &[(&str, &[&str])] = &[
     ("SkipEvent", &["skip-event", "rhythmic-event", "music-event", "StreamEvent"]),
     ("BarEvent", &["bar-event", "music-event", "StreamEvent"]),
     ("TimeSignatureMusic", &["time-signature-event", "music-event", "StreamEvent"]),
+    ("KeyChangeEvent", &["key-change-event", "music-event", "StreamEvent"]),
 ];
 
 pub fn event_classes(event: &Music) -> &'static [&'static str] {

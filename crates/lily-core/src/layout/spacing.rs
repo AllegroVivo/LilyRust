@@ -139,7 +139,8 @@ fn note_spacing(
     } else if ts.grobs().is_non_musical(right) {
         let starts = boxes(ts, right).into_iter().map(|[x, _]| x.start);
         if let Some(start) = starts.min_by(f64::total_cmp) {
-            space = (space + heads.end + EXTRA_WIDTH.end - start) / 2.0;
+            let halfway = (space + heads.end + EXTRA_WIDTH.end - start) / 2.0;
+            space = halfway.max(space - ts.extent(right, Axis::X).end);
         }
     }
     Some(space)
@@ -232,7 +233,7 @@ fn stem(ts: &mut Typesetter<'_>, column: GrobId) -> Option<Stem> {
     None
 }
 
-fn bar(ts: &mut Typesetter<'_>, column: GrobId) -> Option<GrobId> {
+pub(super) fn bar(ts: &mut Typesetter<'_>, column: GrobId) -> Option<GrobId> {
     ts.array(column, "elements").into_iter().find(|&item| {
         ts.grobs().has_interface(item, "bar-line-interface")
             && !ts.extent(item, Axis::X).is_empty()

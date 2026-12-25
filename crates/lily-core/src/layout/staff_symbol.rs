@@ -1,3 +1,4 @@
+use super::spacing::bar;
 use super::{Interval, LINE_THICKNESS, Stencil, Typesetter};
 use crate::{Axis, GrobId, Procedure, Side, Value};
 
@@ -19,7 +20,10 @@ fn print(ts: &mut Typesetter<'_>, staff: GrobId) -> Value {
     let right = ts.grobs().bound(staff, Side::Right).expect("a staff ends");
     let thickness = ts.number(staff, "thickness").unwrap_or(1.0) * LINE_THICKNESS;
     let half = thickness / 2.0;
-    let width = ts.coordinate(right, staff, Axis::X);
+    let width = match bar(ts, right) {
+        Some(bar) => ts.coordinate(bar, staff, Axis::X) + ts.extent(bar, Axis::X).end,
+        None => ts.coordinate(right, staff, Axis::X),
+    };
     let x = Interval::new(0.0, width);
     let mut stencil = Stencil::empty();
     for y in heights(ts, staff) {

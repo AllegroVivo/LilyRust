@@ -38,6 +38,15 @@ pub fn smufl_name(lilypond: &str) -> Option<&'static str> {
 }
 
 const GLYPH_NAMES: &[(&str, &str)] = &[
+    ("accidentals.doublesharp", "accidentalDoubleSharp"),
+    ("accidentals.flat", "accidentalFlat"),
+    ("accidentals.flatflat", "accidentalDoubleFlat"),
+    ("accidentals.mirroredflat", "accidentalQuarterToneFlatStein"),
+    ("accidentals.mirroredflat.flat", "accidentalThreeQuarterTonesFlatZimmermann"),
+    ("accidentals.natural", "accidentalNatural"),
+    ("accidentals.sharp", "accidentalSharp"),
+    ("accidentals.sharp.slashslash.stem", "accidentalQuarterToneSharpStein"),
+    ("accidentals.sharp.slashslash.stemstemstem", "accidentalThreeQuarterTonesSharpStein"),
     ("clefs.C", "cClef"),
     ("clefs.C_change", "cClefChange"),
     ("clefs.F", "fClef"),

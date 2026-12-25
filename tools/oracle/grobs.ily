@@ -78,6 +78,8 @@
             (format #f "(event ~a ~a:~a)" (car (ly:event-property value 'class))
                     (cadr place) (1+ (cadddr place)))))
          ((and (pair? value) (markup? value)) (format #f "(markup ~a)" (grobs-markup value)))
+         ((and (pair? value) (list? value))
+          (format #f "(~{~a~^ ~})" (map (lambda (item) (grobs-value item labels)) value)))
          ((pair? value)
           (format #f "(~a . ~a)" (grobs-value (car value) labels) (grobs-value (cdr value) labels)))
          (else (format #f "~s" value))))

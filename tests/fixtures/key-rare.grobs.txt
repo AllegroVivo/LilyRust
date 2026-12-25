@@ -1,0 +1,2052 @@
+System from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+@0
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@0
+  Y BreakAlignment@0
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@0
+  elements [Clef@0]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@0
+  Y BreakAlignment@0
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@0
+  elements [KeySignature@0]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@0
+  Y BreakAlignment@0
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@0
+  elements [LeftEdge@0]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@0
+  Y BreakAlignment@0
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol time-signature
+  cause TimeSignature@0
+  elements [TimeSignature@0]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@0
+  Y System
+  elements [BreakAlignGroup@0#1 BreakAlignGroup@0#2 BreakAlignGroup@0#3 BreakAlignGroup@0#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@0#2
+  Y VerticalAxisGroup@0
+  break-visibility #(#t #t #t)
+  non-default #t
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@0#3
+  Y VerticalAxisGroup@0
+  alteration-alist ((3 . 1) (6 . 1/2) (2 . 1/2) (5 . 1/2) (1 . 1/2) (4 . 1/2) (0 . 1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:3)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LedgerLineSpanner by Staff#2/Ledger_line_engraver
+  X NonMusicalPaperColumn@0
+  Y VerticalAxisGroup@0
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Clef_engraver
+  X BreakAlignGroup@0#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@0
+  elements [Clef@0 KeySignature@0 TimeSignature@0 StaffSpacing@0 BreakAlignment@0 LeftEdge@0 BreakAlignGroup@0#1 BreakAlignGroup@0#2 BreakAlignGroup@0#3 BreakAlignGroup@0#4]
+  measure-length (moment "1")
+  rhythmic-location (1 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@0]
+  when (moment "0")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@0
+  Y VerticalAxisGroup@0
+  cause Rest@0
+  elements [Rest@0 Stem@0]
+  rest Rest@0
+  staff-symbol StaffSymbol@0
+  stem Stem@0
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@0
+  Y VerticalAxisGroup@0
+  cause Rest@0
+  left-items [Rest@0 NoteColumn@0]
+  right-items [Rest@1 NoteColumn@1 NonMusicalPaperColumn@1]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@0 Stem@0 StemStub@0 NoteSpacing@0 NoteColumn@0]
+  rhythmic-location (1 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@0]
+  when (moment "0")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@0
+  Y NoteColumn@0
+  cause (event rest-event 3:19)
+  staff-symbol StaffSymbol@0
+  stem Stem@0
+SpacingSpanner by Score#1/Spacing_engraver
+  X NonMusicalPaperColumn@0
+  Y System
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@0
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@0]
+  right-items [PaperColumn@0]
+  staff-symbol StaffSymbol@0
+StaffSymbol by Staff#2/Staff_symbol_engraver
+  X NonMusicalPaperColumn@0
+  Y VerticalAxisGroup@0
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@0
+  Y NoteColumn@0
+  cause Rest@0
+  duration-log 0
+  rests [Rest@0]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@0
+  Y VerticalAxisGroup@0
+  cause Rest@0
+  staff-symbol StaffSymbol@0
+SystemStartBar by Score#1/System_start_delimiter_engraver
+  X NonMusicalPaperColumn@0
+  Y System
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+  elements [StaffSymbol@0]
+TimeSignature by Staff#2/Time_signature_engraver
+  X BreakAlignGroup@0#4
+  Y VerticalAxisGroup@0
+  break-visibility #(#f #t #t)
+  fraction (4 . 4)
+  staff-symbol StaffSymbol@0
+VerticalAlignment by Score#1/Vertical_align_engraver
+  X NonMusicalPaperColumn@0
+  Y System
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+  elements [VerticalAxisGroup@0]
+VerticalAxisGroup by Staff#2/Axis_group_engraver
+  X NonMusicalPaperColumn@0
+  Y VerticalAlignment@0
+  from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@15
+  Y-offset #<procedure ly:grob::y-parent-positioning (_)>
+  elements [Clef@0 KeySignature@0 TimeSignature@0 LedgerLineSpanner@0 StaffSymbol@0 StemStub@0 NoteSpacing@0 NoteColumn@0 StaffSpacing@0 LeftEdge@0 BarLine@1 Clef@1 KeySignature@1 StemStub@1 NoteSpacing@1 NoteColumn@1 StaffSpacing@1 LeftEdge@1 BarLine@2 Clef@2 KeySignature@2 KeyCancellation@2 StemStub@2 NoteSpacing@2 NoteColumn@2 StaffSpacing@2 LeftEdge@2 BarLine@3 Clef@3 KeySignature@3 StemStub@3 NoteSpacing@3 NoteColumn@3 StaffSpacing@3 LeftEdge@3 BarLine@4 Clef@4 KeySignature@4 StemStub@4 NoteSpacing@4 NoteColumn@4 StaffSpacing@4 LeftEdge@4 BarLine@5 Clef@5 KeySignature@5 KeyCancellation@5 StemStub@5 NoteSpacing@5 NoteColumn@5 StaffSpacing@5 LeftEdge@5 BarLine@6 Clef@6 KeySignature@6 KeyCancellation@6 StemStub@6 NoteSpacing@6 NoteColumn@6 StaffSpacing@6 LeftEdge@6 BarLine@7 Clef@7 KeySignature@7 KeyCancellation@7 StemStub@7 NoteSpacing@7 NoteColumn@7 StaffSpacing@7 LeftEdge@7 BarLine@8 Clef@8 KeySignature@8 KeyCancellation@8 StemStub@8 NoteSpacing@8 NoteColumn@8 StaffSpacing@8 LeftEdge@8 BarLine@9 Clef@9 KeySignature@9 StemStub@9 NoteSpacing@9 NoteColumn@9 StaffSpacing@9 LeftEdge@9 BarLine@10 Clef@10 KeySignature@10 KeyCancellation@10 StemStub@10 NoteSpacing@10 NoteColumn@10 StaffSpacing@10 LeftEdge@10 BarLine@11 Clef@11 KeySignature@11 KeyCancellation@11 StemStub@11 NoteSpacing@11 NoteColumn@11 StaffSpacing@11 LeftEdge@11 BarLine@12 Clef@12 KeySignature@12 KeyCancellation@12 StemStub@12 NoteSpacing@12 NoteColumn@12 StaffSpacing@12 LeftEdge@12 BarLine@13 Clef@13 KeySignature@13 KeyCancellation@13 StemStub@13 NoteSpacing@13 NoteColumn@13 StaffSpacing@13 LeftEdge@13 BarLine@14 Clef@14 KeySignature@14 KeyCancellation@14 StemStub@14 NoteSpacing@14 NoteColumn@14 StaffSpacing@14 LeftEdge@14 BarLine@15 Clef@15 KeySignature@15 StaffSpacing@15 LeftEdge@15]
+  staff-symbol StaffSymbol@0
+@1
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@1#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@1
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "2"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@1
+  Y BreakAlignment@1
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@1
+  elements [Clef@1]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@1
+  Y BreakAlignment@1
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@1
+  elements [KeySignature@1]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@1
+  Y BreakAlignment@1
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@1
+  elements [LeftEdge@1]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@1
+  Y BreakAlignment@1
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@1
+  elements [BarLine@1]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@1
+  Y System
+  elements [BreakAlignGroup@1#1 BreakAlignGroup@1#2 BreakAlignGroup@1#3 BreakAlignGroup@1#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@1#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@1#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((4 . 1) (0 . 1) (3 . 1) (6 . 1/2) (2 . 1/2) (5 . 1/2) (1 . 1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:24)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@1#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@1
+  elements [BarLine@1 Clef@1 KeySignature@1 BarNumber@1 StaffSpacing@1 BreakAlignment@1 LeftEdge@1 BreakAlignGroup@1#1 BreakAlignGroup@1#2 BreakAlignGroup@1#3 BreakAlignGroup@1#4]
+  measure-length (moment "1")
+  rhythmic-location (2 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@1]
+  when (moment "1")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@1
+  Y VerticalAxisGroup@0
+  cause Rest@1
+  elements [Rest@1 Stem@1]
+  rest Rest@1
+  staff-symbol StaffSymbol@0
+  stem Stem@1
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@1
+  Y VerticalAxisGroup@0
+  cause Rest@1
+  left-items [Rest@1 NoteColumn@1]
+  right-items [Rest@2 NoteColumn@2 NonMusicalPaperColumn@2]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@1 Stem@1 StemStub@1 NoteSpacing@1 NoteColumn@1]
+  rhythmic-location (2 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@1]
+  when (moment "1")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@1
+  Y NoteColumn@1
+  cause (event rest-event 3:40)
+  staff-symbol StaffSymbol@0
+  stem Stem@1
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@1
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@1]
+  right-items [PaperColumn@1]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@1
+  Y NoteColumn@1
+  cause Rest@1
+  duration-log 0
+  rests [Rest@1]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@1
+  Y VerticalAxisGroup@0
+  cause Rest@1
+  staff-symbol StaffSymbol@0
+@2
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@2#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@2
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "3"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@2
+  Y BreakAlignment@2
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@2
+  elements [Clef@2]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@2
+  Y BreakAlignment@2
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@2
+  elements [KeyCancellation@2]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@2
+  Y BreakAlignment@2
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@2
+  elements [KeySignature@2]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@2
+  Y BreakAlignment@2
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@2
+  elements [LeftEdge@2]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@2
+  Y BreakAlignment@2
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@2
+  elements [BarLine@2]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@2
+  Y System
+  elements [BreakAlignGroup@2#1 BreakAlignGroup@2#2 BreakAlignGroup@2#3 BreakAlignGroup@2#4 BreakAlignGroup@2#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@2#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@2#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((4 . 1) (0 . 1) (3 . 1) (6 . 1/2) (2 . 1/2) (5 . 1/2) (1 . 1/2))
+  c0-position -6
+  cause (event key-change-event 3:44)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@2#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((5 . -1/2) (2 . -1/2) (6 . -1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:44)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@2#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@2
+  elements [BarLine@2 Clef@2 KeySignature@2 KeyCancellation@2 BarNumber@2 StaffSpacing@2 BreakAlignment@2 LeftEdge@2 BreakAlignGroup@2#1 BreakAlignGroup@2#2 BreakAlignGroup@2#3 BreakAlignGroup@2#4 BreakAlignGroup@2#5]
+  measure-length (moment "1")
+  rhythmic-location (3 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@2]
+  when (moment "2")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@2
+  Y VerticalAxisGroup@0
+  cause Rest@2
+  elements [Rest@2 Stem@2]
+  rest Rest@2
+  staff-symbol StaffSymbol@0
+  stem Stem@2
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@2
+  Y VerticalAxisGroup@0
+  cause Rest@2
+  left-items [Rest@2 NoteColumn@2]
+  right-items [Rest@3 NoteColumn@3 NonMusicalPaperColumn@3]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@2 Stem@2 StemStub@2 NoteSpacing@2 NoteColumn@2]
+  rhythmic-location (3 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@2]
+  when (moment "2")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@2
+  Y NoteColumn@2
+  cause (event rest-event 3:59)
+  staff-symbol StaffSymbol@0
+  stem Stem@2
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@2
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@2]
+  right-items [PaperColumn@2]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@2
+  Y NoteColumn@2
+  cause Rest@2
+  duration-log 0
+  rests [Rest@2]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@2
+  Y VerticalAxisGroup@0
+  cause Rest@2
+  staff-symbol StaffSymbol@0
+@3
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@3#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@3
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "4"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@3
+  Y BreakAlignment@3
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@3
+  elements [Clef@3]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@3
+  Y BreakAlignment@3
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@3
+  elements [KeySignature@3]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@3
+  Y BreakAlignment@3
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@3
+  elements [LeftEdge@3]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@3
+  Y BreakAlignment@3
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@3
+  elements [BarLine@3]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@3
+  Y System
+  elements [BreakAlignGroup@3#1 BreakAlignGroup@3#2 BreakAlignGroup@3#3 BreakAlignGroup@3#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@3#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@3#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . -1) (3 . -1/2) (0 . -1/2) (4 . -1/2) (1 . -1/2) (5 . -1/2) (2 . -1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:63)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@3#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@3
+  elements [BarLine@3 Clef@3 KeySignature@3 BarNumber@3 StaffSpacing@3 BreakAlignment@3 LeftEdge@3 BreakAlignGroup@3#1 BreakAlignGroup@3#2 BreakAlignGroup@3#3 BreakAlignGroup@3#4]
+  measure-length (moment "1")
+  rhythmic-location (4 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@3]
+  when (moment "3")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@3
+  Y VerticalAxisGroup@0
+  cause Rest@3
+  elements [Rest@3 Stem@3]
+  rest Rest@3
+  staff-symbol StaffSymbol@0
+  stem Stem@3
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@3
+  Y VerticalAxisGroup@0
+  cause Rest@3
+  left-items [Rest@3 NoteColumn@3]
+  right-items [Rest@4 NoteColumn@4 NonMusicalPaperColumn@4]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@3 Stem@3 StemStub@3 NoteSpacing@3 NoteColumn@3]
+  rhythmic-location (4 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@3]
+  when (moment "3")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@3
+  Y NoteColumn@3
+  cause (event rest-event 3:79)
+  staff-symbol StaffSymbol@0
+  stem Stem@3
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@3
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@3]
+  right-items [PaperColumn@3]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@3
+  Y NoteColumn@3
+  cause Rest@3
+  duration-log 0
+  rests [Rest@3]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@3
+  Y VerticalAxisGroup@0
+  cause Rest@3
+  staff-symbol StaffSymbol@0
+@4
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@4#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@4
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "5"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@4
+  Y BreakAlignment@4
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@4
+  elements [Clef@4]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@4
+  Y BreakAlignment@4
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@4
+  elements [KeySignature@4]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@4
+  Y BreakAlignment@4
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@4
+  elements [LeftEdge@4]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@4
+  Y BreakAlignment@4
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@4
+  elements [BarLine@4]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@4
+  Y System
+  elements [BreakAlignGroup@4#1 BreakAlignGroup@4#2 BreakAlignGroup@4#3 BreakAlignGroup@4#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@4#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@4#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((1 . -1) (5 . -1) (2 . -1) (6 . -1) (3 . -1/2) (0 . -1/2) (4 . -1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:83)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@4#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@4
+  elements [BarLine@4 Clef@4 KeySignature@4 BarNumber@4 StaffSpacing@4 BreakAlignment@4 LeftEdge@4 BreakAlignGroup@4#1 BreakAlignGroup@4#2 BreakAlignGroup@4#3 BreakAlignGroup@4#4]
+  measure-length (moment "1")
+  rhythmic-location (5 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@4]
+  when (moment "4")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@4
+  Y VerticalAxisGroup@0
+  cause Rest@4
+  elements [Rest@4 Stem@4]
+  rest Rest@4
+  staff-symbol StaffSymbol@0
+  stem Stem@4
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@4
+  Y VerticalAxisGroup@0
+  cause Rest@4
+  left-items [Rest@4 NoteColumn@4]
+  right-items [Rest@5 NoteColumn@5 NonMusicalPaperColumn@5]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@4 Stem@4 StemStub@4 NoteSpacing@4 NoteColumn@4]
+  rhythmic-location (5 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@4]
+  when (moment "4")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@4
+  Y NoteColumn@4
+  cause (event rest-event 3:99)
+  staff-symbol StaffSymbol@0
+  stem Stem@4
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@4
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@4]
+  right-items [PaperColumn@4]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@4
+  Y NoteColumn@4
+  cause Rest@4
+  duration-log 0
+  rests [Rest@4]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@4
+  Y VerticalAxisGroup@0
+  cause Rest@4
+  staff-symbol StaffSymbol@0
+@5
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@5#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@5
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "6"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@5
+  Y BreakAlignment@5
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@5
+  elements [Clef@5]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@5
+  Y BreakAlignment@5
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@5
+  elements [KeyCancellation@5]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@5
+  Y BreakAlignment@5
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@5
+  elements [KeySignature@5]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@5
+  Y BreakAlignment@5
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@5
+  elements [LeftEdge@5]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@5
+  Y BreakAlignment@5
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@5
+  elements [BarLine@5]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@5
+  Y System
+  elements [BreakAlignGroup@5#1 BreakAlignGroup@5#2 BreakAlignGroup@5#3 BreakAlignGroup@5#4 BreakAlignGroup@5#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@5#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@5#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((1 . -1) (5 . -1) (2 . -1) (6 . -1) (3 . -1/2) (0 . -1/2) (4 . -1/2))
+  c0-position -6
+  cause (event key-change-event 3:103)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@5#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((2 . 1/2) (5 . 1/2) (1 . 1/2) (4 . 1/2) (0 . 1/2) (3 . 1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 3:103)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@5#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@5
+  elements [BarLine@5 Clef@5 KeySignature@5 KeyCancellation@5 BarNumber@5 StaffSpacing@5 BreakAlignment@5 LeftEdge@5 BreakAlignGroup@5#1 BreakAlignGroup@5#2 BreakAlignGroup@5#3 BreakAlignGroup@5#4 BreakAlignGroup@5#5]
+  measure-length (moment "1")
+  rhythmic-location (6 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@5]
+  when (moment "5")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@5
+  Y VerticalAxisGroup@0
+  cause Rest@5
+  elements [Rest@5 Stem@5]
+  rest Rest@5
+  staff-symbol StaffSymbol@0
+  stem Stem@5
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@5
+  Y VerticalAxisGroup@0
+  cause Rest@5
+  left-items [Rest@5 NoteColumn@5]
+  right-items [Rest@6 NoteColumn@6 NonMusicalPaperColumn@6]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@5 Stem@5 StemStub@5 NoteSpacing@5 NoteColumn@5]
+  rhythmic-location (6 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@5]
+  when (moment "5")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@5
+  Y NoteColumn@5
+  cause (event rest-event 3:119)
+  staff-symbol StaffSymbol@0
+  stem Stem@5
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@5
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@5]
+  right-items [PaperColumn@5]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@5
+  Y NoteColumn@5
+  cause Rest@5
+  duration-log 0
+  rests [Rest@5]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@5
+  Y VerticalAxisGroup@0
+  cause Rest@5
+  staff-symbol StaffSymbol@0
+@6
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@6#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@6
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "7"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@6
+  Y BreakAlignment@6
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@6
+  elements [Clef@6]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@6
+  Y BreakAlignment@6
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@6
+  elements [KeyCancellation@6]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@6
+  Y BreakAlignment@6
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@6
+  elements [KeySignature@6]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@6
+  Y BreakAlignment@6
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@6
+  elements [LeftEdge@6]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@6
+  Y BreakAlignment@6
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@6
+  elements [BarLine@6]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@6
+  Y System
+  elements [BreakAlignGroup@6#1 BreakAlignGroup@6#2 BreakAlignGroup@6#3 BreakAlignGroup@6#4 BreakAlignGroup@6#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@6#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@6#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((2 . 1/2) (5 . 1/2) (1 . 1/2) (4 . 1/2) (0 . 1/2) (3 . 1/2))
+  c0-position -6
+  cause (event key-change-event 4:3)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@6#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . -1/4) (5 . -1/4) (4 . -1/4) (3 . -1/4) (2 . -1/4) (1 . -1/4) (0 . -1/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:3)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@6#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@6
+  elements [BarLine@6 Clef@6 KeySignature@6 KeyCancellation@6 BarNumber@6 StaffSpacing@6 BreakAlignment@6 LeftEdge@6 BreakAlignGroup@6#1 BreakAlignGroup@6#2 BreakAlignGroup@6#3 BreakAlignGroup@6#4 BreakAlignGroup@6#5]
+  measure-length (moment "1")
+  rhythmic-location (7 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@6]
+  when (moment "6")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@6
+  Y VerticalAxisGroup@0
+  cause Rest@6
+  elements [Rest@6 Stem@6]
+  rest Rest@6
+  staff-symbol StaffSymbol@0
+  stem Stem@6
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@6
+  Y VerticalAxisGroup@0
+  cause Rest@6
+  left-items [Rest@6 NoteColumn@6]
+  right-items [Rest@7 NoteColumn@7 NonMusicalPaperColumn@7]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@6 Stem@6 StemStub@6 NoteSpacing@6 NoteColumn@6]
+  rhythmic-location (7 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@6]
+  when (moment "6")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@6
+  Y NoteColumn@6
+  cause (event rest-event 4:19)
+  staff-symbol StaffSymbol@0
+  stem Stem@6
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@6
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@6]
+  right-items [PaperColumn@6]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@6
+  Y NoteColumn@6
+  cause Rest@6
+  duration-log 0
+  rests [Rest@6]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@6
+  Y VerticalAxisGroup@0
+  cause Rest@6
+  staff-symbol StaffSymbol@0
+@7
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@7#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@7
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "8"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@7
+  Y BreakAlignment@7
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@7
+  elements [Clef@7]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@7
+  Y BreakAlignment@7
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@7
+  elements [KeyCancellation@7]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@7
+  Y BreakAlignment@7
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@7
+  elements [KeySignature@7]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@7
+  Y BreakAlignment@7
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@7
+  elements [LeftEdge@7]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@7
+  Y BreakAlignment@7
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@7
+  elements [BarLine@7]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@7
+  Y System
+  elements [BreakAlignGroup@7#1 BreakAlignGroup@7#2 BreakAlignGroup@7#3 BreakAlignGroup@7#4 BreakAlignGroup@7#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@7#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@7#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((3 . -1/4))
+  c0-position -6
+  cause (event key-change-event 4:23)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@7#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((3 . 1/4) (2 . -1/4) (1 . -1/4) (0 . -1/4) (6 . -1/4) (5 . -1/4) (4 . -1/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:23)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@7#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@7
+  elements [BarLine@7 Clef@7 KeySignature@7 KeyCancellation@7 BarNumber@7 StaffSpacing@7 BreakAlignment@7 LeftEdge@7 BreakAlignGroup@7#1 BreakAlignGroup@7#2 BreakAlignGroup@7#3 BreakAlignGroup@7#4 BreakAlignGroup@7#5]
+  measure-length (moment "1")
+  rhythmic-location (8 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@7]
+  when (moment "7")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@7
+  Y VerticalAxisGroup@0
+  cause Rest@7
+  elements [Rest@7 Stem@7]
+  rest Rest@7
+  staff-symbol StaffSymbol@0
+  stem Stem@7
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@7
+  Y VerticalAxisGroup@0
+  cause Rest@7
+  left-items [Rest@7 NoteColumn@7]
+  right-items [Rest@8 NoteColumn@8 NonMusicalPaperColumn@8]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@7 Stem@7 StemStub@7 NoteSpacing@7 NoteColumn@7]
+  rhythmic-location (8 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@7]
+  when (moment "7")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@7
+  Y NoteColumn@7
+  cause (event rest-event 4:39)
+  staff-symbol StaffSymbol@0
+  stem Stem@7
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@7
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@7]
+  right-items [PaperColumn@7]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@7
+  Y NoteColumn@7
+  cause Rest@7
+  duration-log 0
+  rests [Rest@7]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@7
+  Y VerticalAxisGroup@0
+  cause Rest@7
+  staff-symbol StaffSymbol@0
+@8
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@8#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@8
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "9"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@8
+  Y BreakAlignment@8
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@8
+  elements [Clef@8]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@8
+  Y BreakAlignment@8
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@8
+  elements [KeyCancellation@8]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@8
+  Y BreakAlignment@8
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@8
+  elements [KeySignature@8]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@8
+  Y BreakAlignment@8
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@8
+  elements [LeftEdge@8]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@8
+  Y BreakAlignment@8
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@8
+  elements [BarLine@8]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@8
+  Y System
+  elements [BreakAlignGroup@8#1 BreakAlignGroup@8#2 BreakAlignGroup@8#3 BreakAlignGroup@8#4 BreakAlignGroup@8#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@8#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@8#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((2 . -1/4) (1 . -1/4) (0 . -1/4) (6 . -1/4) (5 . -1/4) (4 . -1/4))
+  c0-position -6
+  cause (event key-change-event 4:43)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@8#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((3 . 1/2))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:43)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@8#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@8
+  elements [BarLine@8 Clef@8 KeySignature@8 KeyCancellation@8 BarNumber@8 StaffSpacing@8 BreakAlignment@8 LeftEdge@8 BreakAlignGroup@8#1 BreakAlignGroup@8#2 BreakAlignGroup@8#3 BreakAlignGroup@8#4 BreakAlignGroup@8#5]
+  measure-length (moment "1")
+  rhythmic-location (9 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@8]
+  when (moment "8")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@8
+  Y VerticalAxisGroup@0
+  cause Rest@8
+  elements [Rest@8 Stem@8]
+  rest Rest@8
+  staff-symbol StaffSymbol@0
+  stem Stem@8
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@8
+  Y VerticalAxisGroup@0
+  cause Rest@8
+  left-items [Rest@8 NoteColumn@8]
+  right-items [Rest@9 NoteColumn@9 NonMusicalPaperColumn@9]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@8 Stem@8 StemStub@8 NoteSpacing@8 NoteColumn@8]
+  rhythmic-location (9 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@8]
+  when (moment "8")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@8
+  Y NoteColumn@8
+  cause (event rest-event 4:57)
+  staff-symbol StaffSymbol@0
+  stem Stem@8
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@8
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@8]
+  right-items [PaperColumn@8]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@8
+  Y NoteColumn@8
+  cause Rest@8
+  duration-log 0
+  rests [Rest@8]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@8
+  Y VerticalAxisGroup@0
+  cause Rest@8
+  staff-symbol StaffSymbol@0
+@9
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@9#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@9
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "10"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@9
+  Y BreakAlignment@9
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@9
+  elements [Clef@9]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@9
+  Y BreakAlignment@9
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@9
+  elements [KeySignature@9]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@9
+  Y BreakAlignment@9
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@9
+  elements [LeftEdge@9]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@9
+  Y BreakAlignment@9
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@9
+  elements [BarLine@9]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@9
+  Y System
+  elements [BreakAlignGroup@9#1 BreakAlignGroup@9#2 BreakAlignGroup@9#3 BreakAlignGroup@9#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@9#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@9#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . 3/4) (5 . 3/4) (4 . 3/4) (3 . 3/4) (2 . 3/4) (1 . 3/4) (0 . 3/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:61)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@9#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@9
+  elements [BarLine@9 Clef@9 KeySignature@9 BarNumber@9 StaffSpacing@9 BreakAlignment@9 LeftEdge@9 BreakAlignGroup@9#1 BreakAlignGroup@9#2 BreakAlignGroup@9#3 BreakAlignGroup@9#4]
+  measure-length (moment "1")
+  rhythmic-location (10 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@9]
+  when (moment "9")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@9
+  Y VerticalAxisGroup@0
+  cause Rest@9
+  elements [Rest@9 Stem@9]
+  rest Rest@9
+  staff-symbol StaffSymbol@0
+  stem Stem@9
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@9
+  Y VerticalAxisGroup@0
+  cause Rest@9
+  left-items [Rest@9 NoteColumn@9]
+  right-items [Rest@10 NoteColumn@10 NonMusicalPaperColumn@10]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@9 Stem@9 StemStub@9 NoteSpacing@9 NoteColumn@9]
+  rhythmic-location (10 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@9]
+  when (moment "9")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@9
+  Y NoteColumn@9
+  cause (event rest-event 4:79)
+  staff-symbol StaffSymbol@0
+  stem Stem@9
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@9
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@9]
+  right-items [PaperColumn@9]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@9
+  Y NoteColumn@9
+  cause Rest@9
+  duration-log 0
+  rests [Rest@9]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@9
+  Y VerticalAxisGroup@0
+  cause Rest@9
+  staff-symbol StaffSymbol@0
+@10
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@10#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@10
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "11"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@10
+  Y BreakAlignment@10
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@10
+  elements [Clef@10]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@10
+  Y BreakAlignment@10
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@10
+  elements [KeyCancellation@10]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@10
+  Y BreakAlignment@10
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@10
+  elements [KeySignature@10]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@10
+  Y BreakAlignment@10
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@10
+  elements [LeftEdge@10]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@10
+  Y BreakAlignment@10
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@10
+  elements [BarLine@10]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@10
+  Y System
+  elements [BreakAlignGroup@10#1 BreakAlignGroup@10#2 BreakAlignGroup@10#3 BreakAlignGroup@10#4 BreakAlignGroup@10#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@10#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@10#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . 3/4) (5 . 3/4) (4 . 3/4) (3 . 3/4) (2 . 3/4) (1 . 3/4) (0 . 3/4))
+  c0-position -6
+  cause (event key-change-event 4:83)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@10#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . -3/4) (5 . -3/4) (4 . -3/4) (3 . -3/4) (2 . -3/4) (1 . -3/4) (0 . -3/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:83)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@10#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@10
+  elements [BarLine@10 Clef@10 KeySignature@10 KeyCancellation@10 BarNumber@10 StaffSpacing@10 BreakAlignment@10 LeftEdge@10 BreakAlignGroup@10#1 BreakAlignGroup@10#2 BreakAlignGroup@10#3 BreakAlignGroup@10#4 BreakAlignGroup@10#5]
+  measure-length (moment "1")
+  rhythmic-location (11 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@10]
+  when (moment "10")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@10
+  Y VerticalAxisGroup@0
+  cause Rest@10
+  elements [Rest@10 Stem@10]
+  rest Rest@10
+  staff-symbol StaffSymbol@0
+  stem Stem@10
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@10
+  Y VerticalAxisGroup@0
+  cause Rest@10
+  left-items [Rest@10 NoteColumn@10]
+  right-items [Rest@11 NoteColumn@11 NonMusicalPaperColumn@11]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@10 Stem@10 StemStub@10 NoteSpacing@10 NoteColumn@10]
+  rhythmic-location (11 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@10]
+  when (moment "10")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@10
+  Y NoteColumn@10
+  cause (event rest-event 4:101)
+  staff-symbol StaffSymbol@0
+  stem Stem@10
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@10
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@10]
+  right-items [PaperColumn@10]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@10
+  Y NoteColumn@10
+  cause Rest@10
+  duration-log 0
+  rests [Rest@10]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@10
+  Y VerticalAxisGroup@0
+  cause Rest@10
+  staff-symbol StaffSymbol@0
+@11
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@11#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@11
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "12"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@11
+  Y BreakAlignment@11
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@11
+  elements [Clef@11]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@11
+  Y BreakAlignment@11
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@11
+  elements [KeyCancellation@11]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@11
+  Y BreakAlignment@11
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@11
+  elements [KeySignature@11]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@11
+  Y BreakAlignment@11
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@11
+  elements [LeftEdge@11]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@11
+  Y BreakAlignment@11
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@11
+  elements [BarLine@11]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@11
+  Y System
+  elements [BreakAlignGroup@11#1 BreakAlignGroup@11#2 BreakAlignGroup@11#3 BreakAlignGroup@11#4 BreakAlignGroup@11#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@11#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@11#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . -3/4) (5 . -3/4) (4 . -3/4) (3 . -3/4) (2 . -3/4) (1 . -3/4) (0 . -3/4))
+  c0-position -6
+  cause (event key-change-event 4:105)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@11#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . 1/4) (5 . 1/4) (4 . 1/4) (3 . 1/4) (2 . 1/4) (1 . 1/4) (0 . 1/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 4:105)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@11#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@11
+  elements [BarLine@11 Clef@11 KeySignature@11 KeyCancellation@11 BarNumber@11 StaffSpacing@11 BreakAlignment@11 LeftEdge@11 BreakAlignGroup@11#1 BreakAlignGroup@11#2 BreakAlignGroup@11#3 BreakAlignGroup@11#4 BreakAlignGroup@11#5]
+  measure-length (moment "1")
+  rhythmic-location (12 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@11]
+  when (moment "11")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@11
+  Y VerticalAxisGroup@0
+  cause Rest@11
+  elements [Rest@11 Stem@11]
+  rest Rest@11
+  staff-symbol StaffSymbol@0
+  stem Stem@11
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@11
+  Y VerticalAxisGroup@0
+  cause Rest@11
+  left-items [Rest@11 NoteColumn@11]
+  right-items [Rest@12 NoteColumn@12 NonMusicalPaperColumn@12]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@11 Stem@11 StemStub@11 NoteSpacing@11 NoteColumn@11]
+  rhythmic-location (12 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@11]
+  when (moment "11")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@11
+  Y NoteColumn@11
+  cause (event rest-event 4:121)
+  staff-symbol StaffSymbol@0
+  stem Stem@11
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@11
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@11]
+  right-items [PaperColumn@11]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@11
+  Y NoteColumn@11
+  cause Rest@11
+  duration-log 0
+  rests [Rest@11]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@11
+  Y VerticalAxisGroup@0
+  cause Rest@11
+  staff-symbol StaffSymbol@0
+@12
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@12#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@12
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "13"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@12
+  Y BreakAlignment@12
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@12
+  elements [Clef@12]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@12
+  Y BreakAlignment@12
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@12
+  elements [KeyCancellation@12]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@12
+  Y BreakAlignment@12
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@12
+  elements [KeySignature@12]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@12
+  Y BreakAlignment@12
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@12
+  elements [LeftEdge@12]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@12
+  Y BreakAlignment@12
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@12
+  elements [BarLine@12]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@12
+  Y System
+  elements [BreakAlignGroup@12#1 BreakAlignGroup@12#2 BreakAlignGroup@12#3 BreakAlignGroup@12#4 BreakAlignGroup@12#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@12#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@12#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((6 . 1/4) (5 . 1/4) (4 . 1/4) (2 . 1/4) (1 . 1/4))
+  c0-position -6
+  cause (event key-change-event 5:3)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@12#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((5 . -1/4) (4 . -1/4) (3 . 1/4) (2 . -1/4) (1 . -1/4) (0 . 1/4) (6 . -1/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 5:3)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@12#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@12
+  elements [BarLine@12 Clef@12 KeySignature@12 KeyCancellation@12 BarNumber@12 StaffSpacing@12 BreakAlignment@12 LeftEdge@12 BreakAlignGroup@12#1 BreakAlignGroup@12#2 BreakAlignGroup@12#3 BreakAlignGroup@12#4 BreakAlignGroup@12#5]
+  measure-length (moment "1")
+  rhythmic-location (13 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@12]
+  when (moment "12")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@12
+  Y VerticalAxisGroup@0
+  cause Rest@12
+  elements [Rest@12 Stem@12]
+  rest Rest@12
+  staff-symbol StaffSymbol@0
+  stem Stem@12
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@12
+  Y VerticalAxisGroup@0
+  cause Rest@12
+  left-items [Rest@12 NoteColumn@12]
+  right-items [Rest@13 NoteColumn@13 NonMusicalPaperColumn@13]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@12 Stem@12 StemStub@12 NoteSpacing@12 NoteColumn@12]
+  rhythmic-location (13 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@12]
+  when (moment "12")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@12
+  Y NoteColumn@12
+  cause (event rest-event 5:19)
+  staff-symbol StaffSymbol@0
+  stem Stem@12
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@12
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@12]
+  right-items [PaperColumn@12]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@12
+  Y NoteColumn@12
+  cause Rest@12
+  duration-log 0
+  rests [Rest@12]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@12
+  Y VerticalAxisGroup@0
+  cause Rest@12
+  staff-symbol StaffSymbol@0
+@13
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@13#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@13
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "14"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@13
+  Y BreakAlignment@13
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@13
+  elements [Clef@13]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@13
+  Y BreakAlignment@13
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@13
+  elements [KeyCancellation@13]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@13
+  Y BreakAlignment@13
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@13
+  elements [KeySignature@13]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@13
+  Y BreakAlignment@13
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@13
+  elements [LeftEdge@13]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@13
+  Y BreakAlignment@13
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@13
+  elements [BarLine@13]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@13
+  Y System
+  elements [BreakAlignGroup@13#1 BreakAlignGroup@13#2 BreakAlignGroup@13#3 BreakAlignGroup@13#4 BreakAlignGroup@13#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@13#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@13#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((5 . -1/4) (4 . -1/4) (1 . -1/4))
+  c0-position -6
+  cause (event key-change-event 5:23)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@13#4
+  Y VerticalAxisGroup@0
+  alteration-alist ((4 . 1/4) (3 . 1/4) (2 . -1/4) (1 . 1/4) (0 . 1/4) (6 . -1/4) (5 . 1/4))
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 5:23)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@13#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@13
+  elements [BarLine@13 Clef@13 KeySignature@13 KeyCancellation@13 BarNumber@13 StaffSpacing@13 BreakAlignment@13 LeftEdge@13 BreakAlignGroup@13#1 BreakAlignGroup@13#2 BreakAlignGroup@13#3 BreakAlignGroup@13#4 BreakAlignGroup@13#5]
+  measure-length (moment "1")
+  rhythmic-location (14 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@13]
+  when (moment "13")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@13
+  Y VerticalAxisGroup@0
+  cause Rest@13
+  elements [Rest@13 Stem@13]
+  rest Rest@13
+  staff-symbol StaffSymbol@0
+  stem Stem@13
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@13
+  Y VerticalAxisGroup@0
+  cause Rest@13
+  left-items [Rest@13 NoteColumn@13]
+  right-items [Rest@14 NoteColumn@14 NonMusicalPaperColumn@14]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@13 Stem@13 StemStub@13 NoteSpacing@13 NoteColumn@13]
+  rhythmic-location (14 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@13]
+  when (moment "13")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@13
+  Y NoteColumn@13
+  cause (event rest-event 5:41)
+  staff-symbol StaffSymbol@0
+  stem Stem@13
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@13
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@13]
+  right-items [PaperColumn@13]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@13
+  Y NoteColumn@13
+  cause Rest@13
+  duration-log 0
+  rests [Rest@13]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@13
+  Y VerticalAxisGroup@0
+  cause Rest@13
+  staff-symbol StaffSymbol@0
+@14
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@14#2
+  Y VerticalAxisGroup@0
+  glyph-left "|"
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@14
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "15"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@14
+  Y BreakAlignment@14
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@14
+  elements [Clef@14]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@14
+  Y BreakAlignment@14
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-cancellation
+  cause KeyCancellation@14
+  elements [KeyCancellation@14]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@14
+  Y BreakAlignment@14
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@14
+  elements [KeySignature@14]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@14
+  Y BreakAlignment@14
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@14
+  elements [LeftEdge@14]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@14
+  Y BreakAlignment@14
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@14
+  elements [BarLine@14]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@14
+  Y System
+  elements [BreakAlignGroup@14#1 BreakAlignGroup@14#2 BreakAlignGroup@14#3 BreakAlignGroup@14#4 BreakAlignGroup@14#5]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@14#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeyCancellation by Staff#2/Key_engraver
+  X BreakAlignGroup@14#5
+  Y VerticalAxisGroup@0
+  alteration-alist ((4 . 1/4) (3 . 1/4) (2 . -1/4) (1 . 1/4) (0 . 1/4) (6 . -1/4) (5 . 1/4))
+  c0-position -6
+  cause (event key-change-event 5:45)
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@14#4
+  Y VerticalAxisGroup@0
+  break-visibility #(#t #t #t)
+  c0-position -6
+  cause (event key-change-event 5:45)
+  non-default #t
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@14#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@14
+  elements [BarLine@14 Clef@14 KeySignature@14 KeyCancellation@14 BarNumber@14 StaffSpacing@14 BreakAlignment@14 LeftEdge@14 BreakAlignGroup@14#1 BreakAlignGroup@14#2 BreakAlignGroup@14#3 BreakAlignGroup@14#4 BreakAlignGroup@14#5]
+  measure-length (moment "1")
+  rhythmic-location (15 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@14]
+  when (moment "14")
+NoteColumn by Voice#3/Rhythmic_column_engraver
+  X PaperColumn@14
+  Y VerticalAxisGroup@0
+  cause Rest@14
+  elements [Rest@14 Stem@14]
+  rest Rest@14
+  staff-symbol StaffSymbol@0
+  stem Stem@14
+NoteSpacing by Voice#3/Note_spacing_engraver
+  X PaperColumn@14
+  Y VerticalAxisGroup@0
+  cause Rest@14
+  left-items [Rest@14 NoteColumn@14]
+  right-items [NonMusicalPaperColumn@15]
+  staff-symbol StaffSymbol@0
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  elements [Rest@14 Stem@14 StemStub@14 NoteSpacing@14 NoteColumn@14]
+  rhythmic-location (15 . (moment "0"))
+  shortest-playing-duration (moment "1")
+  shortest-starter-duration (moment "1")
+  spacing SpacingSpanner@0
+  spacing-wishes [NoteSpacing@14]
+  when (moment "14")
+Rest by Voice#3/Rest_engraver
+  X NoteColumn@14
+  Y NoteColumn@14
+  cause (event rest-event 5:59)
+  staff-symbol StaffSymbol@0
+  stem Stem@14
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@14
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@14]
+  right-items [PaperColumn@14]
+  staff-symbol StaffSymbol@0
+Stem by Voice#3/Stem_engraver
+  X NoteColumn@14
+  Y NoteColumn@14
+  cause Rest@14
+  duration-log 0
+  rests [Rest@14]
+  staff-symbol StaffSymbol@0
+StemStub by Voice#3/Stem_engraver
+  X PaperColumn@14
+  Y VerticalAxisGroup@0
+  cause Rest@14
+  staff-symbol StaffSymbol@0
+@15
+BarLine by Staff#2/Bar_engraver
+  X BreakAlignGroup@15#2
+  Y VerticalAxisGroup@0
+  glyph "|."
+  glyph-left "|."
+  staff-symbol StaffSymbol@0
+BarNumber by Score#1/Bar_number_engraver
+  X BreakAlignment@15
+  Y System
+  side-support-elements [StaffSymbol@0]
+  text "16"
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@15
+  Y BreakAlignment@15
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol clef
+  cause Clef@15
+  elements [Clef@15]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@15
+  Y BreakAlignment@15
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol key-signature
+  cause KeySignature@15
+  elements [KeySignature@15]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@15
+  Y BreakAlignment@15
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol left-edge
+  cause LeftEdge@15
+  elements [LeftEdge@15]
+BreakAlignGroup by Score#1/Break_align_engraver
+  X BreakAlignment@15
+  Y BreakAlignment@15
+  X-offset #<procedure ly:grob::x-parent-positioning (_)>
+  break-align-symbol staff-bar
+  cause BarLine@15
+  elements [BarLine@15]
+BreakAlignment by Score#1/Break_align_engraver
+  X NonMusicalPaperColumn@15
+  Y System
+  elements [BreakAlignGroup@15#1 BreakAlignGroup@15#2 BreakAlignGroup@15#3 BreakAlignGroup@15#4]
+Clef by Staff#2/Clef_engraver
+  X BreakAlignGroup@15#3
+  Y VerticalAxisGroup@0
+  staff-position -2
+  staff-symbol StaffSymbol@0
+KeySignature by Staff#2/Key_engraver
+  X BreakAlignGroup@15#4
+  Y VerticalAxisGroup@0
+  c0-position -6
+  staff-symbol StaffSymbol@0
+LeftEdge by Staff#2/Bar_engraver
+  X BreakAlignGroup@15#1
+  Y VerticalAxisGroup@0
+  staff-symbol StaffSymbol@0
+NonMusicalPaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  break-alignment BreakAlignment@15
+  elements [BarLine@15 Clef@15 KeySignature@15 BarNumber@15 StaffSpacing@15 BreakAlignment@15 LeftEdge@15 BreakAlignGroup@15#1 BreakAlignGroup@15#2 BreakAlignGroup@15#3 BreakAlignGroup@15#4]
+  measure-length (moment "1")
+  page-turn-permission allow
+  rhythmic-location (16 . (moment "0"))
+  spacing SpacingSpanner@0
+  spacing-wishes [StaffSpacing@15]
+  when (moment "15")
+PaperColumn by Score#1/Paper_column_engraver
+  X System
+  Y System
+  rhythmic-location (16 . (moment "0"))
+  shortest-playing-duration (moment "+inf.0")
+  shortest-starter-duration (moment "+inf.0")
+  spacing SpacingSpanner@0
+  when (moment "15")
+StaffSpacing by Staff#2/Separating_line_group_engraver
+  X NonMusicalPaperColumn@15
+  Y VerticalAxisGroup@0
+  left-items [NonMusicalPaperColumn@15]
+  right-items [PaperColumn@15]
+  staff-symbol StaffSymbol@0

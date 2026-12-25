@@ -44,6 +44,9 @@ const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("short-rests"),
     fixture!("breves"),
     fixture!("bar-lines"),
+    fixture!("key-clefs"),
+    fixture!("key-changes"),
+    fixture!("key-rare"),
 ];
 
 /// Where we differ from LilyPond on purpose (D38), and by how much at most: a clef's number
@@ -54,9 +57,6 @@ const LOOSE: &[(&str, &str, f64)] = &[
     ("clef-changes", "VerticalAxisGroup@0", 0.041),
     ("bar-lines", "BarLine@9", 0.1),
     ("bar-lines", "BarLine@77/4", 0.1),
-    // An empty key signature, until step 2 of Milestone 2.
-    ("bar-lines", "KeySignature@0", 0.13),
-    ("bar-lines", "BreakAlignGroup@0#4", 0.13),
 ];
 
 fn tolerance(fixture: &str, label: &str) -> f64 {
@@ -516,7 +516,12 @@ fn drawn_note_heads_lead_to_their_notes() {
 /// engraver that forgets where its grobs come from fails here.
 #[test]
 fn everything_drawn_leads_to_its_text() {
-    let commands = [("Clef", r"\clef"), ("BarLine", r"\bar"), ("TimeSignature", r"\time")];
+    let commands = [
+        ("Clef", r"\clef"),
+        ("BarLine", r"\bar"),
+        ("TimeSignature", r"\time"),
+        ("KeySignature", r"\key"),
+    ];
     let unwritten = ["StaffSymbol", "LedgerLineSpanner"];
     for &(name, text, ..) in FIXTURES {
         let grobs = laid_out(text, Font::bravura(), |grobs, layout, diagnostics, _, _| {
@@ -529,6 +534,8 @@ fn everything_drawn_leads_to_its_text() {
             if let Some(&(_, command)) = commands.iter().find(|(kind, _)| *kind == grob.name) {
                 assert!(from.is_none_or(|from| from.starts_with(command)), "{place}");
                 found.extend(from.map(|_| command));
+            } else if grob.name == "KeyCancellation" {
+                assert!(from.is_some_and(|from| from.starts_with(r"\key")), "{place}");
             } else if grob.name == "ClefModifier" {
                 assert!(from.is_some_and(|from| from.starts_with(r"\clef")), "{place}");
             } else if unwritten.contains(&grob.name) {
@@ -539,8 +546,11 @@ fn everything_drawn_leads_to_its_text() {
         }
         for (_, command) in commands {
             let drawn = found.iter().filter(|&&found| found == command).count();
-            // `\bar ""` draws nothing.
-            let written = text.matches(command).count() - text.matches(&format!("{command} \"\"")).count();
+            // `\bar ""` draws nothing, and neither does a key with no signs.
+            let empty = [r#"\bar """#, r"\key c \major", r"\key a \minor", r"\key f \lydian"];
+            let empty = empty.iter().filter(|empty| empty.starts_with(command));
+            let undrawn: usize = empty.map(|empty| text.matches(empty).count()).sum();
+            let written = text.matches(command).count() - undrawn;
             assert_eq!(drawn, written, "{name}: {command}");
         }
     }
@@ -554,6 +564,10 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     for text in [
         "{ c'4 d'2. }",
         "{ c'4 cis' ees' c'8 fis' }",
+        r"{ \key d \major cis'4 fis' \key c \major c' fis' }",
+        r"{ \key ees \major ees'4 e' ees' cis' }",
+        r"<< { \key d \major fis'2 g' } { \key f \major bes'2 b' } >>",
+        r"{ \key ceses \minor c''1 \key bisis \lydian b' }",
         r"{ r4 c'4 c'16 c'8 }",
         r#"{ c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }"#,
         r#"{ c'4 \clef "treble_9" c'4 \clef "treble^(8)" c'2 }"#,
@@ -581,6 +595,16 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     { c'4 cis' ees' c'8 fis' }
         cis': accidentals aren't drawn yet
         c'8: flags and beams aren't drawn yet
+    { \key d \major cis'4 fis' \key c \major c' fis' }
+        fis': accidentals aren't drawn yet
+    { \key ees \major ees'4 e' ees' cis' }
+        e': accidentals aren't drawn yet
+    << { \key d \major fis'2 g' } { \key f \major bes'2 b' } >>
+        b': accidentals aren't drawn yet
+        -: staves are drawn overlapping for now
+    { \key ceses \minor c''1 \key bisis \lydian b' }
+        c''1: accidentals aren't drawn yet
+        \key ceses \minor: key signatures are drawn without signs past double sharps and flats
     { r4 c'4 c'16 c'8 }
         c'16: flags and beams aren't drawn yet
     { c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }
@@ -618,6 +642,22 @@ fn gaps_match_lilypond() {
         ("{ c'2. \\clef bass c4 }", (3, 4), 3.2773),
         // So does a time signature, which can go closer still.
         ("{ c'2 \\time 3/4 c'4 }", (1, 2), 2.8764),
+        // After a long note, all of the clef comes before the room for the note ends.
+        ("{ \\time 3/2 f'1*5/4 \\clef bass c4 }", (5, 4), 4.3041),
+        // So does a key signature with few signs, or few naturals.
+        ("{ c'2 \\key g \\major g'2 }", (1, 2), 3.1754),
+        ("{ c'2 \\key bes \\major g'2 }", (1, 2), 2.8764),
+        ("{ \\key g \\major g'2 \\key c \\major g'2 }", (1, 2), 3.6087),
+        ("{ \\key d \\major g'2 \\key c \\major g'2 }", (1, 2), 2.8764),
+        ("{ \\key g \\major g'2 \\key c \\major \\time 2/4 g'2 }", (1, 2), 2.8764),
+        ("{ r2. \\key f \\major r4 }", (3, 4), 4.18),
+        // A key signature at the end of a line keeps some room after it, even an empty one
+        // after naturals.
+        ("{ c'1 \\key g \\major }", (1, 1), 8.8501),
+        ("{ \\key g \\major g'1 \\key f \\major }", (1, 1), 9.8367),
+        ("{ \\key g \\major g'1 \\key c \\major }", (1, 1), 8.4167),
+        ("{ \\key g \\major g'1 \\key f \\major \\time 3/4 }", (1, 1), 12.5915),
+        ("{ c'1 \\key c \\major }", (1, 1), 6.25),
         // Nothing to draw keeps the usual distance from a note.
         ("{ c'4 }", (1, 4), 3.0022),
         ("{ c'4 \\bar \"\" }", (1, 4), 3.0023),

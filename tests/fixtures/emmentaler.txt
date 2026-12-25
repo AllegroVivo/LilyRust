@@ -1,43 +1,53 @@
-attach noteheads.s0 down -1.0000 0.0000
-attach noteheads.s0 up 1.0000 0.0000
-attach noteheads.s1 down -1.0000 -0.4752
-attach noteheads.s1 up 1.0000 0.4752
-attach noteheads.s2 down -1.0000 -0.3415
-attach noteheads.s2 up 1.0000 0.3415
-attach noteheads.sM1 down 0.0000 0.0000
-attach noteheads.sM1 up 0.0000 0.0000
-glyph clefs.15 X [0.0000 1.5706] Y [-0.0208 0.9813]
-glyph clefs.8 X [0.0000 0.7853] Y [-0.0208 0.9757]
-glyph clefs.C_change X [0.0000 2.1960] Y [-1.6000 1.6000]
-glyph clefs.F X [0.0000 2.6833] Y [-2.5000 1.0000]
-glyph clefs.F_change X [0.0000 2.1467] Y [-2.0000 0.8000]
-glyph clefs.G X [0.0000 2.5650] Y [-2.5500 4.8000]
-glyph clefs.G_change X [0.0000 2.0520] Y [-2.0400 3.9669]
-glyph clefs.percussion X [0.6700 2.0000] Y [-1.0000 1.0000]
-glyph clefs.percussion_change X [0.5360 1.6000] Y [-0.8000 0.8000]
-glyph dots.dot X [0.0000 0.4500] Y [-0.2250 0.2250]
-glyph four X [0.0000 1.6047] Y [0.0000 2.0160]
-glyph noteheads.s0 X [0.0000 1.9620] Y [-0.5450 0.5450]
-glyph noteheads.s1 X [0.0000 1.3773] Y [-0.5450 0.5450]
-glyph noteheads.s2 X [0.0000 1.3042] Y [-0.5450 0.5450]
-glyph noteheads.sM1 X [-0.2000 2.1514] Y [-0.7200 0.7200]
-glyph rests.0 X [0.0000 1.5000] Y [-0.6250 0.0000]
-glyph rests.1 X [0.0000 1.5000] Y [0.0000 0.6250]
-glyph rests.10 X [0.0000 1.5000] Y [-5.0500 3.8200]
-glyph rests.2 X [0.0000 0.9500] Y [-1.2500 1.5625]
-glyph rests.3 X [0.0000 1.0000] Y [-1.0500 0.8200]
-glyph rests.4 X [0.0000 1.2000] Y [-2.0500 0.8200]
-glyph rests.5 X [0.0000 1.3000] Y [-2.0500 1.8200]
-glyph rests.6 X [0.0000 1.4000] Y [-3.0500 1.8200]
-glyph rests.7 X [0.0000 1.5000] Y [-3.0500 2.8200]
-glyph rests.8 X [0.0000 1.5000] Y [-4.0500 2.8200]
-glyph rests.9 X [0.0000 1.5000] Y [-4.0500 3.8200]
-glyph rests.M1 X [0.0000 0.6000] Y [0.0000 1.0000]
-glyph six X [0.0000 1.3657] Y [0.0000 2.0001]
-glyph three X [0.0000 1.3316] Y [0.0000 2.0001]
-glyph timesig.C22 X [0.0000 1.7000] Y [-1.0000 1.0000]
-glyph timesig.C44 X [0.0000 1.7000] Y [-1.0000 1.0000]
-glyph two X [0.0000 1.4682] Y [0.0000 2.0001]
+attach noteheads.s0 down -1.0000000 0.0000000
+attach noteheads.s0 up 1.0000000 0.0000000
+attach noteheads.s1 down -1.0000000 -0.4752405
+attach noteheads.s1 up 1.0000000 0.4752405
+attach noteheads.s2 down -1.0000000 -0.3414764
+attach noteheads.s2 up 1.0000000 0.3414764
+attach noteheads.sM1 down 0.0000000 0.0000000
+attach noteheads.sM1 up 0.0000000 0.0000000
+glyph accidentals.doublesharp X [0.0000000 1.0000000] Y [-0.5000000 0.5000000]
+glyph accidentals.flat X [-0.1200100 0.8000040] Y [-0.6300100 1.8299840]
+glyph accidentals.flatflat X [-0.1200100 1.4499960] Y [-0.6300100 1.8299840]
+glyph accidentals.mirroredflat X [-0.1200100 0.8000040] Y [-0.6300100 1.8299840]
+glyph accidentals.mirroredflat.flat X [0.0000000 1.6000060] Y [-0.6300100 1.8299840]
+glyph accidentals.natural X [0.0000000 0.6666660] Y [-1.5000000 1.5000000]
+glyph accidentals.sharp X [0.0000000 1.1000100] Y [-1.5000000 1.5000000]
+glyph accidentals.sharp.slashslash.stem X [0.0000000 0.7000000] Y [-1.3300020 1.3300020]
+glyph accidentals.sharp.slashslash.stemstemstem X [0.0000000 1.6000060] Y [-1.5000000 1.5000000]
+glyph clefs.15 X [0.0000000 1.5705921] Y [-0.0208061 0.9812533]
+glyph clefs.8 X [0.0000000 0.7852961] Y [-0.0208061 0.9757184]
+glyph clefs.C X [0.0000000 2.7200040] Y [-2.0000000 2.0000000]
+glyph clefs.C_change X [0.0000000 2.1960120] Y [-1.6000060 1.6000060]
+glyph clefs.F X [0.0000000 2.6833400] Y [-2.5000000 1.0000000]
+glyph clefs.F_change X [0.0000000 2.1466800] Y [-2.0000100 0.8000040]
+glyph clefs.G X [0.0000000 2.5650180] Y [-2.5500040 4.8000040]
+glyph clefs.G_change X [0.0000000 2.0520240] Y [-2.0400120 3.9668880]
+glyph clefs.percussion X [0.6699980 2.0000000] Y [-1.0000000 1.0000000]
+glyph clefs.percussion_change X [0.5360020 1.6000060] Y [-0.8000040 0.8000040]
+glyph dots.dot X [0.0000000 0.4499960] Y [-0.2250000 0.2250000]
+glyph four X [0.0000000 1.6047354] Y [0.0000000 2.0160222]
+glyph noteheads.s0 X [0.0000000 1.9620020] Y [-0.5450040 0.5450040]
+glyph noteheads.s1 X [0.0000000 1.3773460] Y [-0.5450040 0.5450040]
+glyph noteheads.s2 X [0.0000000 1.3042120] Y [-0.5450040 0.5450040]
+glyph noteheads.sM1 X [-0.2000180 2.1513680] Y [-0.7200000 0.7200000]
+glyph rests.0 X [0.0000000 1.5000000] Y [-0.6250000 0.0000000]
+glyph rests.1 X [0.0000000 1.5000000] Y [0.0000000 0.6250000]
+glyph rests.10 X [0.0000000 1.5000000] Y [-5.0500060 3.8200000]
+glyph rests.2 X [0.0000000 0.9499960] Y [-1.2500000 1.5625000]
+glyph rests.3 X [0.0000000 1.0000000] Y [-1.0500060 0.8200000]
+glyph rests.4 X [0.0000000 1.1999960] Y [-2.0500060 0.8200000]
+glyph rests.5 X [0.0000000 1.3000040] Y [-2.0500060 1.8200000]
+glyph rests.6 X [0.0000000 1.3999940] Y [-3.0500060 1.8200000]
+glyph rests.7 X [0.0000000 1.5000000] Y [-3.0500060 2.8200000]
+glyph rests.8 X [0.0000000 1.5000000] Y [-4.0500060 2.8200000]
+glyph rests.9 X [0.0000000 1.5000000] Y [-4.0500060 3.8200000]
+glyph rests.M1 X [0.0000000 0.6000000] Y [0.0000000 1.0000000]
+glyph six X [0.0000000 1.3657323] Y [0.0000000 2.0000509]
+glyph three X [0.0000000 1.3315890] Y [0.0000000 2.0000509]
+glyph timesig.C22 X [0.0000000 1.6999940] Y [-1.0000000 1.0000000]
+glyph timesig.C44 X [0.0000000 1.6999940] Y [-1.0000000 1.0000000]
+glyph two X [0.0000000 1.4681622] Y [0.0000000 2.0000509]
 setting BarLine hair-thickness 1.9
 setting BarLine kern 3.0
 setting BarLine thick-thickness 6.0

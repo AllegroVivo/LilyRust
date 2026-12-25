@@ -12,10 +12,8 @@ use lily_syntax::{Diagnostics, Severity, Span};
 
 use std::rc::Rc;
 
-use super::{Interval, Typesetter, bar, clef_modifier, staff_symbol};
-use crate::{
-    Axis, GrobId, Grobs, Layout, Moment, Music, Object, Rational, Stencil, Symbol, Value,
-};
+use super::{Interval, Typesetter, bar, clef_modifier, key, staff_symbol};
+use crate::{Axis, GrobId, Grobs, Layout, Moment, Object, Stencil, Symbol, Value};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Engraving {
@@ -48,15 +46,14 @@ pub struct PlacedGrob {
 
 /// What's missing from the drawing of `grob`, if we're unable to draw it entirely yet.
 fn not_drawn(grobs: &Grobs, grob: GrobId) -> Option<&'static str> {
-    let is_altered = |event: &Music| event.pitch().is_some_and(|p| p.alteration() != Rational::ZERO);
     let is_staff = |&id: &GrobId| grobs.def(id).name == "StaffSymbol";
     match grobs.def(grob).name {
-        "NoteHead" if grobs.event(grob).is_some_and(is_altered) => {
-            Some("accidentals aren't drawn yet")
-        },
         "Flag" => Some("flags and beams aren't drawn yet"),
         "ClefModifier" if clef_modifier::glyph(grobs, grob).is_none() => {
             Some("clef modifier numbers other than a plain 8 or 15 aren't drawn yet")
+        },
+        "KeySignature" if !key::is_drawn(grobs, grob) => {
+            Some("key signatures are drawn without signs past double sharps and flats")
         },
         "BarLine" if !bar::is_drawn(grobs, grob) => {
             Some("this kind of bar line isn't available yet")

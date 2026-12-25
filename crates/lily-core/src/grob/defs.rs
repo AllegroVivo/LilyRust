@@ -1,7 +1,7 @@
 use super::{GrobDef, GrobKind, Literal};
 use crate::layout::{
-    self, axis_group, bar, break_align, clef, clef_modifier, dot_column, dots, ledger_line,
-    noteheads, rest, spacing, staff_symbol, stem, timesignature,
+    self, axis_group, bar, break_align, clef, clef_modifier, dot_column, dots, key,
+    ledger_line, noteheads, rest, spacing, staff_symbol, stem, timesignature,
 };
 
 /// The order of break-aligned items.
@@ -214,6 +214,38 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         defaults: &[],
     },
     GrobDef {
+        name: "KeyCancellation",
+        kind: GrobKind::Item,
+        interfaces: &[
+            "item-interface",
+            "grob-interface",
+            "accidental-switch-interface",
+            "break-aligned-interface",
+            "font-interface",
+            "key-cancellation-interface",
+            "key-signature-interface",
+            "pure-from-neighbor-interface",
+            "staff-symbol-referencer-interface",
+        ],
+        defaults: &[
+            ("break-align-symbol", Literal::Symbol("key-cancellation")),
+            ("break-visibility", Literal::Visibility([true, true, false])),
+            ("extra-spacing-width", Literal::Pair(0.0, 1.0)),
+            ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("time-signature", "extra-space", 1.25),
+                ("signum-repetitionis", "extra-space", 0.6),
+                ("staff-bar", "extra-space", 0.6),
+                ("key-signature", "extra-space", 0.5),
+                ("cue-clef", "extra-space", 0.5),
+                ("right-edge", "extra-space", 0.5),
+                ("first-note", "fixed-space", 2.5),
+                ("custos", "extra-space", 1.0),
+            ])),
+            ("stencil", Literal::Procedure(&key::PRINT)),
+        ],
+    },
+    GrobDef {
         name: "KeySignature",
         kind: GrobKind::Item,
         interfaces: &[
@@ -229,7 +261,18 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         defaults: &[
             ("break-align-symbol", Literal::Symbol("key-signature")),
             ("break-visibility", Literal::Visibility([false, false, true])),
+            ("extra-spacing-width", Literal::Pair(0.0, 1.0)),
             ("non-musical", Literal::Bool(true)),
+            ("space-alist", Literal::SpaceAlist(&[
+                ("ambitus", "extra-space", 1.15),
+                ("time-signature", "extra-space", 1.15),
+                ("signum-repetitionis", "extra-space", 1.1),
+                ("staff-bar", "extra-space", 1.1),
+                ("cue-clef", "extra-space", 0.5),
+                ("right-edge", "extra-space", 0.5),
+                ("first-note", "fixed-space", 2.5),
+            ])),
+            ("stencil", Literal::Procedure(&key::PRINT)),
         ],
     },
     GrobDef {

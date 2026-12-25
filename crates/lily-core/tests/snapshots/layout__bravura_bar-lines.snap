@@ -85,7 +85,7 @@ BarLine@9 at 91.2904 0.0000 X [91.2904 91.4504] Y [-2.0000 2.0000] from 4:43
 BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
 BreakAlignGroup@0#2 at 7.6760 0.0000 X [7.6760 9.2960] Y empty from 3:20
 BreakAlignGroup@0#3 at 0.8000 0.0000 X [0.8000 2.3280] Y empty from 3:3
-BreakAlignGroup@0#4 at 0.0000 0.0000 X empty Y empty
+BreakAlignGroup@0#4 at 0.8000 0.0000 X empty Y empty
 BreakAlignGroup@0#5 at 4.9800 0.0000 X [5.0000 6.6760] Y empty
 BreakAlignGroup@1#2 at 16.3820 0.0000 X [16.3820 17.1020] Y empty from 3:35
 BreakAlignGroup@10#2 at 99.1364 0.0000 X [99.1364 99.6364] Y empty from 4:55
@@ -139,7 +139,7 @@ BreakAlignment@77/4 at 191.1885 0.0000 X [191.1885 191.3485] Y empty
 BreakAlignment@8 at 83.2044 0.0000 X [83.2044 83.6044] Y empty
 BreakAlignment@9 at 91.2904 0.0000 X [91.2904 91.4504] Y empty
 Clef@0 at 0.8000 0.0000 X [0.8000 2.3280] Y [-1.0000 1.0000] from 3:3
-KeySignature@0 at 0.0000 0.0000 X empty Y empty
+KeySignature@0 at 0.8000 0.0000 X empty Y empty
 LedgerLineSpanner@0 at 0.0000 0.0000 X empty Y empty
 LeftEdge@0 at 0.0000 0.0000 X [0.0000 0.0000] Y [0.0000 0.0000]
 NonMusicalPaperColumn@0 at 0.0000 0.0000 X [0.0000 9.2960] Y empty

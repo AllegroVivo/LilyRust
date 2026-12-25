@@ -1,0 +1,492 @@
+---
+source: crates/lily-core/tests/layout.rs
+expression: engraving
+---
+system X [0.0000 315.0270] Y [-3.6320 3.9000]
+staff lines [-2.0, -1.0, 0.0, 1.0, 2.0]
+column NonMusicalPaperColumn@0 when 0 x 0.0000
+column PaperColumn@0 when 0 x 10.1220
+column NonMusicalPaperColumn@1/2 when 1/2 x 12.8010
+column PaperColumn@1/2 when 1/2 x 17.2930
+column NonMusicalPaperColumn@1 when 1 x 21.1688
+column PaperColumn@1 when 1 x 27.8168
+column NonMusicalPaperColumn@5/4 when 5/4 x 29.8958
+column PaperColumn@5/4 when 5/4 x 36.3798
+column NonMusicalPaperColumn@3/2 when 3/2 x 38.4588
+column PaperColumn@3/2 when 3/2 x 45.9388
+column NonMusicalPaperColumn@2 when 2 x 49.8860
+column PaperColumn@2 when 2 x 60.5220
+column NonMusicalPaperColumn@3 when 3 x 66.3081
+column PaperColumn@3 when 3 x 79.4901
+column NonMusicalPaperColumn@15/4 when 15/4 x 84.0321
+column PaperColumn@15/4 when 15/4 x 95.6821
+column NonMusicalPaperColumn@4 when 4 x 97.6611
+column PaperColumn@4 when 4 x 101.9691
+column NonMusicalPaperColumn@19/4 when 19/4 x 106.6971
+column PaperColumn@19/4 when 19/4 x 114.0691
+column NonMusicalPaperColumn@23/4 when 23/4 x 119.8551
+column PaperColumn@23/4 when 23/4 x 127.2271
+column NonMusicalPaperColumn@27/4 when 27/4 x 133.0132
+column PaperColumn@27/4 when 27/4 x 142.6092
+column NonMusicalPaperColumn@29/4 when 29/4 x 146.5564
+column PaperColumn@29/4 when 29/4 x 156.1584
+column NonMusicalPaperColumn@31/4 when 31/4 x 158.8374
+column PaperColumn@31/4 when 31/4 x 164.6254
+column NonMusicalPaperColumn@33/4 when 33/4 x 166.3054
+column PaperColumn@33/4 when 33/4 x 170.1106
+column PaperColumn@17/2 when 17/2 x 172.9887
+column NonMusicalPaperColumn@35/4 when 35/4 x 175.1177
+column PaperColumn@35/4 when 35/4 x 178.1417
+column PaperColumn@9 when 9 x 181.0198
+column NonMusicalPaperColumn@37/4 when 37/4 x 182.6998
+column PaperColumn@37/4 when 37/4 x 189.7898
+column PaperColumn@19/2 when 19/2 x 192.6678
+column NonMusicalPaperColumn@39/4 when 39/4 x 195.7481
+column PaperColumn@39/4 when 39/4 x 206.2541
+column NonMusicalPaperColumn@10 when 10 x 208.3832
+column PaperColumn@10 when 10 x 218.9632
+column NonMusicalPaperColumn@41/4 when 41/4 x 221.0422
+column PaperColumn@41/4 when 41/4 x 227.8022
+column NonMusicalPaperColumn@43/4 when 43/4 x 231.6422
+column PaperColumn@43/4 when 43/4 x 242.2862
+column NonMusicalPaperColumn@47/4 when 47/4 x 248.0723
+column PaperColumn@47/4 when 47/4 x 257.3963
+column NonMusicalPaperColumn@49/4 when 49/4 x 261.3435
+column PaperColumn@49/4 when 49/4 x 267.1355
+column NonMusicalPaperColumn@51/4 when 51/4 x 270.5135
+column PaperColumn@51/4 when 51/4 x 271.2135
+column NonMusicalPaperColumn@55/4 when 55/4 x 274.5395
+column PaperColumn@55/4 when 55/4 x 283.1155
+column NonMusicalPaperColumn@57/4 when 57/4 x 285.7946
+column PaperColumn@57/4 when 57/4 x 290.3706
+column NonMusicalPaperColumn@59/4 when 59/4 x 294.4486
+column PaperColumn@59/4 when 59/4 x 300.1166
+column NonMusicalPaperColumn@61/4 when 61/4 x 303.5227
+column PaperColumn@61/4 when 61/4 x 306.6947
+column NonMusicalPaperColumn@63/4 when 63/4 x 315.5270
+BarLine@1 at 21.1688 0.0000 X [21.1688 21.3288] Y [-2.0000 2.0000]
+BarLine@15/4 at 84.0321 0.0000 X [84.0321 84.1921] Y [-2.0000 2.0000]
+BarLine@19/4 at 106.6971 0.0000 X [106.6971 106.8571] Y [-2.0000 2.0000]
+BarLine@2 at 49.8860 0.0000 X [49.8860 50.0460] Y [-2.0000 2.0000]
+BarLine@23/4 at 119.8551 0.0000 X [119.8551 120.0151] Y [-2.0000 2.0000]
+BarLine@27/4 at 133.0132 0.0000 X [133.0132 133.1732] Y [-2.0000 2.0000]
+BarLine@29/4 at 146.5564 0.0000 X [146.5564 146.7164] Y [-2.0000 2.0000]
+BarLine@3 at 66.3081 0.0000 X [66.3081 66.4681] Y [-2.0000 2.0000]
+BarLine@33/4 at 168.9174 0.0000 X [168.9174 169.0774] Y [-2.0000 2.0000]
+BarLine@37/4 at 185.1598 0.0000 X [185.1598 185.3198] Y [-2.0000 2.0000]
+BarLine@39/4 at 195.7481 0.0000 X [195.7481 195.9081] Y [-2.0000 2.0000]
+BarLine@43/4 at 231.6422 0.0000 X [231.6422 232.3622] Y [-2.0000 2.0000] from 6:98
+BarLine@47/4 at 248.0723 0.0000 X [248.0723 248.2323] Y [-2.0000 2.0000]
+BarLine@49/4 at 261.3435 0.0000 X [261.3435 262.9635] Y [-2.0000 2.0000] from 6:132
+BarLine@51/4 at 270.5135 0.0000 X [270.5135 270.5135] Y [-2.0000 2.0000] from 7:3
+BarLine@55/4 at 277.5595 0.0000 X [276.9995 278.6195] Y [-2.0000 2.0000] from 7:58
+BarLine@59/4 at 294.4486 0.0000 X [294.4486 294.4486] Y [-2.0000 2.0000] from 7:92
+BarLine@63/4 at 310.9750 0.0000 X [310.9750 312.0350] Y [-2.0000 2.0000] from 7:136
+BreakAlignGroup@0#1 at 0.0000 0.0000 X [0.0000 0.0000] Y empty
+BreakAlignGroup@0#2 at 0.8000 0.0000 X [0.8000 3.4840] Y empty
+BreakAlignGroup@0#3 at 4.3000 0.0000 X [4.3000 5.2960] Y empty from 3:3
+BreakAlignGroup@0#4 at 6.4260 0.0000 X [6.4460 8.1220] Y empty
+BreakAlignGroup@1#2 at 21.1688 0.0000 X [21.1688 21.3288] Y empty
+BreakAlignGroup@1#4 at 22.3288 0.0000 X [22.3288 25.3168] Y empty from 3:41
+BreakAlignGroup@1/2#2 at 12.8010 0.0000 X [12.8010 14.7930] Y empty from 3:21
+BreakAlignGroup@10#2 at 208.4432 0.0000 X [208.3832 210.2952] Y empty from 6:34
+BreakAlignGroup@10#3 at 211.9432 0.0000 X [211.9432 216.4632] Y empty from 6:45
+BreakAlignGroup@15/4#2 at 84.0321 0.0000 X [84.0321 84.1921] Y empty
+BreakAlignGroup@15/4#4 at 89.9521 0.0000 X [89.9521 90.8561] Y empty from 4:37
+BreakAlignGroup@15/4#5 at 85.1921 0.0000 X [85.1921 89.4521] Y empty from 4:37
+BreakAlignGroup@15/4#6 at 91.9861 0.0000 X [92.0061 93.6821] Y empty from 4:51
+BreakAlignGroup@19/4#2 at 106.6971 0.0000 X [106.6971 106.8571] Y empty
+BreakAlignGroup@19/4#4 at 107.8571 0.0000 X [107.8571 110.5691] Y empty from 4:86
+BreakAlignGroup@2#2 at 49.8860 0.0000 X [49.8860 50.0460] Y empty
+BreakAlignGroup@2#4 at 51.0460 0.0000 X [51.0460 57.0220] Y empty from 3:96
+BreakAlignGroup@23/4#2 at 119.8551 0.0000 X [119.8551 120.0151] Y empty
+BreakAlignGroup@23/4#4 at 121.0151 0.0000 X [121.0151 123.7271] Y empty from 4:109
+BreakAlignGroup@27/4#2 at 133.0132 0.0000 X [133.0132 133.1732] Y empty
+BreakAlignGroup@27/4#4 at 134.1732 0.0000 X empty Y empty from 4:131
+BreakAlignGroup@27/4#5 at 134.1732 0.0000 X [134.1732 136.6392] Y empty from 4:131
+BreakAlignGroup@27/4#6 at 137.8892 0.0000 X [137.8892 139.6092] Y empty from 4:145
+BreakAlignGroup@29/4#2 at 146.5564 0.0000 X [146.5564 146.7164] Y empty
+BreakAlignGroup@29/4#4 at 147.7164 0.0000 X [147.7164 151.3324] Y empty from 5:3
+BreakAlignGroup@29/4#5 at 152.4624 0.0000 X [152.4824 154.1584] Y empty from 5:18
+BreakAlignGroup@3#2 at 66.3081 0.0000 X [66.3081 66.4681] Y empty
+BreakAlignGroup@3#4 at 68.6401 0.0000 X [68.6401 73.6201] Y empty from 4:3
+BreakAlignGroup@3#5 at 67.4681 0.0000 X [67.4681 68.1401] Y empty from 4:3
+BreakAlignGroup@3#6 at 74.7701 0.0000 X [74.7701 76.4901] Y empty from 4:17
+BreakAlignGroup@3/2#2 at 38.4588 0.0000 X [38.4588 43.4388] Y empty from 3:76
+BreakAlignGroup@31/4#2 at 162.6254 0.0000 X empty Y empty from 5:34
+BreakAlignGroup@31/4#3 at 158.8374 0.0000 X [158.8374 162.1254] Y empty from 5:34
+BreakAlignGroup@33/4#2 at 168.9174 0.0000 X [168.9174 169.0774] Y empty
+BreakAlignGroup@33/4#3 at 166.3654 0.0000 X [166.3054 168.2174] Y empty from 5:53
+BreakAlignGroup@33/4#4 at 169.0774 0.0000 X empty Y empty from 5:64
+BreakAlignGroup@35/4#2 at 175.1177 0.0000 X [175.1177 177.1417] Y empty from 5:83
+BreakAlignGroup@35/4#3 at 177.6417 0.0000 X empty Y empty from 5:94
+BreakAlignGroup@37/4#2 at 185.1598 0.0000 X [185.1598 185.3198] Y empty
+BreakAlignGroup@37/4#3 at 182.6998 0.0000 X [182.6998 184.4598] Y empty from 5:116
+BreakAlignGroup@37/4#4 at 185.1598 0.0000 X empty Y empty from 5:129
+BreakAlignGroup@37/4#5 at 186.0698 0.0000 X [186.0698 187.7898] Y empty from 5:143
+BreakAlignGroup@39/4#2 at 195.7481 0.0000 X [195.7481 195.9081] Y empty
+BreakAlignGroup@39/4#4 at 196.9081 0.0000 X [196.9081 201.4281] Y empty from 6:3
+BreakAlignGroup@39/4#5 at 202.5581 0.0000 X [202.5781 204.2541] Y empty from 6:19
+BreakAlignGroup@4#2 at 97.6611 0.0000 X [97.6611 99.4691] Y empty from 4:64
+BreakAlignGroup@41/4#2 at 225.8022 0.0000 X empty Y empty from 6:63
+BreakAlignGroup@41/4#3 at 221.0422 0.0000 X [221.0422 225.3022] Y empty from 6:63
+BreakAlignGroup@43/4#2 at 231.6422 0.0000 X [231.6422 232.3622] Y empty from 6:98
+BreakAlignGroup@43/4#4 at 233.3622 0.0000 X [233.3622 238.7862] Y empty from 6:82
+BreakAlignGroup@47/4#2 at 248.0723 0.0000 X [248.0723 248.2323] Y empty
+BreakAlignGroup@47/4#4 at 253.9923 0.0000 X [253.9923 254.8963] Y empty from 6:115
+BreakAlignGroup@47/4#5 at 249.2323 0.0000 X [249.2323 253.4923] Y empty from 6:115
+BreakAlignGroup@49/4#2 at 261.3435 0.0000 X [261.3435 262.9635] Y empty from 6:132
+BreakAlignGroup@49/4#4 at 265.1355 0.0000 X empty Y empty from 6:143
+BreakAlignGroup@49/4#5 at 263.9635 0.0000 X [263.9635 264.6355] Y empty from 6:143
+BreakAlignGroup@5/4#2 at 29.8958 0.0000 X [29.8958 33.8798] Y empty from 3:59
+BreakAlignGroup@51/4#2 at 270.5135 0.0000 X [270.5135 270.5135] Y empty from 7:3
+BreakAlignGroup@51/4#4 at 270.5135 0.0000 X empty Y empty from 7:11
+BreakAlignGroup@55/4#2 at 277.5595 0.0000 X [276.9995 278.6195] Y empty from 7:58
+BreakAlignGroup@55/4#3 at 274.5395 0.0000 X [274.5395 276.2995] Y empty from 7:31
+BreakAlignGroup@55/4#4 at 279.6195 0.0000 X [279.6195 280.6155] Y empty from 7:44
+BreakAlignGroup@57/4#2 at 286.9666 0.0000 X [286.9666 287.8706] Y empty from 7:73
+BreakAlignGroup@57/4#3 at 285.7946 0.0000 X [285.7946 286.4666] Y empty from 7:73
+BreakAlignGroup@59/4#2 at 294.4486 0.0000 X [294.4486 294.4486] Y empty from 7:92
+BreakAlignGroup@59/4#4 at 296.6206 0.0000 X [296.6206 297.6166] Y empty from 7:100
+BreakAlignGroup@59/4#5 at 295.4486 0.0000 X [295.4486 296.1206] Y empty from 7:100
+BreakAlignGroup@61/4#2 at 304.6947 0.0000 X empty Y empty from 7:118
+BreakAlignGroup@61/4#3 at 303.5227 0.0000 X [303.5227 304.1947] Y empty from 7:118
+BreakAlignGroup@63/4#2 at 310.9750 0.0000 X [310.9750 312.0350] Y empty from 7:136
+BreakAlignGroup@63/4#4 at 313.0350 0.0000 X [313.0350 315.0270] Y empty from 7:146
+BreakAlignment@0 at 0.0000 0.0000 X [0.0000 8.1220] Y empty
+BreakAlignment@1 at 21.1688 0.0000 X [21.1688 25.3168] Y empty
+BreakAlignment@1/2 at 12.8010 0.0000 X [12.8010 14.7930] Y empty
+BreakAlignment@10 at 208.3832 0.0000 X [208.3832 216.4632] Y empty
+BreakAlignment@15/4 at 84.0321 0.0000 X [84.0321 93.6821] Y empty
+BreakAlignment@19/4 at 106.6971 0.0000 X [106.6971 110.5691] Y empty
+BreakAlignment@2 at 49.8860 0.0000 X [49.8860 57.0220] Y empty
+BreakAlignment@23/4 at 119.8551 0.0000 X [119.8551 123.7271] Y empty
+BreakAlignment@27/4 at 133.0132 0.0000 X [133.0132 139.6092] Y empty
+BreakAlignment@29/4 at 146.5564 0.0000 X [146.5564 154.1584] Y empty
+BreakAlignment@3 at 66.3081 0.0000 X [66.3081 76.4901] Y empty
+BreakAlignment@3/2 at 38.4588 0.0000 X [38.4588 43.4388] Y empty
+BreakAlignment@31/4 at 158.8374 0.0000 X [158.8374 162.1254] Y empty
+BreakAlignment@33/4 at 166.3054 0.0000 X [166.3054 169.0774] Y empty
+BreakAlignment@35/4 at 175.1177 0.0000 X [175.1177 177.1417] Y empty
+BreakAlignment@37/4 at 182.6998 0.0000 X [182.6998 187.7898] Y empty
+BreakAlignment@39/4 at 195.7481 0.0000 X [195.7481 204.2541] Y empty
+BreakAlignment@4 at 97.6611 0.0000 X [97.6611 99.4691] Y empty
+BreakAlignment@41/4 at 221.0422 0.0000 X [221.0422 225.3022] Y empty
+BreakAlignment@43/4 at 231.6422 0.0000 X [231.6422 238.7862] Y empty
+BreakAlignment@47/4 at 248.0723 0.0000 X [248.0723 254.8963] Y empty
+BreakAlignment@49/4 at 261.3435 0.0000 X [261.3435 264.6355] Y empty
+BreakAlignment@5/4 at 29.8958 0.0000 X [29.8958 33.8798] Y empty
+BreakAlignment@51/4 at 270.5135 0.0000 X [270.5135 270.5135] Y empty
+BreakAlignment@55/4 at 274.5395 0.0000 X [274.5395 280.6155] Y empty
+BreakAlignment@57/4 at 285.7946 0.0000 X [285.7946 287.8706] Y empty
+BreakAlignment@59/4 at 294.4486 0.0000 X [294.4486 297.6166] Y empty
+BreakAlignment@61/4 at 303.5227 0.0000 X [303.5227 304.1947] Y empty
+BreakAlignment@63/4 at 315.5270 0.0000 X [310.9750 315.0270] Y empty
+Clef@0 at 0.8000 -1.0000 X [0.8000 3.4840] Y [-3.6320 3.3920]
+Clef@10 at 208.4432 1.0000 X [208.3832 210.2952] Y [-0.6560 1.6800] from 6:34
+Clef@33/4 at 166.3654 1.0000 X [166.3054 168.2174] Y [-0.6560 1.6800] from 5:53
+Clef@35/4 at 175.1177 0.0000 X [175.1177 177.1417] Y [-1.3280 1.3280] from 5:83
+Clef@37/4 at 182.6998 -1.0000 X [182.6998 184.4598] Y [-2.8200 1.8280] from 5:116
+Clef@55/4 at 274.5395 -1.0000 X [274.5395 276.2995] Y [-2.8200 1.8280] from 7:31
+DotColumn@3 at 81.0701 0.0000 X [81.0701 81.4701] Y empty
+DotColumn@4 at 103.4971 0.0000 X [103.4971 103.8971] Y empty
+Dots@3 at 81.0701 2.5000 X [81.0701 81.4701] Y [2.3000 2.7000] from 4:27
+Dots@4 at 103.4971 0.5000 X [103.4971 103.8971] Y [0.3000 0.7000] from 4:80
+KeyCancellation@15/4 at 85.1921 0.0000 X [85.1921 89.4521] Y [-1.8400 3.8640] from 4:37
+KeyCancellation@27/4 at 134.1732 0.0000 X [134.1732 136.6392] Y [-1.8400 2.8640] from 4:131
+KeyCancellation@3 at 67.4681 0.0000 X [67.4681 68.1401] Y [0.1600 2.8640] from 4:3
+KeyCancellation@31/4 at 158.8374 0.0000 X [158.8374 162.1254] Y [-1.8400 2.8640] from 5:34
+KeyCancellation@41/4 at 221.0422 0.0000 X [221.0422 225.3022] Y [-3.3400 1.8640] from 6:63
+KeyCancellation@47/4 at 249.2323 0.0000 X [249.2323 253.4923] Y [-3.3400 1.8640] from 6:115
+KeyCancellation@49/4 at 263.9635 0.0000 X [263.9635 264.6355] Y [-2.3400 0.3640] from 6:143
+KeyCancellation@57/4 at 285.7946 0.0000 X [285.7946 286.4666] Y [0.6600 3.3640] from 7:73
+KeyCancellation@59/4 at 295.4486 0.0000 X [295.4486 296.1206] Y [-1.3400 1.3640] from 7:100
+KeyCancellation@61/4 at 303.5227 0.0000 X [303.5227 304.1947] Y [0.6600 3.3640] from 7:118
+KeySignature@0 at 4.3000 0.0000 X [4.3000 5.2960] Y [0.6080 3.4000] from 3:3
+KeySignature@1 at 22.3288 0.0000 X [22.3288 25.3168] Y [-0.8920 3.9000] from 3:41
+KeySignature@1/2 at 12.8010 0.0000 X [12.8010 14.7930] Y [-0.8920 3.4000] from 3:21
+KeySignature@10 at 211.9432 0.0000 X [211.9432 216.4632] Y [-2.7000 2.2560] from 6:45
+KeySignature@15/4 at 89.9521 0.0000 X [89.9521 90.8561] Y [-0.7000 1.7560] from 4:37
+KeySignature@19/4 at 107.8571 0.0000 X [107.8571 110.5691] Y [-1.2000 3.2560] from 4:86
+KeySignature@2 at 51.0460 0.0000 X [51.0460 57.0220] Y [-1.8920 3.9000] from 3:96
+KeySignature@23/4 at 121.0151 0.0000 X [121.0151 123.7271] Y [-1.2000 3.2560] from 4:109
+KeySignature@27/4 at 134.1732 0.0000 X empty Y empty from 4:131
+KeySignature@29/4 at 147.7164 0.0000 X [147.7164 151.3324] Y [-1.2000 3.2560] from 5:3
+KeySignature@3 at 68.6401 0.0000 X [68.6401 73.6201] Y [-1.8920 3.9000] from 4:3
+KeySignature@3/2 at 38.4588 0.0000 X [38.4588 43.4388] Y [-1.8920 3.9000] from 3:76
+KeySignature@31/4 at 162.6254 0.0000 X empty Y empty from 5:34
+KeySignature@33/4 at 169.0774 0.0000 X empty Y empty from 5:64
+KeySignature@35/4 at 177.6417 0.0000 X empty Y empty from 5:94
+KeySignature@37/4 at 185.1598 0.0000 X empty Y empty from 5:129
+KeySignature@39/4 at 196.9081 0.0000 X [196.9081 201.4281] Y [-1.7000 3.2560] from 6:3
+KeySignature@4 at 97.6611 0.0000 X [97.6611 99.4691] Y [-0.7000 3.2560] from 4:64
+KeySignature@41/4 at 225.8022 0.0000 X empty Y empty from 6:63
+KeySignature@43/4 at 233.3622 0.0000 X [233.3622 238.7862] Y [-2.7000 2.2560] from 6:82
+KeySignature@47/4 at 253.9923 0.0000 X [253.9923 254.8963] Y [-1.7000 0.7560] from 6:115
+KeySignature@49/4 at 265.1355 0.0000 X empty Y empty from 6:143
+KeySignature@5/4 at 29.8958 0.0000 X [29.8958 33.8798] Y [-0.8920 3.9000] from 3:59
+KeySignature@51/4 at 270.5135 0.0000 X empty Y empty from 7:11
+KeySignature@55/4 at 279.6195 0.0000 X [279.6195 280.6155] Y [0.6080 3.4000] from 7:44
+KeySignature@57/4 at 286.9666 0.0000 X [286.9666 287.8706] Y [-0.7000 1.7560] from 7:73
+KeySignature@59/4 at 296.6206 0.0000 X [296.6206 297.6166] Y [0.6080 3.4000] from 7:100
+KeySignature@61/4 at 304.6947 0.0000 X empty Y empty from 7:118
+KeySignature@63/4 at 313.0350 0.0000 X [313.0350 315.0270] Y [-0.8920 3.4000] from 7:146
+LedgerLineSpanner@0 at 0.0000 0.0000 X empty Y empty
+LeftEdge@0 at 0.0000 0.0000 X [0.0000 0.0000] Y [0.0000 0.0000]
+NonMusicalPaperColumn@0 at 0.0000 0.0000 X [0.0000 8.1220] Y empty
+NonMusicalPaperColumn@1 at 21.1688 0.0000 X [21.1688 25.3168] Y empty
+NonMusicalPaperColumn@1/2 at 12.8010 0.0000 X [12.8010 14.7930] Y empty
+NonMusicalPaperColumn@10 at 208.3832 0.0000 X [208.3832 216.4632] Y empty
+NonMusicalPaperColumn@15/4 at 84.0321 0.0000 X [84.0321 93.6821] Y empty
+NonMusicalPaperColumn@19/4 at 106.6971 0.0000 X [106.6971 110.5691] Y empty
+NonMusicalPaperColumn@2 at 49.8860 0.0000 X [49.8860 57.0220] Y empty
+NonMusicalPaperColumn@23/4 at 119.8551 0.0000 X [119.8551 123.7271] Y empty
+NonMusicalPaperColumn@27/4 at 133.0132 0.0000 X [133.0132 139.6092] Y empty
+NonMusicalPaperColumn@29/4 at 146.5564 0.0000 X [146.5564 154.1584] Y empty
+NonMusicalPaperColumn@3 at 66.3081 0.0000 X [66.3081 76.4901] Y empty
+NonMusicalPaperColumn@3/2 at 38.4588 0.0000 X [38.4588 43.4388] Y empty
+NonMusicalPaperColumn@31/4 at 158.8374 0.0000 X [158.8374 162.1254] Y empty
+NonMusicalPaperColumn@33/4 at 166.3054 0.0000 X [166.3054 169.0774] Y empty
+NonMusicalPaperColumn@35/4 at 175.1177 0.0000 X [175.1177 177.1417] Y empty
+NonMusicalPaperColumn@37/4 at 182.6998 0.0000 X [182.6998 187.7898] Y empty
+NonMusicalPaperColumn@39/4 at 195.7481 0.0000 X [195.7481 204.2541] Y empty
+NonMusicalPaperColumn@4 at 97.6611 0.0000 X [97.6611 99.4691] Y empty
+NonMusicalPaperColumn@41/4 at 221.0422 0.0000 X [221.0422 225.3022] Y empty
+NonMusicalPaperColumn@43/4 at 231.6422 0.0000 X [231.6422 238.7862] Y empty
+NonMusicalPaperColumn@47/4 at 248.0723 0.0000 X [248.0723 254.8963] Y empty
+NonMusicalPaperColumn@49/4 at 261.3435 0.0000 X [261.3435 264.6355] Y empty
+NonMusicalPaperColumn@5/4 at 29.8958 0.0000 X [29.8958 33.8798] Y empty
+NonMusicalPaperColumn@51/4 at 270.5135 0.0000 X [270.5135 270.5135] Y empty
+NonMusicalPaperColumn@55/4 at 274.5395 0.0000 X [274.5395 280.6155] Y empty
+NonMusicalPaperColumn@57/4 at 285.7946 0.0000 X [285.7946 287.8706] Y empty
+NonMusicalPaperColumn@59/4 at 294.4486 0.0000 X [294.4486 297.6166] Y empty
+NonMusicalPaperColumn@61/4 at 303.5227 0.0000 X [303.5227 304.1947] Y empty
+NonMusicalPaperColumn@63/4 at 315.5270 0.0000 X [310.9750 315.0270] Y empty
+NoteColumn@0 at 10.1220 0.0000 X [10.1220 11.3020] Y [-1.5000 2.5000] from 3:17
+NoteColumn@1 at 27.8168 0.0000 X [27.8168 28.9968] Y [-1.0000 3.0000] from 3:55
+NoteColumn@1/2 at 17.2930 0.0000 X [17.2930 18.4730] Y [-2.5000 1.5000] from 3:35
+NoteColumn@10 at 218.9632 0.0000 X [218.9632 220.1432] Y [-2.5000 1.5000] from 6:61
+NoteColumn@15/4 at 95.6821 0.0000 X [95.6861 96.7621] Y [-1.5000 1.4920] from 4:61
+NoteColumn@17/2 at 172.9887 0.0000 X [172.9887 174.1687] Y [-3.0000 1.0000] from 5:81
+NoteColumn@19/2 at 192.6678 0.0000 X [192.6678 193.8478] Y [-1.5000 2.5000] from 5:157
+NoteColumn@19/4 at 114.0691 0.0000 X [114.0691 115.7571] Y [-0.5000 0.5000] from 4:101
+NoteColumn@2 at 60.5220 0.0000 X [60.5220 62.2100] Y [1.5000 2.5000] from 3:112
+NoteColumn@23/4 at 127.2271 0.0000 X [127.2271 128.9151] Y [-0.5000 0.5000] from 4:124
+NoteColumn@27/4 at 142.6092 0.0000 X [142.6092 143.7892] Y [-3.3333 0.5000] from 4:155
+NoteColumn@29/4 at 156.1584 0.0000 X [156.1584 157.3384] Y [-3.3333 0.5000] from 5:28
+NoteColumn@3 at 79.4901 0.0000 X [79.4901 80.6701] Y [-1.5000 2.5000] from 4:27
+NoteColumn@3/2 at 45.9388 0.0000 X [45.9388 47.1188] Y [-3.3333 0.5000] from 3:90
+NoteColumn@31/4 at 164.6254 0.0000 X [164.6254 165.8054] Y [-3.3333 0.5000] from 5:48
+NoteColumn@33/4 at 170.1106 0.0000 X [170.1106 171.2906] Y [-3.0000 1.0000] from 5:78
+NoteColumn@35/4 at 178.1417 0.0000 X [178.1417 179.3217] Y [-2.5000 1.5000] from 5:108
+NoteColumn@37/4 at 189.7898 0.0000 X [189.7898 190.9698] Y [-1.5000 2.5000] from 5:153
+NoteColumn@39/4 at 206.2541 0.0000 X [206.2541 207.4341] Y [-2.5000 1.5000] from 6:29
+NoteColumn@4 at 101.9691 0.0000 X [101.9691 103.0971] Y [-0.0080 0.5680] from 4:80
+NoteColumn@41/4 at 227.8022 0.0000 X [227.8022 228.9822] Y [-2.0000 2.0000] from 6:77
+NoteColumn@43/4 at 242.2862 0.0000 X [242.2862 243.9742] Y [1.0000 2.0000] from 6:108
+NoteColumn@47/4 at 257.3963 0.0000 X [257.3963 258.5763] Y [-3.3333 0.5000] from 6:129
+NoteColumn@49/4 at 267.1355 0.0000 X [267.1355 268.3155] Y [-2.5000 1.5000] from 6:158
+NoteColumn@5/4 at 36.3798 0.0000 X [36.3798 37.5598] Y [-3.3333 0.5000] from 3:73
+NoteColumn@51/4 at 271.2135 0.0000 X [271.2135 272.9015] Y [2.5000 3.5000] from 7:25
+NoteColumn@55/4 at 283.1155 0.0000 X [283.1155 284.2955] Y [-1.5000 2.5000] from 7:69
+NoteColumn@57/4 at 290.3706 0.0000 X [290.3706 291.5506] Y [-1.5000 2.5000] from 7:87
+NoteColumn@59/4 at 300.1166 0.0000 X [300.1166 301.2966] Y [-1.5000 2.5000] from 7:114
+NoteColumn@61/4 at 306.6947 0.0000 X [306.6947 307.8747] Y [-1.5000 2.5000] from 7:132
+NoteColumn@9 at 181.0198 0.0000 X [181.0198 182.1998] Y [-2.5000 1.5000] from 5:111
+NoteHead@0 at 10.1220 -1.0000 X [10.1220 11.3020] Y [-1.5000 -0.5000] from 3:17
+NoteHead@1 at 27.8168 -0.5000 X [27.8168 28.9968] Y [-1.0000 0.0000] from 3:55
+NoteHead@1/2 at 17.2930 1.0000 X [17.2930 18.4730] Y [0.5000 1.5000] from 3:35
+NoteHead@10 at 218.9632 1.0000 X [218.9632 220.1432] Y [0.5000 1.5000] from 6:61
+NoteHead@17/2 at 172.9887 0.5000 X [172.9887 174.1687] Y [0.0000 1.0000] from 5:81
+NoteHead@19/2 at 192.6678 -1.0000 X [192.6678 193.8478] Y [-1.5000 -0.5000] from 5:157
+NoteHead@19/4 at 114.0691 0.0000 X [114.0691 115.7571] Y [-0.5000 0.5000] from 4:101
+NoteHead@2 at 60.5220 2.0000 X [60.5220 62.2100] Y [1.5000 2.5000] from 3:112
+NoteHead@23/4 at 127.2271 0.0000 X [127.2271 128.9151] Y [-0.5000 0.5000] from 4:124
+NoteHead@27/4 at 142.6092 0.0000 X [142.6092 143.7892] Y [-0.5000 0.5000] from 4:155
+NoteHead@29/4 at 156.1584 0.0000 X [156.1584 157.3384] Y [-0.5000 0.5000] from 5:28
+NoteHead@3 at 79.4901 2.0000 X [79.4901 80.6701] Y [1.5000 2.5000] from 4:27
+NoteHead@3/2 at 45.9388 0.0000 X [45.9388 47.1188] Y [-0.5000 0.5000] from 3:90
+NoteHead@31/4 at 164.6254 0.0000 X [164.6254 165.8054] Y [-0.5000 0.5000] from 5:48
+NoteHead@33/4 at 170.1106 0.5000 X [170.1106 171.2906] Y [0.0000 1.0000] from 5:78
+NoteHead@35/4 at 178.1417 1.0000 X [178.1417 179.3217] Y [0.5000 1.5000] from 5:108
+NoteHead@37/4 at 189.7898 -1.0000 X [189.7898 190.9698] Y [-1.5000 -0.5000] from 5:153
+NoteHead@39/4 at 206.2541 -2.0000 X [206.2541 207.4341] Y [-2.5000 -1.5000] from 6:29
+NoteHead@41/4 at 227.8022 1.5000 X [227.8022 228.9822] Y [1.0000 2.0000] from 6:77
+NoteHead@43/4 at 242.2862 1.5000 X [242.2862 243.9742] Y [1.0000 2.0000] from 6:108
+NoteHead@47/4 at 257.3963 0.0000 X [257.3963 258.5763] Y [-0.5000 0.5000] from 6:129
+NoteHead@49/4 at 267.1355 1.0000 X [267.1355 268.3155] Y [0.5000 1.5000] from 6:158
+NoteHead@5/4 at 36.3798 0.0000 X [36.3798 37.5598] Y [-0.5000 0.5000] from 3:73
+NoteHead@51/4 at 271.2135 3.0000 X [271.2135 272.9015] Y [2.5000 3.5000] from 7:25
+NoteHead@55/4 at 283.1155 -1.0000 X [283.1155 284.2955] Y [-1.5000 -0.5000] from 7:69
+NoteHead@57/4 at 290.3706 -1.0000 X [290.3706 291.5506] Y [-1.5000 -0.5000] from 7:87
+NoteHead@59/4 at 300.1166 -1.0000 X [300.1166 301.2966] Y [-1.5000 -0.5000] from 7:114
+NoteHead@61/4 at 306.6947 -1.0000 X [306.6947 307.8747] Y [-1.5000 -0.5000] from 7:132
+NoteHead@9 at 181.0198 1.0000 X [181.0198 182.1998] Y [0.5000 1.5000] from 5:111
+NoteSpacing@0 at 10.1220 0.0000 X empty Y empty from 3:17
+NoteSpacing@1 at 27.8168 0.0000 X empty Y empty from 3:55
+NoteSpacing@1/2 at 17.2930 0.0000 X empty Y empty from 3:35
+NoteSpacing@10 at 218.9632 0.0000 X empty Y empty from 6:61
+NoteSpacing@15/4 at 95.6821 0.0000 X empty Y empty from 4:61
+NoteSpacing@17/2 at 172.9887 0.0000 X empty Y empty from 5:81
+NoteSpacing@19/2 at 192.6678 0.0000 X empty Y empty from 5:157
+NoteSpacing@19/4 at 114.0691 0.0000 X empty Y empty from 4:101
+NoteSpacing@2 at 60.5220 0.0000 X empty Y empty from 3:112
+NoteSpacing@23/4 at 127.2271 0.0000 X empty Y empty from 4:124
+NoteSpacing@27/4 at 142.6092 0.0000 X empty Y empty from 4:155
+NoteSpacing@29/4 at 156.1584 0.0000 X empty Y empty from 5:28
+NoteSpacing@3 at 79.4901 0.0000 X empty Y empty from 4:27
+NoteSpacing@3/2 at 45.9388 0.0000 X empty Y empty from 3:90
+NoteSpacing@31/4 at 164.6254 0.0000 X empty Y empty from 5:48
+NoteSpacing@33/4 at 170.1106 0.0000 X empty Y empty from 5:78
+NoteSpacing@35/4 at 178.1417 0.0000 X empty Y empty from 5:108
+NoteSpacing@37/4 at 189.7898 0.0000 X empty Y empty from 5:153
+NoteSpacing@39/4 at 206.2541 0.0000 X empty Y empty from 6:29
+NoteSpacing@4 at 101.9691 0.0000 X empty Y empty from 4:80
+NoteSpacing@41/4 at 227.8022 0.0000 X empty Y empty from 6:77
+NoteSpacing@43/4 at 242.2862 0.0000 X empty Y empty from 6:108
+NoteSpacing@47/4 at 257.3963 0.0000 X empty Y empty from 6:129
+NoteSpacing@49/4 at 267.1355 0.0000 X empty Y empty from 6:158
+NoteSpacing@5/4 at 36.3798 0.0000 X empty Y empty from 3:73
+NoteSpacing@51/4 at 271.2135 0.0000 X empty Y empty from 7:25
+NoteSpacing@55/4 at 283.1155 0.0000 X empty Y empty from 7:69
+NoteSpacing@57/4 at 290.3706 0.0000 X empty Y empty from 7:87
+NoteSpacing@59/4 at 300.1166 0.0000 X empty Y empty from 7:114
+NoteSpacing@61/4 at 306.6947 0.0000 X empty Y empty from 7:132
+NoteSpacing@9 at 181.0198 0.0000 X empty Y empty from 5:111
+PaperColumn@0 at 10.1220 0.0000 X [10.1220 11.3020] Y empty
+PaperColumn@1 at 27.8168 0.0000 X [27.8168 28.9968] Y empty
+PaperColumn@1/2 at 17.2930 0.0000 X [17.2930 18.4730] Y empty
+PaperColumn@10 at 218.9632 0.0000 X [218.9632 220.1432] Y empty
+PaperColumn@15/4 at 95.6821 0.0000 X [95.6861 96.7621] Y empty
+PaperColumn@17/2 at 172.9887 0.0000 X [172.9887 174.1687] Y empty
+PaperColumn@19/2 at 192.6678 0.0000 X [192.6678 193.8478] Y empty
+PaperColumn@19/4 at 114.0691 0.0000 X [114.0691 115.7571] Y empty
+PaperColumn@2 at 60.5220 0.0000 X [60.5220 62.2100] Y empty
+PaperColumn@23/4 at 127.2271 0.0000 X [127.2271 128.9151] Y empty
+PaperColumn@27/4 at 142.6092 0.0000 X [142.6092 143.7892] Y empty
+PaperColumn@29/4 at 156.1584 0.0000 X [156.1584 157.3384] Y empty
+PaperColumn@3 at 79.4901 0.0000 X [79.4901 81.4701] Y empty
+PaperColumn@3/2 at 45.9388 0.0000 X [45.9388 47.1188] Y empty
+PaperColumn@31/4 at 164.6254 0.0000 X [164.6254 165.8054] Y empty
+PaperColumn@33/4 at 170.1106 0.0000 X [170.1106 171.2906] Y empty
+PaperColumn@35/4 at 178.1417 0.0000 X [178.1417 179.3217] Y empty
+PaperColumn@37/4 at 189.7898 0.0000 X [189.7898 190.9698] Y empty
+PaperColumn@39/4 at 206.2541 0.0000 X [206.2541 207.4341] Y empty
+PaperColumn@4 at 101.9691 0.0000 X [101.9691 103.8971] Y empty
+PaperColumn@41/4 at 227.8022 0.0000 X [227.8022 228.9822] Y empty
+PaperColumn@43/4 at 242.2862 0.0000 X [242.2862 243.9742] Y empty
+PaperColumn@47/4 at 257.3963 0.0000 X [257.3963 258.5763] Y empty
+PaperColumn@49/4 at 267.1355 0.0000 X [267.1355 268.3155] Y empty
+PaperColumn@5/4 at 36.3798 0.0000 X [36.3798 37.5598] Y empty
+PaperColumn@51/4 at 271.2135 0.0000 X [271.2135 272.9015] Y empty
+PaperColumn@55/4 at 283.1155 0.0000 X [283.1155 284.2955] Y empty
+PaperColumn@57/4 at 290.3706 0.0000 X [290.3706 291.5506] Y empty
+PaperColumn@59/4 at 300.1166 0.0000 X [300.1166 301.2966] Y empty
+PaperColumn@61/4 at 306.6947 0.0000 X [306.6947 307.8747] Y empty
+PaperColumn@9 at 181.0198 0.0000 X [181.0198 182.1998] Y empty
+Rest@15/4 at 95.6821 0.0000 X [95.6861 96.7621] Y [-1.5000 1.4920] from 4:61
+Rest@4 at 101.9691 0.0000 X [101.9691 103.0971] Y [-0.0080 0.5680] from 4:80
+SpacingSpanner@0 at 0.0000 0.0000 X empty Y empty
+StaffSpacing@0 at 0.0000 0.0000 X empty Y empty
+StaffSpacing@1 at 21.1688 0.0000 X empty Y empty
+StaffSpacing@1/2 at 12.8010 0.0000 X empty Y empty
+StaffSpacing@10 at 208.3832 0.0000 X empty Y empty
+StaffSpacing@15/4 at 84.0321 0.0000 X empty Y empty
+StaffSpacing@19/4 at 106.6971 0.0000 X empty Y empty
+StaffSpacing@2 at 49.8860 0.0000 X empty Y empty
+StaffSpacing@23/4 at 119.8551 0.0000 X empty Y empty
+StaffSpacing@27/4 at 133.0132 0.0000 X empty Y empty
+StaffSpacing@29/4 at 146.5564 0.0000 X empty Y empty
+StaffSpacing@3 at 66.3081 0.0000 X empty Y empty
+StaffSpacing@3/2 at 38.4588 0.0000 X empty Y empty
+StaffSpacing@31/4 at 158.8374 0.0000 X empty Y empty
+StaffSpacing@33/4 at 166.3054 0.0000 X empty Y empty
+StaffSpacing@35/4 at 175.1177 0.0000 X empty Y empty
+StaffSpacing@37/4 at 182.6998 0.0000 X empty Y empty
+StaffSpacing@39/4 at 195.7481 0.0000 X empty Y empty
+StaffSpacing@4 at 97.6611 0.0000 X empty Y empty
+StaffSpacing@41/4 at 221.0422 0.0000 X empty Y empty
+StaffSpacing@43/4 at 231.6422 0.0000 X empty Y empty
+StaffSpacing@47/4 at 248.0723 0.0000 X empty Y empty
+StaffSpacing@49/4 at 261.3435 0.0000 X empty Y empty
+StaffSpacing@5/4 at 29.8958 0.0000 X empty Y empty
+StaffSpacing@51/4 at 270.5135 0.0000 X empty Y empty
+StaffSpacing@55/4 at 274.5395 0.0000 X empty Y empty
+StaffSpacing@57/4 at 285.7946 0.0000 X empty Y empty
+StaffSpacing@59/4 at 294.4486 0.0000 X empty Y empty
+StaffSpacing@61/4 at 303.5227 0.0000 X empty Y empty
+StaffSpacing@63/4 at 315.5270 0.0000 X empty Y empty
+StaffSymbol@0 at 0.0000 0.0000 X [0.0650 311.9700] Y [-2.0650 2.0650]
+Stem@0 at 11.2420 0.0000 X [11.1820 11.3020] Y [-0.8320 2.5000] from 3:17
+Stem@1 at 28.9368 0.0000 X [28.8768 28.9968] Y [-0.3320 3.0000] from 3:55
+Stem@1/2 at 17.3530 0.0000 X [17.2930 17.4130] Y [-2.5000 0.8320] from 3:35
+Stem@10 at 219.0232 0.0000 X [218.9632 219.0832] Y [-2.5000 0.8320] from 6:61
+Stem@15/4 at 96.2241 0.0000 X empty Y empty from 4:61
+Stem@17/2 at 173.0487 0.0000 X [172.9887 173.1087] Y [-3.0000 0.3320] from 5:81
+Stem@19/2 at 193.7878 0.0000 X [193.7278 193.8478] Y [-0.8320 2.5000] from 5:157
+Stem@19/4 at 114.9131 0.0000 X empty Y empty from 4:101
+Stem@2 at 61.3660 0.0000 X empty Y empty from 3:112
+Stem@23/4 at 128.0711 0.0000 X empty Y empty from 4:124
+Stem@27/4 at 142.6692 0.0000 X [142.6092 142.7292] Y [-3.3333 -0.1680] from 4:155
+Stem@29/4 at 156.2184 0.0000 X [156.1584 156.2784] Y [-3.3333 -0.1680] from 5:28
+Stem@3 at 79.5501 0.0000 X [79.4901 79.6101] Y [-1.5000 1.8320] from 4:27
+Stem@3/2 at 45.9988 0.0000 X [45.9388 46.0588] Y [-3.3333 -0.1680] from 3:90
+Stem@31/4 at 164.6854 0.0000 X [164.6254 164.7454] Y [-3.3333 -0.1680] from 5:48
+Stem@33/4 at 170.1706 0.0000 X [170.1106 170.2306] Y [-3.0000 0.3320] from 5:78
+Stem@35/4 at 178.2017 0.0000 X [178.1417 178.2617] Y [-2.5000 0.8320] from 5:108
+Stem@37/4 at 190.9098 0.0000 X [190.8498 190.9698] Y [-0.8320 2.5000] from 5:153
+Stem@39/4 at 207.3741 0.0000 X [207.3141 207.4341] Y [-1.8320 1.5000] from 6:29
+Stem@4 at 102.5331 0.0000 X empty Y empty from 4:80
+Stem@41/4 at 227.8622 0.0000 X [227.8022 227.9222] Y [-2.0000 1.3320] from 6:77
+Stem@43/4 at 243.1302 0.0000 X empty Y empty from 6:108
+Stem@47/4 at 257.4563 0.0000 X [257.3963 257.5163] Y [-3.3333 -0.1680] from 6:129
+Stem@49/4 at 267.1955 0.0000 X [267.1355 267.2555] Y [-2.5000 0.8320] from 6:158
+Stem@5/4 at 36.4398 0.0000 X [36.3798 36.4998] Y [-3.3333 -0.1680] from 3:73
+Stem@51/4 at 272.0575 0.0000 X empty Y empty from 7:25
+Stem@55/4 at 284.2355 0.0000 X [284.1755 284.2955] Y [-0.8320 2.5000] from 7:69
+Stem@57/4 at 291.4906 0.0000 X [291.4306 291.5506] Y [-0.8320 2.5000] from 7:87
+Stem@59/4 at 301.2366 0.0000 X [301.1766 301.2966] Y [-0.8320 2.5000] from 7:114
+Stem@61/4 at 307.8147 0.0000 X [307.7547 307.8747] Y [-0.8320 2.5000] from 7:132
+Stem@9 at 181.0798 0.0000 X [181.0198 181.1398] Y [-2.5000 0.8320] from 5:111
+StemStub@0 at 10.1220 0.0000 X empty Y empty from 3:17
+StemStub@1 at 27.8168 0.0000 X empty Y empty from 3:55
+StemStub@1/2 at 17.2930 0.0000 X empty Y empty from 3:35
+StemStub@10 at 218.9632 0.0000 X empty Y empty from 6:61
+StemStub@15/4 at 95.6821 0.0000 X empty Y empty from 4:61
+StemStub@17/2 at 172.9887 0.0000 X empty Y empty from 5:81
+StemStub@19/2 at 192.6678 0.0000 X empty Y empty from 5:157
+StemStub@19/4 at 114.0691 0.0000 X empty Y empty from 4:101
+StemStub@2 at 60.5220 0.0000 X empty Y empty from 3:112
+StemStub@23/4 at 127.2271 0.0000 X empty Y empty from 4:124
+StemStub@27/4 at 142.6092 0.0000 X empty Y empty from 4:155
+StemStub@29/4 at 156.1584 0.0000 X empty Y empty from 5:28
+StemStub@3 at 79.4901 0.0000 X empty Y empty from 4:27
+StemStub@3/2 at 45.9388 0.0000 X empty Y empty from 3:90
+StemStub@31/4 at 164.6254 0.0000 X empty Y empty from 5:48
+StemStub@33/4 at 170.1106 0.0000 X empty Y empty from 5:78
+StemStub@35/4 at 178.1417 0.0000 X empty Y empty from 5:108
+StemStub@37/4 at 189.7898 0.0000 X empty Y empty from 5:153
+StemStub@39/4 at 206.2541 0.0000 X empty Y empty from 6:29
+StemStub@4 at 101.9691 0.0000 X empty Y empty from 4:80
+StemStub@41/4 at 227.8022 0.0000 X empty Y empty from 6:77
+StemStub@43/4 at 242.2862 0.0000 X empty Y empty from 6:108
+StemStub@47/4 at 257.3963 0.0000 X empty Y empty from 6:129
+StemStub@49/4 at 267.1355 0.0000 X empty Y empty from 6:158
+StemStub@5/4 at 36.3798 0.0000 X empty Y empty from 3:73
+StemStub@51/4 at 271.2135 0.0000 X empty Y empty from 7:25
+StemStub@55/4 at 283.1155 0.0000 X empty Y empty from 7:69
+StemStub@57/4 at 290.3706 0.0000 X empty Y empty from 7:87
+StemStub@59/4 at 300.1166 0.0000 X empty Y empty from 7:114
+StemStub@61/4 at 306.6947 0.0000 X empty Y empty from 7:132
+StemStub@9 at 181.0198 0.0000 X empty Y empty from 5:111
+System at 0.0000 0.0000 X empty Y empty
+SystemStartBar@0 at 0.0000 0.0000 X empty Y empty
+TimeSignature@0 at 6.4260 0.0000 X [6.4460 8.1220] Y [-0.9960 1.0040]
+TimeSignature@15/4 at 91.9861 0.0000 X [92.0061 93.6821] Y [-0.9960 1.0040] from 4:51
+TimeSignature@27/4 at 137.8892 0.0000 X [137.8892 139.6092] Y [-2.0040 2.0440] from 4:145
+TimeSignature@29/4 at 152.4624 0.0000 X [152.4824 154.1584] Y [-0.9960 1.0040] from 5:18
+TimeSignature@3 at 74.7701 0.0000 X [74.7701 76.4901] Y [-2.0040 2.0000] from 4:17
+TimeSignature@37/4 at 186.0698 0.0000 X [186.0698 187.7898] Y [-2.0040 2.0440] from 5:143
+TimeSignature@39/4 at 202.5581 0.0000 X [202.5781 204.2541] Y [-0.9960 1.0040] from 6:19
+VerticalAlignment@0 at 0.0000 0.0000 X [0.0000 315.0270] Y empty
+VerticalAxisGroup@0 at 0.0000 0.0000 X [0.0000 315.0270] Y [-3.6320 3.9000]

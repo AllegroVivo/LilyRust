@@ -113,6 +113,7 @@ impl Default for Layout {
             ("measureBarType", Value::String("|".into())),
             ("forbidBreakBetweenBarLines", Value::Bool(true)),
             ("explicitClefVisibility", visibility(true, true, true)),
+            ("explicitKeySignatureVisibility", visibility(true, true, true)),
             ("initialTimeSignatureVisibility", visibility(false, true, true)),
         ] {
             score.set(Symbol::new(key), value);
@@ -196,7 +197,7 @@ impl Default for Layout {
         });
         layout.add_translator(Symbol::new("Staff_collecting_engraver"), || Box::new(StavesFound));
         layout.add_translator(Symbol::new("Clef_engraver"), || Box::new(Clefs::default()));
-        layout.add_translator(Symbol::new("Key_engraver"), || Box::new(KeySignatures));
+        layout.add_translator(Symbol::new("Key_engraver"), || Box::new(KeySignatures::default()));
         layout.add_translator(Symbol::new("Time_signature_engraver"), || {
             Box::new(TimeSignatures::default())
         });

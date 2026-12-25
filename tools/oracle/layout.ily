@@ -42,6 +42,9 @@
 
 #(define (layout-number x) (format #f "~,4f" (if (< (abs x) 0.00005) 0 x)))
 
+% Glyph sizes need more digits than positions, which add many of them up.
+#(define (layout-size x) (format #f "~,7f" (if (< (abs x) 0.00000005) 0 x)))
+
 #(define (layout-extent extent)
    (if (or (not (pair? extent)) (interval-empty? extent))
        "empty"
@@ -172,13 +175,14 @@
               (settings (or (assq-ref layout-settings (grob::name grob)) '())))
          (append
           (map (lambda (glyph)
-                 (format #f "glyph ~a X ~a Y ~a\n" (car glyph)
-                         (layout-extent (cadr glyph)) (layout-extent (caddr glyph))))
+                 (format #f "glyph ~a X [~a ~a] Y [~a ~a]\n" (car glyph)
+                         (layout-size (caadr glyph)) (layout-size (cdadr glyph))
+                         (layout-size (caaddr glyph)) (layout-size (cdaddr glyph))))
                glyphs)
           (if (and (pair? attach) (ly:grob? stem) (pair? glyphs))
               (list (format #f "attach ~a ~a ~a ~a\n" (caar glyphs)
                             (if (> (ly:grob-property stem 'direction) 0) "up" "down")
-                            (layout-number (car attach)) (layout-number (cdr attach))))
+                            (layout-size (car attach)) (layout-size (cdr attach))))
               '())
           (map (lambda (key)
                  (format #f "setting ~a ~a ~a\n" (grob::name grob) key

@@ -32,6 +32,7 @@ const ITERATORS: &[(&str, Constructor)] = &[
     ("RestEvent", event),
     ("SkipEvent", event),
     ("BarEvent", event),
+    ("KeyChangeEvent", event),
     ("TimeSignatureMusic", |music, _, outlet| simple(music, outlet, time_signature)),
     ("BarCheck", |music, _, outlet| simple(music, outlet, bar_check)),
     ("PropertySet", |music, _, outlet| simple(music, outlet, set_property)),

@@ -34,8 +34,8 @@ fn each_score_goes_through_the_stages() {
         unknown escaped string: `\foo'
     Interpreting
         barcheck failed at: 1/2
-    Preprocessing
         accidentals aren't drawn yet
+    Preprocessing
     Interpreting
         skipping zero-duration score
         to suppress this, consider adding a spacer rest

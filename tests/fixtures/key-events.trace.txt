@@ -1,0 +1,298 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears key-change-event
+0 Staff#2 hears key-change-event
+0 Voice#3 hears key-change-event
+0 Score#1 hears key-change-event
+0 Staff#2 hears key-change-event
+0 Voice#3 hears key-change-event
+0 Score#1 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Staff#2 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Voice#3 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+1 Score#1 currentBarNumber = 2
+0 Score#4 created in Global
+0 Staff#5 created in Score#4
+0 Voice#6 created in Staff#5
+0 Score#4 hears key-change-event
+0 Staff#5 hears key-change-event
+0 Voice#6 hears key-change-event
+0 Score#4 hears key-change-event
+0 Staff#5 hears key-change-event
+0 Voice#6 hears key-change-event
+0 Score#4 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Staff#5 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Voice#6 hears note-event (ly:make-pitch 0 6 -1/2)
+0 Staff#5 clefGlyph = "clefs.G"
+0 Staff#5 clefPosition = -2
+0 Staff#5 middleCClefPosition = -6
+0 Staff#5 middleCPosition = -6
+0 Staff#5 hasAxisGroup = #t
+0 Staff#5 hasStaffSpacing = #t
+0 Score#4 measurePosition = (moment "0")
+0 Score#4 measureLength = (moment "1")
+0 Score#4 currentBarNumber = 1
+0 Score#4 timeSignatureFraction = (4 . 4)
+1 Score#4 currentBarNumber = 2
+0 Score#7 created in Global
+0 Staff#8 created in Score#7
+0 Voice#9 created in Staff#8
+0 Score#7 hears note-event (ly:make-pitch 0 0)
+0 Staff#8 hears note-event (ly:make-pitch 0 0)
+0 Voice#9 hears note-event (ly:make-pitch 0 0)
+0 Staff#8 clefGlyph = "clefs.G"
+0 Staff#8 clefPosition = -2
+0 Staff#8 middleCClefPosition = -6
+0 Staff#8 middleCPosition = -6
+0 Staff#8 hasAxisGroup = #t
+0 Staff#8 hasStaffSpacing = #t
+0 Score#7 measurePosition = (moment "0")
+0 Score#7 measureLength = (moment "1")
+0 Score#7 currentBarNumber = 1
+0 Score#7 timeSignatureFraction = (4 . 4)
+1/2 Score#7 hears key-change-event
+1/2 Staff#8 hears key-change-event
+1/2 Voice#9 hears key-change-event
+1/2 Score#7 hears key-change-event
+1/2 Staff#8 hears key-change-event
+1/2 Voice#9 hears key-change-event
+1/2 Score#7 hears key-change-event
+1/2 Staff#8 hears key-change-event
+1/2 Voice#9 hears key-change-event
+1/2 Score#7 hears key-change-event
+1/2 Staff#8 hears key-change-event
+1/2 Voice#9 hears key-change-event
+1/2 Score#7 hears note-event (ly:make-pitch 0 0)
+1/2 Staff#8 hears note-event (ly:make-pitch 0 0)
+1/2 Voice#9 hears note-event (ly:make-pitch 0 0)
+1/2 Score#7 measurePosition = (moment "1/2")
+1 Score#7 measurePosition = (moment "0")
+1 Score#7 currentBarNumber = 2
+0 Score#10 created in Global
+0 Staff#11 created in Score#10
+0 Voice#12 created in Staff#11
+0 Score#10 hears key-change-event
+0 Staff#11 hears key-change-event
+0 Voice#12 hears key-change-event
+0 Score#10 hears key-change-event
+0 Staff#11 hears key-change-event
+0 Voice#12 hears key-change-event
+0 Score#10 hears note-event (ly:make-pitch 1 1)
+0 Staff#11 hears note-event (ly:make-pitch 1 1)
+0 Voice#12 hears note-event (ly:make-pitch 1 1)
+0 Score#10 hears note-event (ly:make-pitch 1 1)
+0 Staff#11 hears note-event (ly:make-pitch 1 1)
+0 Voice#12 hears note-event (ly:make-pitch 1 1)
+0 Staff#11 clefGlyph = "clefs.G"
+0 Staff#11 clefPosition = -2
+0 Staff#11 middleCClefPosition = -6
+0 Staff#11 middleCPosition = -6
+0 Staff#11 hasAxisGroup = #t
+0 Staff#11 hasStaffSpacing = #t
+0 Score#10 measurePosition = (moment "0")
+0 Score#10 measureLength = (moment "1")
+0 Score#10 currentBarNumber = 1
+0 Score#10 timeSignatureFraction = (4 . 4)
+1 Score#10 currentBarNumber = 2
+0 Score#13 created in Global
+0 Staff#14 created in Score#13
+0 Voice#15 created in Staff#14
+0 Staff#16 created in Score#13
+0 Voice#17 created in Staff#16
+0 Staff#18 created in Score#13
+0 Voice#19 created in Staff#18
+0 Score#13 hears key-change-event
+0 Staff#14 hears key-change-event
+0 Voice#15 hears key-change-event
+0 Score#13 hears note-event (ly:make-pitch 0 4)
+0 Staff#14 hears note-event (ly:make-pitch 0 4)
+0 Voice#15 hears note-event (ly:make-pitch 0 4)
+0 Score#13 hears key-change-event
+0 Staff#16 hears key-change-event
+0 Voice#17 hears key-change-event
+0 Score#13 hears note-event (ly:make-pitch 1 1)
+0 Staff#16 hears note-event (ly:make-pitch 1 1)
+0 Voice#17 hears note-event (ly:make-pitch 1 1)
+0 Score#13 hears note-event (ly:make-pitch 1 0)
+0 Staff#18 hears note-event (ly:make-pitch 1 0)
+0 Voice#19 hears note-event (ly:make-pitch 1 0)
+0 Staff#14 clefGlyph = "clefs.G"
+0 Staff#14 clefPosition = -2
+0 Staff#14 middleCClefPosition = -6
+0 Staff#14 middleCPosition = -6
+0 Staff#14 hasAxisGroup = #t
+0 Staff#14 hasStaffSpacing = #t
+0 Staff#16 clefGlyph = "clefs.G"
+0 Staff#16 clefPosition = -2
+0 Staff#16 middleCClefPosition = -6
+0 Staff#16 middleCPosition = -6
+0 Staff#16 hasAxisGroup = #t
+0 Staff#16 hasStaffSpacing = #t
+0 Staff#18 clefGlyph = "clefs.G"
+0 Staff#18 clefPosition = -2
+0 Staff#18 middleCClefPosition = -6
+0 Staff#18 middleCPosition = -6
+0 Staff#18 hasAxisGroup = #t
+0 Staff#18 hasStaffSpacing = #t
+0 Score#13 measurePosition = (moment "0")
+0 Score#13 measureLength = (moment "1")
+0 Score#13 currentBarNumber = 1
+0 Score#13 timeSignatureFraction = (4 . 4)
+1 Score#13 hears note-event (ly:make-pitch 0 4)
+1 Staff#14 hears note-event (ly:make-pitch 0 4)
+1 Voice#15 hears note-event (ly:make-pitch 0 4)
+1 Score#13 hears key-change-event
+1 Staff#16 hears key-change-event
+1 Voice#17 hears key-change-event
+1 Score#13 hears note-event (ly:make-pitch 1 1)
+1 Staff#16 hears note-event (ly:make-pitch 1 1)
+1 Voice#17 hears note-event (ly:make-pitch 1 1)
+1 Score#13 hears note-event (ly:make-pitch 1 0)
+1 Staff#18 hears note-event (ly:make-pitch 1 0)
+1 Voice#19 hears note-event (ly:make-pitch 1 0)
+1 Score#13 currentBarNumber = 2
+2 Score#13 currentBarNumber = 3
+0 Score#20 created in Global
+0 Staff#21 created in Score#20
+0 Voice#22 created in Staff#21
+0 Score#20 hears skip-event
+0 Staff#21 hears skip-event
+0 Voice#22 hears skip-event
+0 Staff#21 clefGlyph = "clefs.G"
+0 Staff#21 clefPosition = -2
+0 Staff#21 middleCClefPosition = -6
+0 Staff#21 middleCPosition = -6
+0 Staff#21 hasAxisGroup = #t
+0 Staff#21 hasStaffSpacing = #t
+0 Score#20 measurePosition = (moment "0")
+0 Score#20 measureLength = (moment "1")
+0 Score#20 currentBarNumber = 1
+0 Score#20 timeSignatureFraction = (4 . 4)
+1/2 Score#20 hears key-change-event
+1/2 Staff#21 hears key-change-event
+1/2 Voice#22 hears key-change-event
+1/2 Score#20 hears skip-event
+1/2 Staff#21 hears skip-event
+1/2 Voice#22 hears skip-event
+1/2 Score#20 measurePosition = (moment "1/2")
+1 Score#20 measurePosition = (moment "0")
+1 Score#20 currentBarNumber = 2
+0 Score#23 created in Global
+0 Staff#24 created in Score#23
+0 Voice#25 created in Staff#24
+0 Score#23 hears key-change-event
+0 Staff#24 hears key-change-event
+0 Voice#25 hears key-change-event
+0 Score#23 hears note-event (ly:make-pitch 0 4)
+0 Staff#24 hears note-event (ly:make-pitch 0 4)
+0 Voice#25 hears note-event (ly:make-pitch 0 4)
+0 Staff#24 clefGlyph = "clefs.G"
+0 Staff#24 clefPosition = -2
+0 Staff#24 middleCClefPosition = -6
+0 Staff#24 middleCPosition = -6
+0 Staff#24 hasAxisGroup = #t
+0 Staff#24 hasStaffSpacing = #t
+0 Score#23 measurePosition = (moment "0")
+0 Score#23 measureLength = (moment "1")
+0 Score#23 currentBarNumber = 1
+0 Score#23 timeSignatureFraction = (4 . 4)
+1/2 Score#23 hears key-change-event
+1/2 Staff#24 hears key-change-event
+1/2 Voice#25 hears key-change-event
+1/2 Score#23 hears note-event (ly:make-pitch 0 4)
+1/2 Staff#24 hears note-event (ly:make-pitch 0 4)
+1/2 Voice#25 hears note-event (ly:make-pitch 0 4)
+1/2 Score#23 measurePosition = (moment "1/2")
+3/4 Staff#24 hasStaffSpacing = unset
+3/4 Score#23 measurePosition = (moment "3/4")
+0 Score#26 created in Global
+0 Staff#27 created in Score#26
+0 Voice#28 created in Staff#27
+0 Score#26 hears note-event (ly:make-pitch 0 4)
+0 Staff#27 hears note-event (ly:make-pitch 0 4)
+0 Voice#28 hears note-event (ly:make-pitch 0 4)
+0 Staff#27 clefGlyph = "clefs.G"
+0 Staff#27 clefPosition = -2
+0 Staff#27 middleCClefPosition = -6
+0 Staff#27 middleCPosition = -6
+0 Staff#27 hasAxisGroup = #t
+0 Staff#27 hasStaffSpacing = #t
+0 Score#26 measurePosition = (moment "0")
+0 Score#26 measureLength = (moment "1")
+0 Score#26 currentBarNumber = 1
+0 Score#26 timeSignatureFraction = (4 . 4)
+1 Score#26 hears key-change-event
+1 Staff#27 hears key-change-event
+1 Voice#28 hears key-change-event
+1 Score#26 currentBarNumber = 2
+0 Score#29 created in Global
+0 Staff#30 created in Score#29
+0 Voice#31 created in Staff#30
+0 Score#29 hears key-change-event
+0 Staff#30 hears key-change-event
+0 Voice#31 hears key-change-event
+0 Score#29 hears note-event (ly:make-pitch 0 4)
+0 Staff#30 hears note-event (ly:make-pitch 0 4)
+0 Voice#31 hears note-event (ly:make-pitch 0 4)
+0 Staff#30 clefGlyph = "clefs.G"
+0 Staff#30 clefPosition = -2
+0 Staff#30 middleCClefPosition = -6
+0 Staff#30 middleCPosition = -6
+0 Staff#30 hasAxisGroup = #t
+0 Staff#30 hasStaffSpacing = #t
+0 Score#29 measurePosition = (moment "0")
+0 Score#29 measureLength = (moment "1")
+0 Score#29 currentBarNumber = 1
+0 Score#29 timeSignatureFraction = (4 . 4)
+1 Score#29 hears key-change-event
+1 Staff#30 hears key-change-event
+1 Voice#31 hears key-change-event
+1 Score#29 currentBarNumber = 2
+0 Score#32 created in Global
+0 Staff#33 created in Score#32
+0 Voice#34 created in Staff#33
+0 Score#32 hears note-event (ly:make-pitch 0 4)
+0 Staff#33 hears note-event (ly:make-pitch 0 4)
+0 Voice#34 hears note-event (ly:make-pitch 0 4)
+0 Staff#33 clefGlyph = "clefs.G"
+0 Staff#33 clefPosition = -2
+0 Staff#33 middleCClefPosition = -6
+0 Staff#33 middleCPosition = -6
+0 Staff#33 hasAxisGroup = #t
+0 Staff#33 hasStaffSpacing = #t
+0 Score#32 measurePosition = (moment "0")
+0 Score#32 measureLength = (moment "1")
+0 Score#32 currentBarNumber = 1
+0 Score#32 timeSignatureFraction = (4 . 4)
+1 Score#32 hears key-change-event
+1 Staff#33 hears key-change-event
+1 Voice#34 hears key-change-event
+1 Score#32 hears time-signature-event
+1 Staff#33 hears time-signature-event
+1 Voice#34 hears time-signature-event
+1 Score#32 hears note-event (ly:make-pitch 0 4)
+1 Staff#33 hears note-event (ly:make-pitch 0 4)
+1 Voice#34 hears note-event (ly:make-pitch 0 4)
+1 Score#32 currentBarNumber = 2
+1 Score#32 timeSignatureFraction = (2 . 2)
+2 Score#32 currentBarNumber = 3
+3:3: warning: conflict with event: `key-change-event'
+3:19: warning: discarding event: `key-change-event'
+4:7: warning: conflict with event: `key-change-event'
+4:21: warning: discarding event: `key-change-event'
+4:7: warning: conflict with event: `key-change-event'
+4:35: warning: discarding event: `key-change-event'
+5:3: warning: conflict with event: `key-change-event'
+5:22: warning: discarding event: `key-change-event'
+11:1: warning: skipping zero-duration score
+11:1: warning: to suppress this, consider adding a spacer rest
