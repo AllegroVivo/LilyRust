@@ -216,10 +216,11 @@ impl<'a> Typesetter<'a> {
         self.number(grob, key).unwrap_or(0.0) + self.grobs.translation(grob, axis)
     }
 
-    /// How far `grob` is from `from` on `axis`.
+    /// How far `grob` is from `from` on `axis` in staff spaces.
     ///
-    /// Neither has to hang from the other, but both must hang from some common grob on
-    /// `axis`. If they don't, this recurses until the stack overflows.
+    /// The result is positive if `grob` is to the right of `from` or above it. Neither has
+    /// to hang from the other, but both must hang from some common grob on `axis`. If they
+    /// don't, this recurses until the stack overflows.
     pub fn coordinate(&mut self, grob: GrobId, from: GrobId, axis: Axis) -> f64 {
         let (mut at, mut total) = (grob, 0.0);
         while at != from {
