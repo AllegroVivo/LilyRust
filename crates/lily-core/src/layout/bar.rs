@@ -62,9 +62,7 @@ pub(crate) static KERN: Procedure =
         ts.line_weight(|d| d.barline_separation, 3.0)
     });
 
-/// What shows of the bar line `kind` at the end of a line and at the start of the next.
-///
-/// A kind that isn't in [`BAR_LINES`] shows as it is at the end and not at all at the start.
+/// A kind that isn't in [`BAR_LINES`] gives itself and `None`. Layout draws nothing for it.
 pub(crate) fn at_break(kind: &str) -> (&str, Option<&'static str>) {
     match BAR_LINES.iter().find(|&&(name, ..)| name == kind) {
         Some(&(_, end, start)) => (end, start),
@@ -92,10 +90,11 @@ pub(super) fn solid_height(ts: &mut Typesetter<'_>, bar: GrobId) -> Interval {
 
 /// What `bar` shows according to `key`, or `None` if that isn't a string.
 ///
-/// `key` is one of [`PLACES`].
+/// `key` is one of [`PLACES`]. A kind that isn't in [`BAR_LINES`] shows as `""`.
 fn glyph(ts: &mut Typesetter<'_>, bar: GrobId, key: &str) -> Option<String> {
     match ts.property(bar, Symbol::new(key))? {
-        Value::String(glyph) => Some(glyph.to_string()),
+        Value::String(glyph) if is_drawn(ts.grobs(), bar) => Some(glyph.to_string()),
+        Value::String(_) => Some(String::new()),
         _ => None,
     }
 }
@@ -104,9 +103,6 @@ fn glyph(ts: &mut Typesetter<'_>, bar: GrobId, key: &str) -> Option<String> {
 ///
 /// Anything after a `-` only tells two kinds with the same shapes apart, so it isn't drawn.
 /// A bar line with no shapes draws nothing but is still as high as the staff.
-///
-/// Unknown characters are skipped. A kind that isn't in [`BAR_LINES`] still draws any shapes
-/// it has.
 fn print(ts: &mut Typesetter<'_>, bar: GrobId) -> Value {
     let Some(glyph) = glyph(ts, bar, PLACES[ts.place(bar)]) else {
         return Value::Bool(false);

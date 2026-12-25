@@ -558,6 +558,26 @@ fn everything_drawn_leads_to_its_text() {
     }
 }
 
+/// A bar line we can't draw takes the same room as `\bar ""`, even beside a stem (D38).
+/// LilyPond does the same with names it doesn't know. It does draw `S`.
+#[test]
+fn unknown_bar_lines_are_like_empty_ones() {
+    let placed = |text: &str| {
+        let engraving = laid_out(text, &*EMMENTALER, |grobs, layout, _, _, _| {
+            // The warning about the bar line has its own test.
+            engrave(grobs, layout, &mut Diagnostics::default())
+        });
+        let grobs = engraving.grobs.into_iter();
+        grobs.map(|grob| (grob.name, grob.at, grob.extent, grob.stencil)).collect::<Vec<_>>()
+    };
+    for text in [r#"{ c'1 \bar "?" c'1 \bar "|." }"#, r#"{ e'4 \bar "?" }"#] {
+        let empty = placed(&text.replace('?', ""));
+        for kind in ["|:", "x|", "S"] {
+            assert_eq!(placed(&text.replace('?', kind)), empty, "{kind} in {text}");
+        }
+    }
+}
+
 /// Music we can't draw yet is a warning, once for each kind, so that a wrong score is
 /// never silent (D36). Each case goes when its feature arrives.
 #[test]
