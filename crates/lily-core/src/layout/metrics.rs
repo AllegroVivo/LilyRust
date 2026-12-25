@@ -1,20 +1,28 @@
 //! What layout reads from a music font and LilyPond's glyph names in SMuFL's terms.
 //!
 //! [`Metrics`] is a trait so that tests can lay music out with LilyPond's own glyph boxes
-//! in place of Bravura's, and compare the positions with LilyPond's.
+//! in place of Bravura's and compare the positions with LilyPond's.
 //!
 //! See D33 in `docs/decisions.md`.
 
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 
 /// What layout needs from a music font.
+///
+/// Glyphs go by their SMuFL names. Use [`smufl_name`] to get one from LilyPond's name.
+/// Distances are in staff spaces at the font's normal size. Points are counted from the
+/// glyph's origin with y pointing up.
 pub trait Metrics {
-    /// `glyph`'s box, or `None` if the font hasn't got it.
+    /// The box around `glyph`, or `None` if the font has no such glyph or gives no box for it.
     fn bbox(&self, glyph: &str) -> Option<BBox>;
 
-    /// Where `glyph`'s `anchor` is, such as `stemUpSE`, if the font gives one.
+    /// Where `glyph`'s `anchor` is, or `None` if the font doesn't give one.
+    ///
+    /// `anchor` is a SMuFL anchor name. `stemUpSE` is where an upward stem meets the right
+    /// side of a note head and `stemDownNW` is where a downward one meets the left side.
     fn anchor(&self, glyph: &str, anchor: &str) -> Option<Point>;
 
+    /// The line weights and separations the font recommends. Any of them can be missing.
     fn engraving_defaults(&self) -> &EngravingDefaults;
 }
 
@@ -32,11 +40,20 @@ impl Metrics for Font {
     }
 }
 
-/// The SMuFL name of the glyph that LilyPond's font calls `lilypond
+/// The SMuFL name of the glyph that LilyPond's font calls `lilypond`.
+///
+/// `None` means that the name isn't in LilyRust's table. A name that is in the table can
+/// still be missing from the font.
 pub fn smufl_name(lilypond: &str) -> Option<&'static str> {
     GLYPH_NAMES.iter().find(|&&(name, _)| name == lilypond).map(|&(_, smufl)| smufl)
 }
 
+/// Each glyph LilyRust can use as `(LilyPond's name, SMuFL's name)`.
+///
+/// The number in a note head or rest is its duration log. `M1` is -1 for a breve.
+///
+/// `clefs.8` and `clefs.15` are LilyRust's own names. They're the small numbers on clefs that
+/// LilyPond sets as text.
 const GLYPH_NAMES: &[(&str, &str)] = &[
     ("accidentals.doublesharp", "accidentalDoubleSharp"),
     ("accidentals.flat", "accidentalFlat"),
