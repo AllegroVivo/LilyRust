@@ -1,6 +1,24 @@
+//! Horizontal spacing. This works out how far each column is from the one before it.
+//!
+//! The distance is the larger of two:
+//! - The spring from [`ideal`] grows with the time between the columns. Stems, bar lines and
+//!   clefs adjust it.
+//! - The rod is [`gap`] plus [`PADDING`]. It keeps what's in the columns from touching.
+//!
+//! There's only one system for now, so springs are never stretched or squeezed. Rods compare
+//! boxes where LilyPond follows the outlines of the glyphs.
+//!
+//! Each moment has a non-musical column for items such as clefs and bar lines. A musical one
+//! for the notes comes after it. Distances are in staff spaces and lengths of time are in
+//! whole notes.
+//!
+//! D33, D38 and D40 in `docs/decisions.md` have the rules, how they were found, and the known
+//! differences from LilyPond.
+
 use super::{Interval, Typesetter, bar, break_align, staff_symbol, stem};
 use crate::{Axis, GrobId, Moment, Procedure, Symbol, Value};
 
+/// Works out the SpacingSpanner's `common-shortest-duration`.
 pub(crate) static CALC_COMMON_SHORTEST_DURATION: Procedure = Procedure::grob(
     "ly:spacing-spanner::calc-common-shortest-duration",
     calc_common_shortest_duration
@@ -20,7 +38,13 @@ const LOOSE: f64 = 0.7;
 /// duration in it.
 const SKIPS: f64 = 0.8;
 
+/// The note length that the spacing of the whole score is based on.
+///
+/// This finds the shortest note or rest that starts in each measure and takes the length that
+/// comes up most often. The shorter length wins a tie. The result is never longer than
+/// `base-shortest-duration`.
 fn calc_common_shortest_duration(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
+    // The shortest length in each measure. The first is for anything before the first measure.
     let mut measures = vec![Moment::INFINITY];
     for column in columns(ts) {
         if moment(ts, column, "measure-length").is_some() {
@@ -34,17 +58,20 @@ fn calc_common_shortest_duration(ts: &mut Typesetter<'_>, spanner: GrobId) -> Va
     }
     measures.retain(|&shortest| shortest != Moment::INFINITY);
     measures.sort();
+    // `max_by_key` keeps the last of equals. Reversing makes that the shortest.
     let common = measures.chunk_by(|a, b| a == b).rev().max_by_key(|same| same.len());
     let common = common.map_or(Moment::INFINITY, |same| same[0]);
     let base = moment(ts, spanner, "base-shortest-duration").unwrap_or(Moment::INFINITY);
     Value::Moment(common.min(base))
 }
 
+/// Every paper column in the order they were made, including dead ones.
 fn columns(ts: &mut Typesetter<'_>) -> Vec<GrobId> {
     let grobs = ts.grobs();
     grobs.ids().filter(|&grob| grobs.has_interface(grob, "paper-column-interface")).collect()
 }
 
+/// The value of `key` on `grob`, or `None` if it isn't a moment.
 fn moment(ts: &mut Typesetter<'_>, grob: GrobId, key: &str) -> Option<Moment> {
     match ts.property(grob, Symbol::new(key))? {
         Value::Moment(moment) => Some(moment),
@@ -52,6 +79,7 @@ fn moment(ts: &mut Typesetter<'_>, grob: GrobId, key: &str) -> Option<Moment> {
     }
 }
 
+/// `length` as a number of whole notes. It must be finite.
 fn whole_notes(length: Moment) -> f64 {
     let main = length.main();
     main.num() as f64 / main.den() as f64
@@ -62,14 +90,19 @@ fn whole_notes(length: Moment) -> f64 {
 struct Measure {
     /// The column it starts at, or `None` before the first one.
     start: Option<GrobId>,
+    /// The measure's full length, or infinity before the first measure.
     length: Moment,
+    /// Whether the first notes or rests last past the middle of the measure.
     is_full: bool,
 }
 
-/// Places the live columns along the line.
+/// Places the live columns along the line by translating them. The first one stays at 0.
+///
+/// Loose columns are skipped at first. Each goes [`LOOSE`] before the next column placed.
 pub(super) fn place_columns(ts: &mut Typesetter<'_>) {
     let columns = columns(ts);
     let mut measure = Measure { start: None, length: Moment::INFINITY, is_full: false };
+    // `left` is the last column placed and the measure that starts at it or holds it.
     let (mut left, mut x) = (None, 0.0);
     let mut loose = Vec::new();
     for (index, &column) in columns.iter().enumerate() {
@@ -100,6 +133,9 @@ pub(super) fn place_columns(ts: &mut Typesetter<'_>) {
     }
 }
 
+/// Whether the column at `index` is a live one that draws nothing between two musical ones.
+///
+/// Dead columns are passed over to find the columns on either side.
 fn is_loose(ts: &mut Typesetter<'_>, columns: &[GrobId], index: usize) -> bool {
     let (column, grobs) = (columns[index], ts.grobs());
     let is_live = |column: &&GrobId| !grobs.is_dead(**column);
@@ -114,9 +150,17 @@ fn is_loose(ts: &mut Typesetter<'_>, columns: &[GrobId], index: usize) -> bool {
         })
 }
 
-/// The spring from one column to the next
+/// The spring from the first of `columns` to the last.
+///
+/// The ones between them are dead or loose. `measure` is the one at the first column.
+///
+/// NoteSpacing and StaffSpacing grobs on the first column each ask for a distance to the last
+/// one, and the spring is their average. If none do, it's the room for the time between the
+/// columns on top of what keeps them from overlapping. Skipped measures get room for the
+/// length of the measure in place of the time.
 fn ideal(ts: &mut Typesetter<'_>, columns: &[GrobId], measure: Measure) -> f64 {
     let (left, right) = (columns[0], columns[columns.len() - 1]);
+    // No notes start between two non-musical columns that are next to each other.
     let is_skipped = ts.grobs().is_non_musical(left) && ts.grobs().is_non_musical(right);
     let wishes = if is_skipped { Vec::new() } else { ts.array(left, "spacing-wishes") };
     let mut asked = Vec::new();
@@ -149,6 +193,18 @@ fn can_break(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
     !matches!(permission, Some(Value::List(never)) if never.is_empty())
 }
 
+/// The distance the NoteSpacing `wish` asks for from its own column to `right`.
+///
+/// The shortest note sounding gets room for its length. If it lasts past `right`, only the
+/// share of the room up to `right` counts. The distance starts at the right edge of the heads
+/// and is one increment less than that room.
+///
+/// It's then adjusted for what's in `right`:
+/// - A bar line is measured to its left edge. An up stem before it adds a little room and a
+///   down stem takes some away.
+/// - Stems in opposite directions do the same by how much height they share. Stems in the same
+///   direction get more room for a leap up and less for a leap down.
+/// - A clef, key signature or time signature moves closer to the notes.
 fn note_spacing(
     ts: &mut Typesetter<'_>,
     wish: GrobId,
@@ -188,6 +244,8 @@ fn note_spacing(
         if !width.is_empty() {
             let mut items = ts.array(left, "elements");
             items.retain(|&item| !ts.grobs().has_interface(item, "dots-interface"));
+            // Halfway between its usual place and touching the notes, or further along if all
+            // of it still fits in the room for the note.
             let halfway = (space + gap_after(ts, &items, right)) / 2.0;
             space = halfway.max(space - width.end);
         }
@@ -195,6 +253,13 @@ fn note_spacing(
     Some(space)
 }
 
+/// The distance the StaffSpacing `wish` asks for from its own column to `right`.
+///
+/// It comes from the `space-alist` of the rightmost item in the column. The result is `None`
+/// if no item has one or if it has no entry for a note.
+///
+/// A measure filled by its first notes gets `full-measure-extra-space`. A down stem after a
+/// bar line gets a little more room too. Neither applies at the start of the line.
 fn staff_spacing(
     ts: &mut Typesetter<'_>,
     wish: GrobId,
@@ -231,7 +296,12 @@ fn staff_spacing(
     Some(space)
 }
 
-/// How much room `time` gets.
+/// How much room `time` gets in staff spaces. `time` is in whole notes.
+///
+/// The common shortest duration gets `shortest-duration-space` increments, and each doubling
+/// adds one more. A shorter time loses room in proportion.
+///
+/// `column` can be any column. It's only used to find the SpacingSpanner.
 fn room(ts: &mut Typesetter<'_>, column: GrobId, time: f64) -> f64 {
     let ratio = time / shortest(ts, column);
     let more = if ratio < 1.0 { ratio - 1.0 } else { ratio.log2() };
@@ -246,11 +316,13 @@ fn shortest(ts: &mut Typesetter<'_>, column: GrobId) -> f64 {
     moment(ts, spanner, "common-shortest-duration").map_or(0.125, whole_notes)
 }
 
+/// The SpacingSpanner's `spacing-increment` in staff spaces.
 fn increment(ts: &mut Typesetter<'_>, column: GrobId) -> f64 {
     let spanner = spanner(ts, column);
     ts.number(spanner, "spacing-increment").unwrap_or(1.2)
 }
 
+/// The SpacingSpanner that `column` belongs to.
 fn spanner(ts: &mut Typesetter<'_>, column: GrobId) -> GrobId {
     ts.object(column, "spacing").expect("a column has a SpacingSpanner")
 }
@@ -263,20 +335,23 @@ fn between(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> Moment {
     right - left
 }
 
-/// The extent of `grob` counted from `from`.
+/// The extent of `grob` on `axis` counted from `from`.
 fn reach(ts: &mut Typesetter<'_>, grob: GrobId, from: GrobId, axis: Axis) -> Interval {
     let at = ts.coordinate(grob, from, axis);
     ts.extent(grob, axis).shifted(at)
 }
 
+/// What the spacing needs to know about a stem.
 struct Stem {
+    /// 1 for up and -1 for down.
     direction: f64,
     /// The staff position of its lowest head.
     position: f64,
+    /// Its extent on the Y axis.
     y: Interval,
 }
 
-/// The first stem that shows in `column`.
+/// The first stem that shows in `column`. A whole note's doesn't.
 fn stem(ts: &mut Typesetter<'_>, column: GrobId) -> Option<Stem> {
     for item in ts.array(column, "elements") {
         if ts.grobs().has_interface(item, "stem-interface") {
@@ -290,6 +365,7 @@ fn stem(ts: &mut Typesetter<'_>, column: GrobId) -> Option<Stem> {
     None
 }
 
+/// The first bar line in `column` with an extent on the X axis. A dead one has none.
 pub(super) fn bar(ts: &mut Typesetter<'_>, column: GrobId) -> Option<GrobId> {
     ts.array(column, "elements").into_iter().find(|&item| {
         ts.grobs().has_interface(item, "bar-line-interface")
@@ -297,11 +373,15 @@ pub(super) fn bar(ts: &mut Typesetter<'_>, column: GrobId) -> Option<GrobId> {
     })
 }
 
+/// How far apart `left` and `right` have to be for the items in them not to overlap.
 fn gap(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> f64 {
     let items = ts.array(left, "elements");
     gap_after(ts, &items, right)
 }
 
+/// How far `right` has to be from the column that holds `items` for them not to overlap.
+///
+/// Only boxes that share some height count. The result is 0 if nothing is in the way.
 fn gap_after(ts: &mut Typesetter<'_>, items: &[GrobId], right: GrobId) -> f64 {
     let next = ts.array(right, "elements");
     let (left, right) = (boxes(ts, items), boxes(ts, &next));
@@ -316,6 +396,10 @@ fn gap_after(ts: &mut Typesetter<'_>, items: &[GrobId], right: GrobId) -> f64 {
     gap
 }
 
+/// The box around each live item that has a stencil.
+///
+/// X is counted from the item's column and includes its `extra-spacing-width`. Y is from
+/// [`height`].
 fn boxes(ts: &mut Typesetter<'_>, items: &[GrobId]) -> Vec<[Interval; 2]> {
     let mut boxes = Vec::new();
     for &item in items {
@@ -331,7 +415,13 @@ fn boxes(ts: &mut Typesetter<'_>, items: &[GrobId]) -> Vec<[Interval; 2]> {
     boxes
 }
 
-/// The heights where `item` keeps other items away.
+/// The heights where `item` keeps other items away, counted from the System.
+///
+/// A musical item keeps them away at its own height and a little past it. Most non-musical
+/// items such as bar lines do so at every height.
+///
+/// Clefs and their numbers do so at their own height. If one sticks out of the staff at the
+/// top or bottom, it has no limit in that direction.
 fn height(ts: &mut Typesetter<'_>, item: GrobId) -> Interval {
     let system = ts.system();
     if !ts.grobs().is_non_musical(item) {
