@@ -225,6 +225,10 @@ impl Parser<'_> {
                     self.set_language(name);
                 }
             },
+            Some(Binding::Mode { .. }) => {
+                self.diagnostics.warning(token.span, "Ignoring non-music expression");
+                self.wrap(NodeKind::Error);
+            },
             None => self.unknown_escape(token),
         }
     }
@@ -277,7 +281,9 @@ impl Parser<'_> {
         let params = match &binding {
             Binding::Function { params } => params.clone(),
             Binding::Language => vec![Param::required(ParamType::String)],
-            Binding::Duration { .. } => unreachable!("a duration isn't a call"),
+            Binding::Duration { .. } | Binding::Mode { .. } => { 
+                unreachable!("a duration isn't a call")
+            },
         };
         if !self.enter() {
             return;
@@ -323,7 +329,14 @@ impl Parser<'_> {
             ParamType::String => self.is_string(token),
             ParamType::Fraction => token.kind == TokenKind::Fraction,
             ParamType::NumbersList => token.kind == TokenKind::Unsigned,
+            ParamType::Mode => self.is_mode(token),
         }
+    }
+
+    /// Whether `token` names a mode, such as `\major`.
+    fn is_mode(&self, token: Token) -> bool {
+        token.kind == TokenKind::EscapedWord
+            && matches!(self.binding(token), Some(Binding::Mode { .. }))
     }
 
     /// Whether `token` starts music that can be an argument.
@@ -334,7 +347,7 @@ impl Parser<'_> {
             | TokenKind::Unsigned
             | TokenKind::Pipe => true,
             TokenKind::Word => !self.is_string(token),
-            TokenKind::EscapedWord => self.binding(token).is_some(),
+            TokenKind::EscapedWord => self.binding(token).is_some() && !self.is_mode(token),
             _ => false,
         }
     }
@@ -355,6 +368,7 @@ impl Parser<'_> {
         matches!(token.kind, TokenKind::Fraction | TokenKind::Real)
             || self.is_music(token)
             || self.is_string(token)
+            || self.is_mode(token)
     }
 
     /// An argument that fits its parameter.
@@ -373,7 +387,16 @@ impl Parser<'_> {
                 self.wrap(NodeKind::Fraction);
             }
             ParamType::NumbersList => self.number_list(),
+            ParamType::Mode => self.mode(),
         }
+    }
+    
+    fn mode(&mut self) {
+        self.start(NodeKind::Mode);
+        let token = self.peek().expect("mode needs a token");
+        let binding = self.binding(token).expect("is_mode checked the binding");
+        self.bump_resolved(Resolution::Binding(binding));
+        self.finish();
     }
 
     /// Numbers separated by commas: `2,2,3`.
@@ -401,7 +424,7 @@ impl Parser<'_> {
             TokenKind::String | TokenKind::Unsigned | TokenKind::Fraction | TokenKind::Real => {
                 self.bump();
             },
-            TokenKind::Word if bare_word => {
+            _ if bare_word || self.is_mode(token) => {
                 self.bump();
             },
             _ => self.music(),
@@ -481,6 +504,7 @@ fn type_name(ty: ParamType) -> &'static str {
         ParamType::String => "string",
         ParamType::Fraction => "fraction, as pair",
         ParamType::NumbersList => "number list",
+        ParamType::Mode => "mode such as \\major",
     }
 }
 

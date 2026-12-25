@@ -105,6 +105,53 @@ r4
   1:13: error: wrong type for argument 1.  Expecting string, found 4
 { \language c c4 }
   1:13: error: wrong type for argument 1.  Expecting string, found c
+{ \key g major c4 }
+  1:10: error: wrong type for argument 2.  Expecting mode such as \major, found "major"
+{ \key g "major" c4 }
+  1:10: error: wrong type for argument 2.  Expecting mode such as \major, found "major"
+{ \key g c'4 }
+  1:10: error: wrong type for argument 2.  Expecting mode such as \major, found c'4
+{ \key g4 \major }
+  1:9: error: wrong type for argument 2.  Expecting mode such as \major, found 4
+  1:11: warning: Ignoring non-music expression
+{ \key g \foo c4 }
+  1:10: error: unknown escaped string: `\foo'
+{ \key g \Major c4 }
+  1:10: error: unknown escaped string: `\Major'
+{ \key g \breve c4 }
+  1:10: error: wrong type for argument 2.  Expecting mode such as \major, found \breve
+{ \key h \major c4 }
+  1:8: error: wrong type for argument 1.  Expecting pitch, found "h"
+{ \key \major }
+  1:8: error: wrong type for argument 1.  Expecting pitch, found \major
+  1:15: error: syntax error, unexpected '}', expecting mode such as \major
+{ \key r \major }
+  1:8: error: wrong type for argument 1.  Expecting pitch, found r
+{ \key g }
+  1:10: error: syntax error, unexpected '}', expecting mode such as \major
+{ \key }
+  1:8: error: syntax error, unexpected '}', expecting pitch
+{ \key g
+  1:9: error: syntax error, unexpected end of input, expecting mode such as \major
+\major { c4 }
+  1:1: warning: Ignoring non-music expression
+{ \minor c4 }
+  1:3: warning: Ignoring non-music expression
+<< \minor c4 >>
+  1:4: warning: Ignoring non-music expression
+{ \key c \minor \major c4 }
+  1:17: warning: Ignoring non-music expression
+{ \clef \major c4 }
+  1:9: error: wrong type for argument 1.  Expecting string, found \major
+{ \time \major c4 }
+  1:9: error: wrong type for argument 2.  Expecting fraction, as pair, found \major
+\relative \major
+  1:11: error: wrong type for argument 2.  Expecting music, found \major
+\relative c' \major { c4 }
+  1:14: error: wrong type for argument 2.  Expecting music, found \major
+{ c4*\major d4 }
+  1:6: error: syntax error, unexpected LOOKUP_IDENTIFIER, expecting number or fraction
+  1:6: warning: Ignoring non-music expression
 \version foo
   1:10: error: quoted string expected after \version
 \version

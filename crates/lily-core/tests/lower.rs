@@ -124,6 +124,23 @@ fn relative() {
     }
 }
 
+/// Each mode on C, and keys on other tonics. The octave is always the one with no marks,
+/// whatever is written, and `\relative` leaves it alone.
+#[test]
+fn keys() {
+    for (key, octave) in [
+        (r"\key fis \major", r"\key fis'' \major"),
+        (r"\key bes \minor", r"\key bes,, \aeolian"),
+        (r"\key c \ionian", r"\key c' \major"),
+    ] {
+        assert_same(key, octave);
+        let relative = lower_ok(&format!(r"\relative c'' {{ {octave} }}"));
+        let element = relative[0].element().expect("RelativeOctaveMusic holds music");
+        assert_eq!(display(&element.elements()[0]), display(&lower_ok(key)[0]));
+    }
+    insta::assert_snapshot!(show(r"\key beses \lydian"), @"(make-music 'KeyChangeEvent 'pitch-alist (list (cons 6 -1) (cons 0 -1/2) (cons 1 -1/2) (cons 2 -1/2) (cons 3 -1/2) (cons 4 -1/2) (cons 5 -1/2)) 'tonic (ly:make-pitch -1 6 -1))");
+}
+
 #[test]
 fn relative_without_music() {
     insta::assert_snapshot!(show(r"\relative c'4."), @"

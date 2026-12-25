@@ -154,6 +154,27 @@ fn errors_and_scheme_keep_their_place() {
 }
 
 #[test]
+fn modes() {
+    insta::assert_snapshot!(
+        check("{ \\key bes, \\dorian \\key g \\lydian \\key g major }"),
+        @r#"
+    File @0..49
+      Sequential @0..49
+        Call @2..19 \key (pitch, mode)
+          Pitch @7..11 bes, = step 6, alter -1/2, octave -1
+          Mode @12..19 0 0 -1/2 0 0 0 -1/2
+        Call @20..34 \key (pitch, mode)
+          Pitch @25..26 g = step 4, alter 0/1, octave 0
+          Mode @27..34 0 0 0 1/2 0 0 0
+        Call @35..47 \key (pitch, mode)
+          Pitch @40..41 g = step 4, alter 0/1, octave 0
+          Error @42..47 "major"
+    1:43: error: wrong type for argument 2.  Expecting mode such as \major, found "major"
+    "#
+    );
+}
+
+#[test]
 fn version_is_an_item_anywhere() {
     insta::assert_snapshot!(check("\\version \"2.24.0\" { \\version \"2.24.0\" c4 }"), @r#"
     File @0..42

@@ -5,7 +5,7 @@
 use std::fmt::Write;
 
 use lily_syntax::ast::{self, Argument, AstNode, Item, Music};
-use lily_syntax::{Binding, Parse, ParamType, SyntaxNode};
+use lily_syntax::{Alteration, Binding, Parse, ParamType, SyntaxNode};
 
 pub fn views(parse: &Parse) -> String {
     let file = ast::File::cast(parse.root().clone()).expect("the root is a File");
@@ -125,6 +125,7 @@ impl Printer<'_> {
             },
             Some(Binding::Language) => "language".into(),
             Some(Binding::Duration { .. }) => "duration".into(),
+            Some(Binding::Mode { .. }) => "mode".into(),
             None => "unbound".into(),
         };
         self.line(call.syntax(), format!("\\{name} ({signature})"));
@@ -149,9 +150,21 @@ impl Printer<'_> {
                     .collect();
                 self.line(list.syntax(), numbers.join(", "));
             },
+            Argument::Mode(mode) => {
+                let detail = mode.alterations(self.parse).map_or("no mode".into(), alterations);
+                self.line(mode.syntax(), detail);
+            },
             Argument::Music(music) => self.music(music),
         }
     }
+}
+
+/// A mode's change to each step of the scale on C, such as `0 0 -1/2 0 0 -1/2 -1/2`.
+pub fn alterations(mode: [Alteration; 7]) -> String {
+    mode.map(|alteration| match alteration.num() {
+        0 => "0".into(),
+        num => format!("{num}/{}", alteration.den()),
+    }).join(" ")
 }
 
 fn type_name(ty: ParamType) -> &'static str {
@@ -161,6 +174,7 @@ fn type_name(ty: ParamType) -> &'static str {
         ParamType::String => "string",
         ParamType::Fraction => "fraction",
         ParamType::NumbersList => "number list",
+        ParamType::Mode => "mode",
     }
 }
 

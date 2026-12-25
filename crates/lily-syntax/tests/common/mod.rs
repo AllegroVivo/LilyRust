@@ -45,7 +45,7 @@ pub const FIXTURES: &[(&str, &str)] = &[
 ];
 
 /// Inputs with problems. The parser's snapshot of them is checked against LilyPond
-/// 2.24.4; where we differ on purpose, D18 says why.
+/// 2.24.4; where we differ on purpose, D18 and D39 say why.
 pub const PROBLEMS: &[&str] = &[
     // Syntax errors, with LilyPond's names for tokens.
     "{ c4 } }",
@@ -98,6 +98,29 @@ pub const PROBLEMS: &[&str] = &[
     "{ \\time 2, }",
     "{ \\language 4 c4 }",
     "{ \\language c c4 }",
+    "{ \\key g major c4 }",
+    "{ \\key g \"major\" c4 }",
+    "{ \\key g c'4 }",
+    "{ \\key g4 \\major }",
+    "{ \\key g \\foo c4 }",
+    "{ \\key g \\Major c4 }",
+    "{ \\key g \\breve c4 }",
+    "{ \\key h \\major c4 }",
+    "{ \\key \\major }",
+    "{ \\key r \\major }",
+    "{ \\key g }",
+    "{ \\key }",
+    "{ \\key g",
+    // Modes where they don't go.
+    "\\major { c4 }",
+    "{ \\minor c4 }",
+    "<< \\minor c4 >>",
+    "{ \\key c \\minor \\major c4 }",
+    "{ \\clef \\major c4 }",
+    "{ \\time \\major c4 }",
+    "\\relative \\major",
+    "\\relative c' \\major { c4 }",
+    "{ c4*\\major d4 }",
     // \version
     "\\version foo",
     "\\version",

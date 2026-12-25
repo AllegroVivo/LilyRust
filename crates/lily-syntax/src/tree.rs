@@ -31,5 +31,6 @@ pub enum NodeKind {
     String,         // A string argument: `"treble"` or `treble`
     Fraction,       // A fraction argument: `3/4`
     NumberList,     // A number list argument: `2,2,3`
+    Mode,           // A mode argument: `\major`
     Scheme,         // `#...` or `$...`, ignored for now
 }

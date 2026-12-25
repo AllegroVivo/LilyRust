@@ -2,10 +2,10 @@ mod clef;
 mod relative;
 
 use lily_syntax::ast::{self, Argument, AstNode, Item};
-use lily_syntax::{Diagnostics, Parse, Span};
+use lily_syntax::{Alteration, Diagnostics, Parse, Span};
 
 use crate::translate::SET_MIDDLE_C;
-use crate::{Duration, Music, Pitch, Rational, Symbol, Value};
+use crate::{Duration, Music, Pitch, Rational, Symbol, Value, key};
 
 pub fn lower(parse: &Parse, diagnostics: &mut Diagnostics) -> Vec<Music> {
     let file = ast::File::cast(parse.root().clone()).expect("the root is a File");
@@ -70,8 +70,7 @@ impl Lowering<'_> {
 
     fn pitch(&self, pitch: &ast::Pitch) -> Option<Pitch> {
         let name = pitch.note_name(self.parse)?;
-        let alteration = Rational::new(name.alteration.num().into(), name.alteration.den().into());
-        Some(Pitch::new(pitch.octave() - 1, name.step, alteration))
+        Some(Pitch::new(pitch.octave() - 1, name.step, rational(name.alteration)))
     }
 
     fn duration(&mut self, written: Option<ast::Duration>) -> Option<Duration> {
@@ -118,6 +117,9 @@ impl Lowering<'_> {
                 self.time(Some(beats), fraction, origin)
             },
             ("time", [Argument::Fraction(fraction)]) => self.time(None, fraction, origin),
+            ("key", [Argument::Pitch(tonic), Argument::Mode(mode)]) => {
+                self.key(tonic, mode, origin)
+            },
             ("bar", [Argument::String(bar)]) => {
                 Some(make("BarEvent", origin, [("bar-type", string(&bar.value()?))]))
             },
@@ -184,6 +186,16 @@ impl Lowering<'_> {
         ]))
     }
 
+    fn key(&self, tonic: &ast::Pitch, mode: &ast::Mode, origin: Span) -> Option<Music> {
+        let tonic = self.pitch(tonic)?;
+        let tonic = Pitch::new(-1, tonic.step(), tonic.alteration());
+        let mode = mode.alterations(self.parse)?.map(rational);
+        Some(make("KeyChangeEvent", origin, [
+            ("pitch-alist", key::alist(key::steps(tonic, mode))),
+            ("tonic", Value::Pitch(tonic)),
+        ]))
+    }
+
     fn out_of_range(&mut self, span: Span) -> Option<Music> {
         self.diagnostics.error(span, "number out of range");
         None
@@ -200,6 +212,10 @@ fn make<const N: usize>(name: &str, origin: Span, properties: [(&str, Value); N]
 
 fn list(music: Vec<Music>) -> Value {
     Value::List(music.into_iter().map(Value::Music).collect())
+}
+
+fn rational(alteration: Alteration) -> Rational {
+    Rational::new(alteration.num().into(), alteration.den().into())
 }
 
 fn exact(n: i64) -> Value {

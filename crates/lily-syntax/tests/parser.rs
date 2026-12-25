@@ -5,6 +5,7 @@ mod common;
 
 use std::fmt::Write;
 
+use common::views::alterations;
 use common::{FIXTURES, PROBLEMS, parse_text};
 use lily_syntax::{Binding, Parse, Resolution};
 
@@ -19,6 +20,9 @@ fn dump(parse: &Parse) -> String {
             Resolution::Binding(Binding::Duration { log }) => format!("Duration({log})"),
             Resolution::Binding(Binding::Function { .. }) => "Function".into(),
             Resolution::Binding(Binding::Language) => "Language".into(),
+            Resolution::Binding(Binding::Mode { alterations: mode }) => {
+                format!("Mode({})", alterations(*mode))
+            },
         })
     })
 }
@@ -252,6 +256,48 @@ fn string_arguments_are_strings_or_bare_words() {
             String @20..24 "\"|.\""
         Whitespace @24..25 " "
         RBrace @25..26 "}"
+    "#);
+}
+
+#[test]
+fn key_takes_a_pitch_and_a_mode() {
+    insta::assert_snapshot!(check("{ \\key fis'' \\minor }"), @r#"
+    File @0..21
+      Sequential @0..21
+        LBrace @0..1 "{"
+        Whitespace @1..2 " "
+        Call @2..19
+          EscapedWord @2..6 "\\key" -> Function
+          Whitespace @6..7 " "
+          Pitch @7..12
+            Word @7..10 "fis" -> NoteName(3, 1/2)
+            Quote @10..11 "'"
+            Quote @11..12 "'"
+          Whitespace @12..13 " "
+          Mode @13..19
+            EscapedWord @13..19 "\\minor" -> Mode(0 0 -1/2 0 0 -1/2 -1/2)
+        Whitespace @19..20 " "
+        RBrace @20..21 "}"
+    "#);
+}
+
+/// A mode on its own isn't music. LilyPond skips it with the same warning (D39).
+#[test]
+fn a_mode_where_music_goes_is_ignored() {
+    insta::assert_snapshot!(check("{ \\major c }"), @r#"
+    File @0..12
+      Sequential @0..12
+        LBrace @0..1 "{"
+        Whitespace @1..2 " "
+        Error @2..8
+          EscapedWord @2..8 "\\major"
+        Whitespace @8..9 " "
+        Note @9..10
+          Pitch @9..10
+            Word @9..10 "c" -> NoteName(0, 0/1)
+        Whitespace @10..11 " "
+        RBrace @11..12 "}"
+    1:3: warning: Ignoring non-music expression
     "#);
 }
 

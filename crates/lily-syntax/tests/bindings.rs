@@ -146,6 +146,10 @@ fn builtin_functions_and_their_signatures() {
         bindings.escaped("bar"),
         function(&[Param::required(ParamType::String)])
     );
+    assert_eq!(
+        bindings.escaped("key"),
+        function(&[Param::required(ParamType::Pitch), Param::required(ParamType::Mode)])
+    );
     assert_eq!(bindings.escaped("language"), Some(Binding::Language));
 }
 
@@ -155,6 +159,28 @@ fn builtin_durations() {
     assert_eq!(bindings.escaped("breve"), Some(Binding::Duration { log: -1 }));
     assert_eq!(bindings.escaped("longa"), Some(Binding::Duration { log: -2 }));
     assert_eq!(bindings.escaped("maxima"), Some(Binding::Duration { log: -3 }));
+}
+
+/// How many half steps each mode raises or lowers each step of the scale on C, as in the
+/// variable of that name in LilyPond.
+#[test]
+fn builtin_modes() {
+    let bindings = Builtins::default();
+    let modes = [
+        ("major", [0, 0, 0, 0, 0, 0, 0]),
+        ("ionian", [0, 0, 0, 0, 0, 0, 0]),
+        ("dorian", [0, 0, -1, 0, 0, 0, -1]),
+        ("phrygian", [0, -1, -1, 0, 0, -1, -1]),
+        ("lydian", [0, 0, 0, 1, 0, 0, 0]),
+        ("mixolydian", [0, 0, 0, 0, 0, 0, -1]),
+        ("minor", [0, 0, -1, 0, 0, -1, -1]),
+        ("aeolian", [0, 0, -1, 0, 0, -1, -1]),
+        ("locrian", [0, -1, -1, 0, -1, -1, -1]),
+    ];
+    for (name, halves) in modes {
+        let alterations = halves.map(|half| Alteration::new(half, 2));
+        assert_eq!(bindings.escaped(name), Some(Binding::Mode { alterations }), "{name}");
+    }
 }
 
 /// `\version` is a keyword the parser handles itself, so the bindings don't know it.

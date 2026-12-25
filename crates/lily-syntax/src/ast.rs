@@ -1,4 +1,4 @@
-use crate::bindings::{Binding, NoteName};
+use crate::bindings::{Alteration, Binding, NoteName};
 use crate::parser::{Parse, Resolution};
 use crate::token::TokenKind;
 use crate::tree::{NodeKind, SyntaxElement, SyntaxNode, SyntaxToken};
@@ -31,7 +31,7 @@ macro_rules! views {
 
 views!(
     File, Version, Sequential, Simultaneous, Note, Rest, Skip, Pitch, Duration, BarCheck,
-    Call, String, Fraction, NumberList, Scheme, Error,
+    Call, String, Fraction, NumberList, Mode, Scheme, Error,
 );
 
 macro_rules! view_enum {
@@ -73,7 +73,7 @@ view_enum! {
 
 view_enum! {
     /// An argument of a call, as written. `Scheme` and `Error` arguments are `Music`.
-    Argument { Pitch, String, Fraction, NumberList, Music }
+    Argument { Pitch, String, Fraction, NumberList, Mode, Music }
 }
 
 impl File {
@@ -229,6 +229,17 @@ impl NumberList {
         tokens(&self.0)
             .filter(|t| t.kind() == TokenKind::Unsigned)
             .map(|t| t.text().parse().ok())
+    }
+}
+
+impl Mode {
+    /// How far the mode raises or lowers each step of the scale on C.
+    pub fn alterations(&self, parse: &Parse) -> Option<[Alteration; 7]> {
+        let word = tokens(&self.0).find(|t| t.kind() == TokenKind::EscapedWord)?;
+        match parse.resolution(&word)? {
+            Resolution::Binding(Binding::Mode { alterations }) => Some(*alterations),
+            _ => None,
+        }
     }
 }
 

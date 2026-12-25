@@ -232,6 +232,7 @@ impl Parser<'_> {
             TokenKind::Word => "SYMBOL",
             TokenKind::EscapedWord => match self.binding(token) {
                 Some(Binding::Duration { .. }) => "DURATION_IDENTIFIER",
+                Some(Binding::Mode { .. }) => "LOOKUP_IDENTIFIER",
                 Some(_) => "MUSIC_FUNCTION",
                 None => text,
             },

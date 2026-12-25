@@ -18,6 +18,7 @@ pub trait Bindings {
 pub enum Binding {
     Function { params: Vec<Param> },
     Duration { log: i8 },
+    Mode { alterations: [Alteration; 7] },
     Language,
 }
 
@@ -46,6 +47,7 @@ pub enum ParamType {
     String,         // a string or bare word - `"treble"` / `treble`
     Fraction,       // `3/4`
     NumbersList,    // numbers separated by commas - `2,2` or `4`
+    Mode,           // the name of a mode - `\major`
 }
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]

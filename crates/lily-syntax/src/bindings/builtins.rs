@@ -31,11 +31,15 @@ impl Bindings for Builtins {
                 Param::optional(ParamType::NumbersList),
                 Param::required(ParamType::Fraction),
             ]),
+            "key" => function(&[
+                Param::required(ParamType::Pitch),
+                Param::required(ParamType::Mode),
+            ]),
             "language" => Binding::Language,
             "breve" => Binding::Duration { log: -1 },
             "longa" => Binding::Duration { log: -2 },
             "maxima" => Binding::Duration { log: -3 },
-            _ => return None,
+            _ => return mode(name),
         };
         Some(binding)
     }
@@ -56,6 +60,20 @@ impl Bindings for Builtins {
         };
         LanguageChange::Switched
     }
+}
+
+fn mode(name: &str) -> Option<Binding> {
+    let changes = match name {
+        "major" | "ionian" => [0, 0, 0, 0, 0, 0, 0],
+        "dorian" => [0, 0, -1, 0, 0, 0, -1],
+        "phrygian" => [0, -1, -1, 0, 0, -1, -1],
+        "lydian" => [0, 0, 0, 1, 0, 0, 0],
+        "mixolydian" => [0, 0, 0, 0, 0, 0, -1],
+        "minor" | "aeolian" => [0, 0, -1, 0, 0, -1, -1],
+        "locrian" => [0, -1, -1, 0, -1, -1, -1],
+        _ => return None,
+    };
+    Some(Binding::Mode { alterations: changes.map(|halves| Alteration::new(halves, 2)) })
 }
 
 /// A letter, then `is` or `es` for each half step up or down, and `ih` or `eh` for a

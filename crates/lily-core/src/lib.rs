@@ -2,6 +2,7 @@
 
 mod duration;
 mod grob;
+mod key;
 mod layout;
 mod lower;
 mod markup;
