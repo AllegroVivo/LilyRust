@@ -72,6 +72,8 @@ impl Lexer {
             b',' => TokenKind::Comma,
             b'.' => TokenKind::Dot,
             b'*' => TokenKind::Star,
+            b'!' => TokenKind::Exclamation,
+            b'?' => TokenKind::Question,
             b'<' if self.eat(b'<') => TokenKind::DoubleAngleOpen,
             b'>' if self.eat(b'>') => TokenKind::DoubleAngleClose,
             _ => TokenKind::Other,

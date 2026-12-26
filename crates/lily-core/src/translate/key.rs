@@ -1,4 +1,4 @@
-use super::{ContextId, Source, Translation, Translator};
+use super::{ContextId, Translation, Translator};
 use crate::key::{self, Sign};
 use crate::{GrobId, Music, Rational, Symbol, Value};
 
@@ -13,17 +13,11 @@ pub(super) struct KeySignatures {
     event: Option<Music>,
     /// The signs in effect before it.
     last: Vec<Sign>,
-    /// Whether it has warned about a note that needs an accidental.
-    warned: bool,
 }
 
 impl Translator for KeySignatures {
     fn listens_to(&self) -> &'static [&'static str] {
         &["key-change-event"]
-    }
-
-    fn acknowledges(&self) -> &'static [&'static str] {
-        &["note-head-interface"]
     }
 
     fn listen(
@@ -77,27 +71,6 @@ impl Translator for KeySignatures {
         });
         if !self.last.is_empty() {
             make(cx, context, "KeyCancellation", &self.last, event);
-        }
-    }
-
-    fn acknowledge(
-        &mut self,
-        cx: &mut Translation,
-        context: ContextId,
-        head: GrobId,
-        _: &'static str,
-        _: Source,
-    ) {
-        let Some(pitch) = cx.grobs().event(head).and_then(Music::pitch) else {
-            return;
-        };
-        let signs = key::signs(cx.get(context, Symbol::new("keyAlterations")));
-        if self.warned || pitch.alteration() == key::alteration(&signs, pitch.step().into()) {
-            return;
-        }
-        self.warned = true;
-        if let Some(origin) = cx.grobs().origin(head) {
-            cx.warning(origin, "accidentals aren't drawn yet")
         }
     }
 }

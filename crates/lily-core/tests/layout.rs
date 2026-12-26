@@ -15,8 +15,8 @@ use std::sync::LazyLock;
 
 use lily_core::{
     Axis, ContextId, Engraving, GrobId, GrobKind, Grobs, Interval, Layout, Metrics, Moment, Part,
-    Rational, Source, Stencil, Symbol, Translation, Translator, Typesetter, engrave, lower,
-    smufl_name, translate,
+    PlacedColumn, Rational, Source, Stencil, Symbol, Translation, Translator, Typesetter, engrave,
+    lower, smufl_name, translate,
 };
 use lily_font::{BBox, EngravingDefaults, Font, Point};
 use lily_syntax::{Builtins, Diagnostics, Severity, SourceMap, parse};
@@ -49,16 +49,20 @@ const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("key-rare"),
     fixture!("pickup"),
     fixture!("measures"),
+    fixture!("accidental-layout"),
 ];
 
-/// Where we differ from LilyPond on purpose (D38), and by how much at most: a clef's number
-/// is next to the clef's box, not its outline, and dashes are centred on the staff lines.
+/// Where we differ from LilyPond on purpose, and by how much at most: a clef's number is next
+/// to the clef's box, not its outline, and dashes are centred on the staff lines (D38).
+/// Accidentals are placed by their boxes too, which only shows for some glyphs (D41).
 const LOOSE: &[(&str, &str, f64)] = &[
     ("clef-changes", "ClefModifier@3/2", 0.005),
     ("clef-changes", "ClefModifier@4", 0.041),
     ("clef-changes", "VerticalAxisGroup@0", 0.041),
     ("bar-lines", "BarLine@9", 0.1),
     ("bar-lines", "BarLine@77/4", 0.1),
+    ("accidental-layout", "Accidental@25/2", 0.018),
+    ("accidental-layout", "Accidental@53/4", 0.048),
 ];
 
 fn tolerance(fixture: &str, label: &str) -> f64 {
@@ -335,7 +339,8 @@ fn print(engraving: &Engraving, labels: &[(GrobId, String)], sources: &SourceMap
 }
 
 /// What a line says. A DotColumn's X extent is left out: LilyPond works it out too early for
-/// a rest's dots, and the Dots in it have their own.
+/// a rest's dots, and the Dots in it have their own. An AccidentalPlacement's is left out too.
+/// Ours is empty, and the accidentals in it have their own.
 fn fields(line: &str) -> Fields {
     let mut words = line.split_whitespace();
     let label = words.next().expect("a label").to_string();
@@ -348,7 +353,9 @@ fn fields(line: &str) -> Fields {
             },
             word => Some(vec![number(word)]),
         };
-        if key != "X" || !label.starts_with("DotColumn@") {
+        let groups = ["DotColumn@", "AccidentalPlacement@"];
+        let is_group = groups.iter().any(|group| label.starts_with(group));
+        if key != "X" || !is_group {
             fields.push((key.to_string(), value));
         }
     }
@@ -585,10 +592,7 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     let mut out = String::new();
     for text in [
         "{ c'4 d'2. }",
-        "{ c'4 cis' ees' c'8 fis' }",
-        r"{ \key d \major cis'4 fis' \key c \major c' fis' }",
-        r"{ \key ees \major ees'4 e' ees' cis' }",
-        r"<< { \key d \major fis'2 g' } { \key f \major bes'2 b' } >>",
+        "{ c'4 cis' ees'! c'8 fisis'? }",
         r"{ \key ceses \minor c''1 \key bisis \lydian b' }",
         r"{ r4 c'4 c'16 c'8 }",
         r#"{ c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }"#,
@@ -614,18 +618,9 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     }
     insta::assert_snapshot!(out, @r#"
     { c'4 d'2. }
-    { c'4 cis' ees' c'8 fis' }
-        cis': accidentals aren't drawn yet
+    { c'4 cis' ees'! c'8 fisis'? }
         c'8: flags and beams aren't drawn yet
-    { \key d \major cis'4 fis' \key c \major c' fis' }
-        fis': accidentals aren't drawn yet
-    { \key ees \major ees'4 e' ees' cis' }
-        e': accidentals aren't drawn yet
-    << { \key d \major fis'2 g' } { \key f \major bes'2 b' } >>
-        b': accidentals aren't drawn yet
-        -: staves are drawn overlapping for now
     { \key ceses \minor c''1 \key bisis \lydian b' }
-        c''1: accidentals aren't drawn yet
         \key ceses \minor: key signatures are drawn without signs past double sharps and flats
     { r4 c'4 c'16 c'8 }
         c'16: flags and beams aren't drawn yet
@@ -639,6 +634,93 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     << { c''4 } { c'4 } { c'4 } >>
         -: staves are drawn overlapping for now
     "#);
+}
+
+/// How accidentals at one moment are stacked: how far each is from the notes, and its height
+/// (D41). LilyPond places them in the same order, but closer, since it follows their outlines.
+/// The skip keeps the notes in one staff.
+#[test]
+fn accidentals_are_stacked_by_their_boxes() {
+    let mut out = String::new();
+    for text in [
+        "{ s4 << cis'4 gis' >> }",
+        "{ s4 << ces'4 ees' ges' bes' >> }",
+        "{ s4 << fis'4 bes' dis'' ges'' >> }",
+        "{ s4 << cis'4 bis' >> }",
+        "{ s4 << cis'4 cis'' ees'' >> }",
+        "{ s4 << ees'4 ees'? >> }",
+        "{ s4 << ees'4 ees' >> }",
+        "{ s4 << cis'4 c'! >> }",
+    ] {
+        writeln!(out, "{text}").unwrap();
+        for line in probed(text).lines().filter(|line| line.starts_with("Accidental")) {
+            if let [label, "col", x, _, _, "staff", y, ..] =
+                line.split_whitespace().collect::<Vec<_>>()[..]
+                && !label.starts_with("AccidentalPlacement")
+            {
+                writeln!(out, "    {label} {x} {y}").unwrap();
+            }
+        }
+    }
+    insta::assert_snapshot!(out);
+}
+
+/// A ledger line stops halfway to its head's accidental, but it's never longer than usual to get
+/// there. LilyPond's is the same.
+#[test]
+fn ledger_lines_do_not_reach_for_accidentals() {
+    let length = |text: &str| {
+        let grobs = laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, _, _| {
+            engrave(grobs, layout, diagnostics).grobs
+        });
+        let lines = grobs.into_iter().find(|grob| grob.name == "LedgerLineSpanner");
+        lines.and_then(|lines| lines.stencil).expect("a ledger line").extent(Axis::X).length()
+    };
+    let near = length("{ s4 cis'4 }");
+    let far = length("{ s4 << cis'4 gis' >> }");
+    let plain = length("{ s4 c'4 }");
+    assert!((plain - near - 0.151).abs() < 0.001, "{plain} and {near}");
+    assert!((plain - far).abs() < 0.001, "{plain} and {far}");
+}
+
+/// The columns of `text` with LilyPond's metrics.
+fn columns(text: &str) -> Vec<PlacedColumn> {
+    laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, _, _| {
+        engrave(grobs, layout, diagnostics).columns
+    })
+}
+
+/// How close accidentals and dots get to what's before or after them: how far LilyPond puts a
+/// moment's last column from the one before it.
+#[test]
+fn gaps_around_accidentals_match_lilypond() {
+    let cases = [
+        // A bar line keeps an accidental away up to a staff space past its ends.
+        ("{ b'1 ges?1 }", (1, 1), 3.2601),
+        ("{ b'1 fes?1 }", (1, 1), 2.09),
+        // It does the same with dots.
+        ("{ c'2. b'2. }", (1, 1), 2.6773),
+        ("{ c'2. c'''2. }", (1, 1), 1.8773),
+        // A clef barely reaches past its own ends, even where it sticks out of the staff.
+        (r"{ \clef tenor b'2 \clef treble ces'''?2 }", (1, 2), 5.122),
+        (r"{ \clef tenor b'2 \clef bass ces'?2 }", (1, 2), 3.1467),
+        (r"{ \clef tenor b'2 \clef treble cis2 }", (1, 2), 3.052),
+        // A key signature keeps them away at every height.
+        (r"{ b'2 \key g \major ges'''?2 }", (1, 2), 5.07),
+        // A note keeps them away from its ledger lines, but not from the staff.
+        ("{ a'''4 eis''?4 r2 }", (1, 4), 4.5542),
+        ("{ a'''4 dis''?4 r2 }", (1, 4), 3.38),
+        // A leap makes no difference before an accidental.
+        ("{ c'4 g'4 r2 }", (1, 4), 3.2523),
+        ("{ c'4 gis'4 r2 }", (1, 4), 3.3542),
+    ];
+    for (text, (num, den), lilypond) in cases {
+        let columns = columns(text);
+        let when = Moment::new(Rational::new(num, den));
+        let at = columns.iter().rposition(|column| column.when == when).expect("a column");
+        let gap = columns[at].x - columns[at - 1].x;
+        assert!((gap - lilypond).abs() <= 0.001, "{text}: {gap}, not {lilypond}");
+    }
 }
 
 /// Spacing rules that no fixture reaches: how far LilyPond puts a moment's first column
@@ -705,9 +787,7 @@ fn gaps_match_lilypond() {
         ("{ \\partial 1*2 c'1*2 | c'1 }", (2, 1), 6.06),
     ];
     for (text, (num, den), lilypond) in cases {
-        let columns = laid_out(text, &*EMMENTALER, |grobs, layout, diagnostics, _, _| {
-            engrave(grobs, layout, diagnostics).columns
-        });
+        let columns = columns(text);
         let when = Moment::new(Rational::new(num, den));
         let at = columns.iter().position(|column| column.when == when).expect("a column");
         let gap = columns[at].x - columns[at - 1].x;

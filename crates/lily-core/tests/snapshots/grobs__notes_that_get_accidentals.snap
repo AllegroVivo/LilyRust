@@ -1,0 +1,62 @@
+---
+source: crates/lily-core/tests/grobs.rs
+expression: out
+---
+{ cis'4 cis' c' cis'' | cis'4 cis'' c'' c' }
+    0:cis'4 1/2:c' 3/4:cis'' 1:cis'4 5/4:cis'' 3/2:c'' 7/4:c'
+{ \key g \major fis'4 f' fis' g' | f' fis' f'' fis'' }
+    1/4:f' 1/2:fis' 1:f' 5/4:fis' 3/2:f'' 7/4:fis''
+{ ces''4 ceses'' ces'' c'' | cisis'' cis'' cis'' cih'' | ceses''4 cis'' r c'' }
+    0:ces''4 1/4:ceses'' 1/2:ces''+ 3/4:c'' 1:cisis'' 5/4:cis''+ 7/4:cih''+ 2:ceses''4 9/4:cis'' 11/4:c''
+{ \key fes \major beses'4 bes' b' beses' | bes'1 }
+    1/4:bes'+ 1/2:b' 3/4:beses' 1:bes'1+
+{ cih'4 cis' cisih' c' | ceh' ces' ceseh' ceh' }
+    0:cih'4 1/4:cis' 1/2:cisih' 3/4:c' 1:ceh' 5/4:ces' 3/2:ceseh' 7/4:ceh'+
+{ cis'8 r c' s cis' 8 c'4 8 8 }
+    0:cis'8 1/4:c' 1/2:cis' 8 5/8:c'4
+{ \relative { cis'4 d cis' cis, } }
+    0:cis'4 1/2:cis'
+{ cis'4 \key c \major cis' \key g \major cis' fis' }
+    0:cis'4 1/2:cis'
+{ \key d \major c'4 \key d \major c' cis' \key c \major c' }
+    0:c'4 1/4:c' 1/2:cis'
+{ ces''4 \key g \major ceses'' \key c \major ces'' ces'' }
+    0:ces''4 1/4:ceses'' 1/2:ces''
+{ cis'4 d' \clef bass cis' d' | cis' c' \clef alto c' c' }
+    0:cis'4 1/2:cis' 1:cis' 5/4:c'
+{ \key g \major f'4 fis' \clef "treble_8" f' fis' }
+    0:f'4 1/4:fis' 1/2:f' 3/4:fis'
+{ \key g \major f'4 \clef "treble_8" fis' \clef treble fis' f' }
+    0:f'4 1/4:fis' 3/4:f'
+{ ceses''4 \clef bass ces'' ces'' ceses'' }
+    0:ceses''4 1/4:ces'' 3/4:ceses''
+{ cis'4 \clef bass \clef treble cis' \clef treble cis' \clef "treble_8" cis' }
+    0:cis'4 1/4:cis' 3/4:cis'
+{ \clef "treble_8" cis'4 \clef "treble_(8)" cis' cis' c' }
+    0:cis'4 3/4:c'
+{ \clef alto cis'4 \clef tenor cis' \clef bass cis' cis' }
+    0:cis'4 1/4:cis' 1/2:cis'
+{ cis'4 \clef bass \key g \major cis' \key c \major \clef treble cis' cis' }
+    0:cis'4 1/4:cis' 1/2:cis'
+{ \partial 4 cis'4 | cis'2 cis' | c'1 }
+    0:cis'4 1/4:cis'2
+{ \partial 2 cis'4 \partial 4 cis' | cis'1 }
+    0:cis'4 1/2:cis'1
+{ cis'2 \partial 4 cis'4 | cis'1 }
+    0:cis'2 3/4:cis'1
+{ cis'1. cis'2 | c'1 }
+    0:cis'1. 3/2:cis'2
+{ \time 3/4 cis'2 \time 2/4 cis'4 | cis'2 }
+    0:cis'2 3/4:cis'2
+<< { cis'4 c' } { c'4 cis' } >>
+    0:cis'4 1/4:c' 1/4:cis'
+{ s4 << { cis'4 c' } { c'4 cis' } >> }
+    1/4:cis'4 1/2:c'
+{ s4 << { c'4 cis' } { cis'4 c' } >> }
+    1/4:cis'4 1/2:cis'
+{ s4 << { c'4 c' } { cis'4 cis' } >> }
+    1/4:cis'4 1/2:cis'
+{ s4 << { fis'4 fis' } { cis''4 c'' } { fis''4 f' } >> }
+    1/4:fis'4 1/4:cis''4 1/4:fis''4 1/2:c'' 1/2:f'
+{ s4 << { cis'4 cis' } { cis'8 cis' c' cis' } >> }
+    1/4:cis'4 1/4:cis'8 1/2:c'

@@ -1,0 +1,33 @@
+---
+source: crates/lily-core/tests/layout.rs
+expression: out
+---
+{ s4 << cis'4 gis' >> }
+    Accidental@1/4#1 -2.7500 -3.0000
+    Accidental@1/4#2 -1.4500 -1.0000
+{ s4 << ces'4 ees' ges' bes' >> }
+    Accidental@1/4#1 -1.1500 -3.0000
+    Accidental@1/4#2 -3.3900 -2.0000
+    Accidental@1/4#3 -2.2700 -1.0000
+    Accidental@1/4#4 -1.1500 0.0000
+{ s4 << fis'4 bes' dis'' ges'' >> }
+    Accidental@1/4#1 -1.4500 -1.5000
+    Accidental@1/4#2 -3.7500 0.0000
+    Accidental@1/4#3 -2.7500 1.0000
+    Accidental@1/4#4 -1.1500 2.5000
+{ s4 << cis'4 bis' >> }
+    Accidental@1/4#1 -1.4500 -3.0000
+    Accidental@1/4#2 -1.4500 0.0000
+{ s4 << cis'4 cis'' ees'' >> }
+    Accidental@1/4#1 -1.4500 -3.0000
+    Accidental@1/4#2 -2.5700 0.5000
+    Accidental@1/4#3 -1.1500 1.5000
+{ s4 << ees'4 ees'? >> }
+    Accidental@1/4 -1.1500 -2.0000
+    AccidentalCautionary@1/4 -2.8700 -2.0000
+{ s4 << ees'4 ees' >> }
+    Accidental@1/4#1 -1.1500 -2.0000
+    Accidental@1/4#2 -1.1500 -2.0000
+{ s4 << cis'4 c'! >> }
+    Accidental@1/4#1 -1.4500 -3.0000
+    Accidental@1/4#2 -2.3167 -3.0000

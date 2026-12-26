@@ -56,7 +56,9 @@ impl Printer<'_> {
                 self.nested(|p| block.items().for_each(|item| p.item(item)));
             },
             Music::Note(note) => {
-                self.line(note.syntax(), String::new());
+                let marks = [(note.is_forced(), "forced"), (note.is_cautionary(), "cautionary")];
+                let marks = marks.iter().filter(|(is_on, _)| *is_on).map(|(_, mark)| *mark);
+                self.line(note.syntax(), marks.collect::<Vec<_>>().join(", "));
                 self.nested(|p| {
                     if let Some(pitch) = note.pitch() {
                         p.pitch(pitch);

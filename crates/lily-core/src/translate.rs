@@ -1,3 +1,4 @@
+mod accidental;
 mod axis_group;
 mod bar;
 mod barnumber;

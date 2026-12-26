@@ -80,7 +80,12 @@ impl Translator for PaperColumns {
         let grobs = cx.grobs_mut();
         for item in self.items.drain(..) {
             let column = if grobs.is_non_musical(item) { command } else { musical };
-            grobs.add_element(column, item, &[Axis::X]);
+            if grobs.has_interface(item, "accidental-placement-interface") {
+                grobs.set_parent(item, Axis::X, column);
+                grobs.push_object(column, Symbol::new("conditional-elements"), item);
+            } else if !grobs.has_interface(item, "accidental-interface") {
+                grobs.add_element(column, item, &[Axis::X]);
+            }
         }
         if forbidden {
             let never = Value::List(Rc::from([]));

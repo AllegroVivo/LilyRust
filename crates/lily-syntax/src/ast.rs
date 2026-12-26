@@ -112,6 +112,18 @@ impl Note {
     pub fn duration(&self) -> Option<Duration> {
         child(&self.0)
     }
+
+    pub fn is_forced(&self) -> bool {
+        self.has_mark(TokenKind::Exclamation)
+    }
+
+    pub fn is_cautionary(&self) -> bool {
+        self.has_mark(TokenKind::Question)
+    }
+
+    fn has_mark(&self, mark: TokenKind) -> bool {
+        tokens(&self.0).filter(|t| t.kind() == mark).count() % 2 == 1
+    }
 }
 
 impl Rest {

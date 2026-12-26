@@ -108,26 +108,50 @@ impl Parser<'_> {
         self.depth -= 1;
     }
 
-    /// A note: a pitch, a duration, or both.
+    /// A note: a pitch with any `!` or `?` after it, a duration, or both.
     fn note(&mut self) {
         self.start(NodeKind::Note);
         let pitched = self.at(TokenKind::Word);
         if pitched {
             self.pitch();
+            self.accidental_marks(TokenKind::Exclamation);
+            self.accidental_marks(TokenKind::Question);
+            self.late_octave_marks("badly placed octave marks");
         }
         if self.starts_duration() {
             self.duration();
-            if pitched && self.at_octave_mark() {
-                let token = self.peek().expect("at an octave mark");
-                self.error(token.span, "octave marks must precede duration");
-                self.start(NodeKind::Error);
-                while self.at_octave_mark() {
-                    self.bump();
-                }
-                self.finish();
+            if pitched {
+                self.late_octave_marks("octave marks must precede duration");
             }
         }
         self.finish();
+    }
+
+    /// Keeps octave marks that aren't right after the note name in an `Error` node.
+    fn late_octave_marks(&mut self, message: &str) {
+        if !self.at_octave_mark() {
+            return;
+        }
+        let token = self.peek().expect("at an octave mark");
+        self.error(token.span, message);
+        self.start(NodeKind::Error);
+        while self.at_octave_mark() {
+            self.bump();
+        }
+        self.finish();
+    }
+
+    fn accidental_marks(&mut self, mark: TokenKind) {
+        let mut is_on = false;
+        while self.at(mark) {
+            let token = self.bump();
+            if is_on {
+                let text = self.text(token);
+                let message = format!("this `{text}' cancels out the `{text}' before it");
+                self.diagnostics.warning(token.span, message);
+            }
+            is_on = !is_on;
+        }
     }
 
     /// A note name and its octave marks.

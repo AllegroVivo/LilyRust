@@ -12,6 +12,7 @@
 % as (event <its first class> <line>:<column>), and markup as the markup macro takes it.
 % Contexts are numbered as trace.ily numbers them.
 % Properties that layout works out from others, or that we don't keep yet, are left out.
+% LilyPond groups accidental-grobs by staff step, and this prints them in one list.
 
 #(define grobs-left-out
    '(; Worked out when read.
@@ -84,6 +85,10 @@
           (format #f "(~a . ~a)" (grobs-value (car value) labels) (grobs-value (cdr value) labels)))
          (else (format #f "~s" value))))
 
+#(define (grobs-accidentals groups labels)
+   (format #f "[~{~a~^ ~}]"
+           (sort (map (lambda (grob) (grobs-ref grob labels)) (append-map cdr groups)) string<?)))
+
 % What was set on `grob`: properties that differ from its defaults, and objects.
 #(define (grobs-set grob labels)
    (filter-map
@@ -96,8 +101,10 @@
              (cond ((and (or default (not (null? data)))
                          (not (and default (equal? (cdr default) data))))
                     (format #f "  ~a ~a\n" name (grobs-value data labels)))
-                   ((not (null? object)) (format #f "  ~a ~a\n" name (grobs-value object labels)))
-                   (else #f)))))
+                   ((null? object) #f)
+                   ((eq? name 'accidental-grobs)
+                    (format #f "  ~a ~a\n" name (grobs-accidentals object labels)))
+                   (else (format #f "  ~a ~a\n" name (grobs-value object labels)))))))
     grobs-names))
 
 #(define (grobs-translator source)

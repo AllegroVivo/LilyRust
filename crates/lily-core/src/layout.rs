@@ -16,6 +16,7 @@
 //!
 //! See D33 (layout) and D34 (stencils) in `docs/decisions.md`.
 
+pub(crate) mod accidental;
 pub(crate) mod axis_group;
 pub(crate) mod bar;
 pub(crate) mod break_align;

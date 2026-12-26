@@ -197,7 +197,7 @@ fn comments() {
 #[test]
 fn punctuation() {
     assert_eq!(
-        lex("{ } << >> < > | ' , . * = ~"),
+        lex("{ } << >> < > | ' , . * ! ? = ~"),
         [
             (K::LBrace, "{"),
             (K::RBrace, "}"),
@@ -210,6 +210,8 @@ fn punctuation() {
             (K::Comma, ","),
             (K::Dot, "."),
             (K::Star, "*"),
+            (K::Exclamation, "!"),
+            (K::Question, "?"),
             (K::Other, "="),
             (K::Other, "~"),
         ]

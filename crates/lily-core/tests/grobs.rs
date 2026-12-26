@@ -57,6 +57,9 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("partials"),
     grobs!("mid-measure"),
     grobs!("measures"),
+    grobs!("accidentals"),
+    grobs!("accidental-marks"),
+    grobs!("accidental-layout"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");
@@ -365,6 +368,61 @@ fn dot_offsets() {
     NoteHead: X-offset Y-offset
     Rest: Y-offset
     ");
+}
+
+/// Each case, then when each note that gets an accidental starts. A `+` means there's a
+/// natural in front of the accidental. LilyPond 2.24.4 makes the same ones.
+#[test]
+fn notes_that_get_accidentals() {
+    let mut out = String::new();
+    for text in [
+        r#"{ cis'4 cis' c' cis'' | cis'4 cis'' c'' c' }"#,
+        r#"{ \key g \major fis'4 f' fis' g' | f' fis' f'' fis'' }"#,
+        r#"{ ces''4 ceses'' ces'' c'' | cisis'' cis'' cis'' cih'' | ceses''4 cis'' r c'' }"#,
+        r#"{ \key fes \major beses'4 bes' b' beses' | bes'1 }"#,
+        r#"{ cih'4 cis' cisih' c' | ceh' ces' ceseh' ceh' }"#,
+        r#"{ cis'8 r c' s cis' 8 c'4 8 8 }"#,
+        r#"{ \relative { cis'4 d cis' cis, } }"#,
+        r#"{ cis'4 \key c \major cis' \key g \major cis' fis' }"#,
+        r#"{ \key d \major c'4 \key d \major c' cis' \key c \major c' }"#,
+        r#"{ ces''4 \key g \major ceses'' \key c \major ces'' ces'' }"#,
+        r#"{ cis'4 d' \clef bass cis' d' | cis' c' \clef alto c' c' }"#,
+        r#"{ \key g \major f'4 fis' \clef "treble_8" f' fis' }"#,
+        r#"{ \key g \major f'4 \clef "treble_8" fis' \clef treble fis' f' }"#,
+        r#"{ ceses''4 \clef bass ces'' ces'' ceses'' }"#,
+        r#"{ cis'4 \clef bass \clef treble cis' \clef treble cis' \clef "treble_8" cis' }"#,
+        r#"{ \clef "treble_8" cis'4 \clef "treble_(8)" cis' cis' c' }"#,
+        r#"{ \clef alto cis'4 \clef tenor cis' \clef bass cis' cis' }"#,
+        r#"{ cis'4 \clef bass \key g \major cis' \key c \major \clef treble cis' cis' }"#,
+        r#"{ \partial 4 cis'4 | cis'2 cis' | c'1 }"#,
+        r#"{ \partial 2 cis'4 \partial 4 cis' | cis'1 }"#,
+        r#"{ cis'2 \partial 4 cis'4 | cis'1 }"#,
+        r#"{ cis'1. cis'2 | c'1 }"#,
+        r#"{ \time 3/4 cis'2 \time 2/4 cis'4 | cis'2 }"#,
+        r#"<< { cis'4 c' } { c'4 cis' } >>"#,
+        r#"{ s4 << { cis'4 c' } { c'4 cis' } >> }"#,
+        r#"{ s4 << { c'4 cis' } { cis'4 c' } >> }"#,
+        r#"{ s4 << { c'4 c' } { cis'4 cis' } >> }"#,
+        r#"{ s4 << { fis'4 fis' } { cis''4 c'' } { fis''4 f' } >> }"#,
+        r#"{ s4 << { cis'4 cis' } { cis'8 cis' c' cis' } >> }"#,
+    ] {
+        let (signs, grobs) = seen(text, &["accidental-interface"]);
+        write!(out, "{text}\n   ").unwrap();
+        for sign in signs {
+            let head = grobs.parent(sign, Axis::Y).expect("a head");
+            let column = grobs.parent(head, Axis::X).expect("a NoteColumn");
+            let column = grobs.parent(column, Axis::X).expect("a PaperColumn");
+            let Some(Value::Moment(when)) = grobs.get(column, Symbol::new("when")) else {
+                panic!("a column has a time");
+            };
+            let span = grobs.origin(sign).expect("a note");
+            let note = &text[span.start as usize..span.end as usize];
+            let restores = grobs.get(sign, Symbol::new("restore-first")).is_some();
+            write!(out, " {:?}:{note}{}", when.main(), if restores { "+" } else { "" }).unwrap();
+        }
+        out.push('\n');
+    }
+    insta::assert_snapshot!(out);
 }
 
 /// The System's left bound doesn't become its X parent, as a spanner's does. It has no

@@ -2,5 +2,5 @@
 # them. regen.py makes LilyPond use only these for the .grobs.txt files, and the grob
 # tests check that Layout::default() has exactly these.
 Score: Paper_column_engraver Staff_collecting_engraver Timing_translator System_start_delimiter_engraver Break_align_engraver Spacing_engraver Vertical_align_engraver Bar_number_engraver
-Staff: Bar_engraver Separating_line_group_engraver Dot_column_engraver Staff_collecting_engraver Clef_engraver Key_engraver Time_signature_engraver Ledger_line_engraver Staff_symbol_engraver Axis_group_engraver
+Staff: Bar_engraver Separating_line_group_engraver Dot_column_engraver Staff_collecting_engraver Clef_engraver Key_engraver Time_signature_engraver Ledger_line_engraver Staff_symbol_engraver Accidental_engraver Axis_group_engraver
 Voice: Note_heads_engraver Dots_engraver Rest_engraver Stem_engraver Rhythmic_column_engraver Note_spacing_engraver

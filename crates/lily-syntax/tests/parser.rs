@@ -128,6 +128,80 @@ fn durations() {
     "#);
 }
 
+/// `!` comes before `?`, and both before the duration.
+#[test]
+fn accidental_marks() {
+    insta::assert_snapshot!(check("{ c'!4 c ? 8 c!? }"), @r#"
+    File @0..18
+      Sequential @0..18
+        LBrace @0..1 "{"
+        Whitespace @1..2 " "
+        Note @2..6
+          Pitch @2..4
+            Word @2..3 "c" -> NoteName(0, 0/1)
+            Quote @3..4 "'"
+          Exclamation @4..5 "!"
+          Duration @5..6
+            Unsigned @5..6 "4"
+        Whitespace @6..7 " "
+        Note @7..12
+          Pitch @7..8
+            Word @7..8 "c" -> NoteName(0, 0/1)
+          Whitespace @8..9 " "
+          Question @9..10 "?"
+          Whitespace @10..11 " "
+          Duration @11..12
+            Unsigned @11..12 "8"
+        Whitespace @12..13 " "
+        Note @13..16
+          Pitch @13..14
+            Word @13..14 "c" -> NoteName(0, 0/1)
+          Exclamation @14..15 "!"
+          Question @15..16 "?"
+        Whitespace @16..17 " "
+        RBrace @17..18 "}"
+    "#);
+}
+
+/// LilyPond cancels them out too, but says nothing about it.
+#[test]
+fn repeated_accidental_marks() {
+    let mut out = String::new();
+    for text in ["{ c!! }", "{ c!!! }", "{ c?? }", "{ c!??4 }", "{ c!!!! }"] {
+        let (parse, diagnostics) = parse_text(text);
+        write!(out, "{}{diagnostics}", common::views::views(&parse)).unwrap();
+    }
+    insta::assert_snapshot!(out, @"
+    File @0..7
+      Sequential @0..7
+        Note @2..5
+          Pitch @2..3 c = step 0, alter 0/1, octave 0
+    1:5: warning: this `!' cancels out the `!' before it
+    File @0..8
+      Sequential @0..8
+        Note @2..6 forced
+          Pitch @2..3 c = step 0, alter 0/1, octave 0
+    1:5: warning: this `!' cancels out the `!' before it
+    File @0..7
+      Sequential @0..7
+        Note @2..5
+          Pitch @2..3 c = step 0, alter 0/1, octave 0
+    1:5: warning: this `?' cancels out the `?' before it
+    File @0..9
+      Sequential @0..9
+        Note @2..7 forced
+          Pitch @2..3 c = step 0, alter 0/1, octave 0
+          Duration @6..7 4 = log 2
+    1:6: warning: this `?' cancels out the `?' before it
+    File @0..9
+      Sequential @0..9
+        Note @2..7
+          Pitch @2..3 c = step 0, alter 0/1, octave 0
+    1:5: warning: this `!' cancels out the `!' before it
+    1:7: warning: this `!' cancels out the `!' before it
+    ");
+}
+
 #[test]
 fn rests_skips_and_bar_checks() {
     insta::assert_snapshot!(check("<< r4 s2. | r >>"), @r#"

@@ -57,7 +57,7 @@ pub(super) fn is_drawn(grobs: &Grobs, item: GrobId) -> bool {
 /// The glyph for an alteration, or `None` if there isn't one.
 ///
 /// There's one for every quarter tone from a double flat to a double sharp.
-fn glyph(alteration: Rational) -> Option<&'static str> {
+pub(super) fn glyph(alteration: Rational) -> Option<&'static str> {
     Some(match (alteration.num(), alteration.den()) {
         (-1, 1) => "accidentals.flatflat",
         (-3, 4) => "accidentals.mirroredflat.flat",

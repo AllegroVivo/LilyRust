@@ -12,7 +12,7 @@
 //! for the notes comes after it. Distances are in staff spaces and lengths of time are in
 //! whole notes.
 //!
-//! D33, D38 and D40 in `docs/decisions.md` have the rules, how they were found, and the known
+//! D33, D38, D40, D41 in `docs/decisions.md` have the rules, how they were found, and the known
 //! differences from LilyPond.
 
 use super::{Interval, Typesetter, bar, break_align, staff_symbol, stem};
@@ -30,6 +30,12 @@ const PADDING: f64 = 0.3;
 const EXTRA_WIDTH: Interval = Interval { start: -0.1, end: 0.1 };
 /// How far a musical item's box is stretched up and down.
 const EXTRA_HEIGHT: f64 = 0.23;
+/// How far past its ends a bar line keeps accidentals and dots away.
+const BAR_REACH: f64 = 1.0;
+/// How far past its ends a clef keeps accidentals away.
+const CLEF_REACH: f64 = 0.1;
+/// The height of the first ledger line above the middle of the staff.
+const LEDGER: f64 = 3.0;
 /// The length of stem that corrections are counted in.
 const STEM: f64 = 3.5;
 /// How far a column that draws nothing goes before the next one.
@@ -203,7 +209,8 @@ fn can_break(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
 /// - A bar line is measured to its left edge. An up stem before it adds a little room and a
 ///   down stem takes some away.
 /// - Stems in opposite directions do the same by how much height they share. Stems in the same
-///   direction get more room for a leap up and less for a leap down.
+///   direction get more room for a leap up and less for a leap down, unless `right` has an
+///   accidental.
 /// - A clef, key signature or time signature moves closer to the notes.
 fn note_spacing(
     ts: &mut Typesetter<'_>,
@@ -235,7 +242,7 @@ fn note_spacing(
         if stem.direction != next.direction {
             let shared = stem.y.overlap(next.y).length();
             space += stem.direction * correction * shared / STEM;
-        } else if rise.abs() > 1.0 {
+        } else if rise.abs() > 1.0 && signs(ts, right).is_empty() {
             let correction = ts.number(wish, "same-direction-correction").unwrap_or(0.0);
             space += correction * rise.signum();
         }
@@ -383,12 +390,15 @@ fn gap(ts: &mut Typesetter<'_>, left: GrobId, right: GrobId) -> f64 {
 ///
 /// Only boxes that share some height count. The result is 0 if nothing is in the way.
 fn gap_after(ts: &mut Typesetter<'_>, items: &[GrobId], right: GrobId) -> f64 {
-    let next = ts.array(right, "elements");
-    let (left, right) = (boxes(ts, items), boxes(ts, &next));
+    let mut next = ts.array(right, "elements");
+    next.extend(signs(ts, right));
     let mut gap = 0.0;
-    for [x, y] in &left {
-        for [next_x, next_y] in &right {
-            if !y.overlap(*next_y).is_empty() {
+    for &item in items {
+        for &next in &next {
+            if let Some([x, y]) = bounds(ts, item, next)
+                && let Some([next_x, next_y]) = bounds(ts, next, item)
+                && !y.overlap(next_y).is_empty()
+            {
                 gap = f64::max(gap, x.end - next_x.start);
             }
         }
@@ -396,45 +406,62 @@ fn gap_after(ts: &mut Typesetter<'_>, items: &[GrobId], right: GrobId) -> f64 {
     gap
 }
 
-/// The box around each live item that has a stencil.
+/// The accidentals in `column`.
+fn signs(ts: &mut Typesetter<'_>, column: GrobId) -> Vec<GrobId> {
+    let placements = ts.array(column, "conditional-elements");
+    placements.into_iter().flat_map(|placement| ts.array(placement, "accidental-grobs")).collect()
+}
+
+/// The box that `item` keeps `other` out of, or `None` if it's dead or has no stencil.
 ///
 /// X is counted from the item's column and includes its `extra-spacing-width`. Y is from
 /// [`height`].
-fn boxes(ts: &mut Typesetter<'_>, items: &[GrobId]) -> Vec<[Interval; 2]> {
-    let mut boxes = Vec::new();
-    for &item in items {
-        if ts.grobs().is_dead(item) || ts.stencil(item).is_none() {
-            continue;
-        }
-        let width = ts.property(item, Symbol::new("extra-spacing-width"));
-        let width = width.and_then(|width| width.interval()).unwrap_or(EXTRA_WIDTH);
-        let column = ts.column(item);
-        let x = reach(ts, item, column, Axis::X).widened(width);
-        boxes.push([x, height(ts, item)]);
+fn bounds(ts: &mut Typesetter<'_>, item: GrobId, other: GrobId) -> Option<[Interval; 2]> {
+    if ts.grobs().is_dead(item) || ts.stencil(item).is_none() {
+        return None;
     }
-    boxes
+    let width = ts.property(item, Symbol::new("extra-spacing-width"));
+    let width = width.and_then(|width| width.interval()).unwrap_or(EXTRA_WIDTH);
+    let column = ts.column(item);
+    let x = reach(ts, item, column, Axis::X).widened(width);
+    Some([x, height(ts, item, other)])
 }
 
-/// The heights where `item` keeps other items away, counted from the System.
+/// The heights where `item` keeps `other` away, counted from the System.
 ///
-/// A musical item keeps them away at its own height and a little past it. Most non-musical
-/// items such as bar lines do so at every height.
+/// A musical item keeps others away at its own height and a little past it. If it has ledger
+/// lines, it does so all the way to the one nearest the staff.
 ///
-/// Clefs and their numbers do so at their own height. If one sticks out of the staff at the
-/// top or bottom, it has no limit in that direction.
-fn height(ts: &mut Typesetter<'_>, item: GrobId) -> Interval {
-    let system = ts.system();
-    if !ts.grobs().is_non_musical(item) {
-        let extra = Interval::new(-EXTRA_HEIGHT, EXTRA_HEIGHT);
-        return reach(ts, item, system, Axis::Y).widened(extra);
-    }
-    let is_clef = ts.grobs().has_interface(item, "clef-interface")
-        || ts.grobs.has_interface(item, "clef-modifier-interface");
-    if !is_clef {
+/// Most non-musical items do so at every height. The exceptions are:
+/// - A bar line keeps accidentals and dots away only up to [`BAR_REACH`] past its ends.
+/// - Clefs and their numbers keep others away at their own height. If one sticks out of the
+///   staff at the top or bottom, it has no limit in that direction. Accidentals are only kept
+///   away up to [`CLEF_REACH`] past its ends.
+fn height(ts: &mut Typesetter<'_>, item: GrobId, other: GrobId) -> Interval {
+    let is = |grob, interface| ts.grobs().has_interface(grob, interface);
+    let is_clef = is(item, "clef-interface") || is(item, "clef-modifier-interface");
+    let is_sign = is(other, "accidental-interface");
+    // An accidental's or a dot's own height already goes `EXTRA_HEIGHT` past its ends.
+    let past = if !ts.grobs().is_non_musical(item) {
+        EXTRA_HEIGHT
+    } else if is(item, "bar-line-interface") && (is_sign || is(other, "dots-interface")) {
+        BAR_REACH - EXTRA_HEIGHT
+    } else if is_clef && is_sign {
+        CLEF_REACH - EXTRA_HEIGHT
+    } else if is_clef {
+        0.0
+    } else {
         return Interval::new(f64::NEG_INFINITY, f64::INFINITY);
+    };
+    let system = ts.system;
+    let mut y = reach(ts, item, system, Axis::Y).widened(Interval::new(-past, past));
+    let position = ts.number(item, "staff-position").unwrap_or(0.0) / 2.0;
+    if position.abs() >= LEDGER {
+        let middle = ts.coordinate(item, system, Axis::Y) - position;
+        let line = middle + position.signum() * LEDGER;
+        y = y.union(Interval::new(line, line));
     }
-    let mut y = reach(ts, item, system, Axis::Y);
-    if let Some(staff) = ts.object(item, "staff-symbol") {
+    if is_clef && !is_sign && let Some(staff) = ts.object(item, "staff-symbol") {
         let at = ts.coordinate(staff, system, Axis::Y);
         let staff = staff_symbol::height(ts, staff).shifted(at);
         if y.start < staff.start {

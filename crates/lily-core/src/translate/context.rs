@@ -6,6 +6,7 @@ use std::rc::Rc;
 use lily_font::Font;
 use lily_syntax::{Diagnostics, Span};
 
+use super::accidental::Accidentals;
 use super::axis_group::AxisGroups;
 use super::bar::BarLines;
 use super::barnumber::BarNumbers;
@@ -130,6 +131,7 @@ impl Default for Layout {
             "Time_signature_engraver",
             "Ledger_line_engraver",
             "Staff_symbol_engraver",
+            "Accidental_engraver",
             "Axis_group_engraver",
         ];
         let voice = &[
@@ -193,6 +195,9 @@ impl Default for Layout {
         });
         layout.add_translator(Symbol::new("Staff_symbol_engraver"), || {
             Box::new(StaffSymbols::default())
+        });
+        layout.add_translator(Symbol::new("Accidental_engraver"), || {
+            Box::new(Accidentals::default())
         });
         layout.add_translator(Symbol::new("Axis_group_engraver"), || Box::new(AxisGroups::default()));
         layout.add_translator(Symbol::new("Bar_engraver"), || Box::new(BarLines));

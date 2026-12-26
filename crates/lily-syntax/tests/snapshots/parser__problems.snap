@@ -28,6 +28,21 @@ expression: out
   1:8: error: syntax error, unexpected ','
 { c4 ! }
   1:6: error: syntax error, unexpected '!'
+{ c?!4 }
+  1:5: error: syntax error, unexpected '!'
+{ r!4 }
+  1:4: error: syntax error, unexpected '!'
+{ 4! }
+  1:4: error: syntax error, unexpected '!'
+\relative c'! { c }
+  1:13: error: syntax error, unexpected '!', expecting music
+{ \key c! \major c }
+  1:9: error: syntax error, unexpected '!', expecting mode such as \major
+  1:11: warning: Ignoring non-music expression
+{ c!'4 }
+  1:5: error: badly placed octave marks
+{ c ! ? '4 }
+  1:9: error: badly placed octave marks
 { c4 \( }
   1:6: error: syntax error, unexpected '\('
 c4

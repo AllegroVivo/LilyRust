@@ -3,7 +3,7 @@
 //! LilyPond says how far they reach past a head as a fraction of the head's width. SMuFL gives
 //! a length instead. [`LENGTH_FRACTION`] turns one into the other.
 //!
-//! See D33 in `docs/decisions.md`.
+//! See D33, D41 in `docs/decisions.md`.
 
 use super::{Interval, LINE_THICKNESS, Stencil, Typesetter, smufl_name};
 use crate::{Axis, GrobId, Procedure, Symbol, Value};
@@ -29,6 +29,8 @@ pub(crate) static LENGTH_FRACTION: Procedure =
 ///
 /// Each head gets its own lines, so the notes of a chord can draw the same one more than once.
 /// Nothing is drawn if the spanner has no staff.
+///
+/// The line nearest to a head stops halfway to the head's accidental if it would go past that.
 fn print(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
     let Some(staff) = ts.object(spanner, "staff-symbol") else {
         return Value::Bool(false);
@@ -48,11 +50,19 @@ fn print(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
         let extent = ts.extent(head, Axis::X).shifted(at);
         let reach = fraction * extent.length();
         let x = Interval::new(extent.start - reach, extent.end + reach);
+        let halfway = ts.object(head, "accidental-grob").map(|sign| {
+            let at = ts.coordinate(sign, spanner, Axis::X);
+            (ts.extent(sign, Axis::X).end + at + extent.start) / 2.0
+        });
         // Staff positions two apart from the first ledger line out to the head.
         let mut line = top + 2.0;
         while line <= position.abs() {
             let y = position.signum() * line / 2.0;
             let y = Interval::new(y - thickness / 2.0, y + thickness / 2.0);
+            let mut x = x;
+            if line + 2.0 > position.abs() && let Some(halfway) = halfway {
+                x.start = x.start.max(halfway);
+            }
             stencil = stencil.combined(Stencil::round_box(x, y, thickness));
             line += 2.0;
         }

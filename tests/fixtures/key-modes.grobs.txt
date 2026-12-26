@@ -147,7 +147,7 @@ VerticalAxisGroup by Staff#2/Axis_group_engraver
   Y VerticalAlignment@0
   from NonMusicalPaperColumn@0 to NonMusicalPaperColumn@6
   Y-offset #<procedure ly:grob::y-parent-positioning (_)>
-  elements [Clef@0 KeySignature@0 TimeSignature@0 LedgerLineSpanner@0 StaffSymbol@0 StemStub@0 NoteSpacing@0 NoteColumn@0 StaffSpacing@0 LeftEdge@0 KeySignature@1/4 StemStub@1/4 NoteSpacing@1/4 NoteColumn@1/4 StaffSpacing@1/4 LeftEdge@1/4 KeySignature@1/2 StemStub@1/2 NoteSpacing@1/2 NoteColumn@1/2 StaffSpacing@1/2 LeftEdge@1/2 KeySignature@3/4 StemStub@3/4 NoteSpacing@3/4 NoteColumn@3/4 StaffSpacing@3/4 LeftEdge@3/4 BarLine@1 Clef@1 KeySignature@1 KeyCancellation@1 StemStub@1 NoteSpacing@1 NoteColumn@1 StaffSpacing@1 LeftEdge@1 KeySignature@5/4 KeyCancellation@5/4 StemStub@5/4 NoteSpacing@5/4 NoteColumn@5/4 StaffSpacing@5/4 LeftEdge@5/4 KeySignature@3/2 StemStub@3/2 NoteSpacing@3/2 NoteColumn@3/2 StaffSpacing@3/2 LeftEdge@3/2 KeySignature@7/4 StemStub@7/4 NoteSpacing@7/4 NoteColumn@7/4 StaffSpacing@7/4 LeftEdge@7/4 BarLine@2 Clef@2 KeySignature@2 StemStub@2 NoteSpacing@2 NoteColumn@2 StaffSpacing@2 LeftEdge@2 BarLine@3 Clef@3 KeySignature@3 KeyCancellation@3 StemStub@3 NoteSpacing@3 NoteColumn@3 StaffSpacing@3 LeftEdge@3 KeySignature@13/4 KeyCancellation@13/4 StemStub@13/4 NoteSpacing@13/4 NoteColumn@13/4 StaffSpacing@13/4 LeftEdge@13/4 KeySignature@7/2 KeyCancellation@7/2 StemStub@7/2 NoteSpacing@7/2 NoteColumn@7/2 StaffSpacing@7/2 LeftEdge@7/2 KeySignature@15/4 KeyCancellation@15/4 StemStub@15/4 NoteSpacing@15/4 NoteColumn@15/4 StaffSpacing@15/4 LeftEdge@15/4 BarLine@4 Clef@4 KeySignature@4 StemStub@4 NoteSpacing@4 NoteColumn@4 StaffSpacing@4 LeftEdge@4 KeySignature@17/4 StemStub@17/4 NoteSpacing@17/4 NoteColumn@17/4 StaffSpacing@17/4 LeftEdge@17/4 KeySignature@9/2 KeyCancellation@9/2 StemStub@9/2 NoteSpacing@9/2 NoteColumn@9/2 StaffSpacing@9/2 LeftEdge@9/2 KeySignature@19/4 KeyCancellation@19/4 StemStub@19/4 NoteSpacing@19/4 NoteColumn@19/4 StaffSpacing@19/4 LeftEdge@19/4 BarLine@5 Clef@5 KeySignature@5 KeyCancellation@5 StemStub@5 NoteSpacing@5 NoteColumn@5 StaffSpacing@5 LeftEdge@5 KeySignature@11/2 KeyCancellation@11/2 StemStub@11/2 NoteSpacing@11/2 NoteColumn@11/2 StaffSpacing@11/2 LeftEdge@11/2 BarLine@6 Clef@6 KeySignature@6 StaffSpacing@6 LeftEdge@6]
+  elements [Clef@0 KeySignature@0 TimeSignature@0 LedgerLineSpanner@0 StaffSymbol@0 StemStub@0 NoteSpacing@0 NoteColumn@0 StaffSpacing@0 LeftEdge@0 KeySignature@1/4 StemStub@1/4 NoteSpacing@1/4 NoteColumn@1/4 StaffSpacing@1/4 LeftEdge@1/4 KeySignature@1/2 StemStub@1/2 NoteSpacing@1/2 NoteColumn@1/2 StaffSpacing@1/2 LeftEdge@1/2 KeySignature@3/4 StemStub@3/4 NoteSpacing@3/4 NoteColumn@3/4 StaffSpacing@3/4 LeftEdge@3/4 BarLine@1 Clef@1 KeySignature@1 KeyCancellation@1 StemStub@1 NoteSpacing@1 NoteColumn@1 StaffSpacing@1 LeftEdge@1 KeySignature@5/4 KeyCancellation@5/4 StemStub@5/4 NoteSpacing@5/4 NoteColumn@5/4 StaffSpacing@5/4 LeftEdge@5/4 KeySignature@3/2 StemStub@3/2 NoteSpacing@3/2 NoteColumn@3/2 StaffSpacing@3/2 LeftEdge@3/2 KeySignature@7/4 StemStub@7/4 NoteSpacing@7/4 NoteColumn@7/4 StaffSpacing@7/4 LeftEdge@7/4 BarLine@2 Clef@2 KeySignature@2 StemStub@2 NoteSpacing@2 NoteColumn@2 StaffSpacing@2 LeftEdge@2 BarLine@3 Clef@3 KeySignature@3 KeyCancellation@3 StemStub@3 NoteSpacing@3 NoteColumn@3 StaffSpacing@3 LeftEdge@3 KeySignature@13/4 KeyCancellation@13/4 StemStub@13/4 NoteSpacing@13/4 NoteColumn@13/4 StaffSpacing@13/4 LeftEdge@13/4 KeySignature@7/2 KeyCancellation@7/2 StemStub@7/2 NoteSpacing@7/2 NoteColumn@7/2 StaffSpacing@7/2 LeftEdge@7/2 KeySignature@15/4 KeyCancellation@15/4 StemStub@15/4 NoteSpacing@15/4 NoteColumn@15/4 StaffSpacing@15/4 LeftEdge@15/4 BarLine@4 Clef@4 KeySignature@4 StemStub@4 NoteSpacing@4 NoteColumn@4 StaffSpacing@4 LeftEdge@4 KeySignature@17/4 StemStub@17/4 NoteSpacing@17/4 NoteColumn@17/4 StaffSpacing@17/4 LeftEdge@17/4 KeySignature@9/2 KeyCancellation@9/2 StemStub@9/2 NoteSpacing@9/2 NoteColumn@9/2 StaffSpacing@9/2 Accidental@9/2 AccidentalPlacement@9/2 LeftEdge@9/2 KeySignature@19/4 KeyCancellation@19/4 StemStub@19/4 NoteSpacing@19/4 NoteColumn@19/4 StaffSpacing@19/4 Accidental@19/4 AccidentalPlacement@19/4 LeftEdge@19/4 BarLine@5 Clef@5 KeySignature@5 KeyCancellation@5 StemStub@5 NoteSpacing@5 NoteColumn@5 StaffSpacing@5 LeftEdge@5 KeySignature@11/2 KeyCancellation@11/2 StemStub@11/2 NoteSpacing@11/2 NoteColumn@11/2 StaffSpacing@11/2 LeftEdge@11/2 BarLine@6 Clef@6 KeySignature@6 StaffSpacing@6 LeftEdge@6]
   staff-symbol StaffSymbol@0
 @1/4
 BreakAlignGroup by Score#1/Break_align_engraver
@@ -1646,6 +1646,17 @@ StemStub by Voice#3/Stem_engraver
   cause NoteHead@17/4
   staff-symbol StaffSymbol@0
 @9/2
+Accidental by Voice#3/Note_heads_engraver
+  X AccidentalPlacement@9/2
+  Y NoteHead@9/2
+  cause NoteHead@9/2
+  staff-symbol StaffSymbol@0
+AccidentalPlacement by Staff#2/Accidental_engraver
+  X PaperColumn@9/2
+  Y VerticalAxisGroup@0
+  accidental-grobs [Accidental@9/2]
+  cause Accidental@9/2
+  staff-symbol StaffSymbol@0
 BreakAlignGroup by Score#1/Break_align_engraver
   X BreakAlignment@9/2
   Y BreakAlignment@9/2
@@ -1706,6 +1717,7 @@ NoteColumn by Voice#3/Rhythmic_column_engraver
   X PaperColumn@9/2
   Y VerticalAxisGroup@0
   cause NoteHead@9/2
+  conditional-elements [AccidentalPlacement@9/2]
   elements [NoteHead@9/2 Stem@9/2]
   note-heads [NoteHead@9/2]
   staff-symbol StaffSymbol@0
@@ -1713,6 +1725,7 @@ NoteColumn by Voice#3/Rhythmic_column_engraver
 NoteHead by Voice#3/Note_heads_engraver
   X NoteColumn@9/2
   Y NoteColumn@9/2
+  accidental-grob Accidental@9/2
   cause (event note-event 6:72)
   staff-position 7
   staff-symbol StaffSymbol@0
@@ -1727,6 +1740,7 @@ NoteSpacing by Voice#3/Note_spacing_engraver
 PaperColumn by Score#1/Paper_column_engraver
   X System
   Y System
+  conditional-elements [AccidentalPlacement@9/2]
   elements [NoteHead@9/2 Stem@9/2 StemStub@9/2 NoteSpacing@9/2 NoteColumn@9/2]
   rhythmic-location (5 . (moment "1/2"))
   shortest-playing-duration (moment "1/4")
@@ -1753,6 +1767,18 @@ StemStub by Voice#3/Stem_engraver
   cause NoteHead@9/2
   staff-symbol StaffSymbol@0
 @19/4
+Accidental by Voice#3/Note_heads_engraver
+  X AccidentalPlacement@19/4
+  Y NoteHead@19/4
+  cause NoteHead@19/4
+  restore-first #t
+  staff-symbol StaffSymbol@0
+AccidentalPlacement by Staff#2/Accidental_engraver
+  X PaperColumn@19/4
+  Y VerticalAxisGroup@0
+  accidental-grobs [Accidental@19/4]
+  cause Accidental@19/4
+  staff-symbol StaffSymbol@0
 BreakAlignGroup by Score#1/Break_align_engraver
   X BreakAlignment@19/4
   Y BreakAlignment@19/4
@@ -1813,6 +1839,7 @@ NoteColumn by Voice#3/Rhythmic_column_engraver
   X PaperColumn@19/4
   Y VerticalAxisGroup@0
   cause NoteHead@19/4
+  conditional-elements [AccidentalPlacement@19/4]
   elements [NoteHead@19/4 Stem@19/4]
   note-heads [NoteHead@19/4]
   staff-symbol StaffSymbol@0
@@ -1820,6 +1847,7 @@ NoteColumn by Voice#3/Rhythmic_column_engraver
 NoteHead by Voice#3/Note_heads_engraver
   X NoteColumn@19/4
   Y NoteColumn@19/4
+  accidental-grob Accidental@19/4
   cause (event note-event 6:92)
   staff-position 5
   staff-symbol StaffSymbol@0
@@ -1834,6 +1862,7 @@ NoteSpacing by Voice#3/Note_spacing_engraver
 PaperColumn by Score#1/Paper_column_engraver
   X System
   Y System
+  conditional-elements [AccidentalPlacement@19/4]
   elements [NoteHead@19/4 Stem@19/4 StemStub@19/4 NoteSpacing@19/4 NoteColumn@19/4]
   rhythmic-location (5 . (moment "3/4"))
   shortest-playing-duration (moment "1/4")

@@ -1,7 +1,7 @@
 use super::{GrobDef, GrobKind, Literal};
 use crate::layout::{
-    self, axis_group, bar, break_align, clef, clef_modifier, dot_column, dots, key,
-    ledger_line, noteheads, rest, spacing, staff_symbol, stem, timesignature,
+    self, accidental, axis_group, bar, break_align, clef, clef_modifier, dot_column,
+    dots, key, ledger_line, noteheads, rest, spacing, staff_symbol, stem, timesignature,
 };
 
 /// The order of break-aligned items.
@@ -38,6 +38,50 @@ const START_OF_LINE_ORDER: &[&str] = &[
 
 /// Every kind of grob, with its interfaces and defaults.
 pub(super) const GROB_DEFS: &[GrobDef] = &[
+    GrobDef {
+        name: "Accidental",
+        kind: GrobKind::Item,
+        interfaces: &[
+            "item-interface",
+            "grob-interface",
+            "accidental-interface",
+            "accidental-switch-interface",
+            "font-interface",
+            "inline-accidental-interface",
+        ],
+        defaults: &[
+            ("extra-spacing-width", Literal::Pair(-0.2, 0.0)),
+            ("stencil", Literal::Procedure(&accidental::PRINT)),
+            ("X-offset", Literal::Procedure(&layout::X_PARENT_POSITIONING)),
+        ],
+    },
+    GrobDef {
+        name: "AccidentalCautionary",
+        kind: GrobKind::Item,
+        interfaces: &[
+            "item-interface",
+            "grob-interface",
+            "accidental-interface",
+            "accidental-switch-interface",
+            "font-interface",
+            "inline-accidental-interface",
+        ],
+        defaults: &[
+            ("extra-spacing-width", Literal::Pair(-0.2, 0.0)),
+            ("parenthesized", Literal::Bool(true)),
+            ("stencil", Literal::Procedure(&accidental::PRINT)),
+            ("X-offset", Literal::Procedure(&layout::X_PARENT_POSITIONING)),
+        ],
+    },
+    GrobDef {
+        name: "AccidentalPlacement",
+        kind: GrobKind::Item,
+        interfaces: &["item-interface", "grob-interface", "accidental-placement-interface"],
+        defaults: &[
+            ("positioning-done", Literal::Procedure(&accidental::CALC_POSITIONING_DONE)),
+            ("right-padding", Literal::Number(0.15)),
+        ],
+    },
     GrobDef {
         name: "BarLine",
         kind: GrobKind::Item,

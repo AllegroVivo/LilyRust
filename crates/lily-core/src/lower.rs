@@ -60,6 +60,12 @@ impl Lowering<'_> {
         if let Some(pitch) = pitch {
             music.set(Symbol::new("pitch"), Value::Pitch(pitch));
         }
+        if note.is_cautionary() {
+            music.set(Symbol::new("cautionary"), Value::Bool(true));
+        }
+        if note.is_forced() || note.is_cautionary() {
+            music.set(Symbol::new("force-accidental"), Value::Bool(true));
+        }
         Some(music)
     }
 
