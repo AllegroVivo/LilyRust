@@ -60,6 +60,7 @@ const GROBS: &[(&str, &str, &str)] = &[
     grobs!("accidentals"),
     grobs!("accidental-marks"),
     grobs!("accidental-layout"),
+    grobs!("flags"),
 ];
 
 const TRANSLATORS: &str = include_str!("../../../tools/oracle/translators.txt");

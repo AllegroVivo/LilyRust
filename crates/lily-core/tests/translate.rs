@@ -58,6 +58,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     trace!("accidentals"),
     trace!("accidental-marks"),
     trace!("accidental-layout"),
+    trace!("flags"),
 ];
 
 /// The properties `trace.ily` prints, for each kind of context.

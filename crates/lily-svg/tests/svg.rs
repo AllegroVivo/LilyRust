@@ -27,6 +27,7 @@ const FIXTURES: &[(&str, &str)] = &[
     fixture!("pickup"),
     fixture!("measures"),
     fixture!("accidental-layout"),
+    fixture!("flags"),
 ];
 
 fn svg(text: &str) -> String {

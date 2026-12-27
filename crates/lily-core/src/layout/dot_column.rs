@@ -3,7 +3,7 @@
 //! A DotColumn holds the dots of every note and rest on a staff at one moment, so they line
 //! up. The dots themselves are drawn in `dots.rs`.
 //!
-//! D33 and D38 in `docs/decisions.md` have the rules.
+//! D33, D38, D42 in `docs/decisions.md` have the rules.
 
 use super::{Typesetter, rest};
 use crate::{Axis, GrobId, Procedure, Value};
@@ -26,12 +26,25 @@ pub(crate) static PAD_BY_ONE_DOT_WIDTH: Procedure =
 /// dots count.
 fn side_position(ts: &mut Typesetter<'_>, column: GrobId) -> Value {
     let parent = ts.grobs().parent(column, Axis::X).expect("a column hangs from a paper column");
+    let dots = ts.array(column, "dots");
     let mut right = f64::NEG_INFINITY;
     for head in ts.array(column, "side-support-elements") {
         let at = ts.coordinate(head, parent, Axis::X);
         right = right.max(at + ts.extent(head, Axis::X).end);
+        let flag = ts.object(head, "stem").and_then(|stem| ts.object(stem, "flag"));
+        if let Some(flag) = flag && dots.iter().any(|&dots| is_level(ts, dots, flag)) {
+            let at = ts.coordinate(flag, parent, Axis::X);
+            right = right.max(at + ts.extent(flag, Axis::X).end);
+        }
     }
     Value::Inexact(right + ts.number(column, "padding").unwrap_or(0.0))
+}
+
+/// Whether `dots` and `flag` share some height.
+fn is_level(ts: &mut Typesetter<'_>, dots: GrobId, flag: GrobId) -> bool {
+    let at = ts.coordinate(dots, flag, Axis::Y);
+    let height = ts.extent(dots, Axis::Y).shifted(at);
+    !height.overlap(ts.extent(flag, Axis::Y)).is_empty()
 }
 
 /// Moves each head's dots up or down from the head's own height by translating them.

@@ -12,8 +12,8 @@
 //! for the notes comes after it. Distances are in staff spaces and lengths of time are in
 //! whole notes.
 //!
-//! D33, D38, D40, D41 in `docs/decisions.md` have the rules, how they were found, and the known
-//! differences from LilyPond.
+//! D33, D38, D40, D41, D42 in `docs/decisions.md` have the rules, how they were found, and
+//! the known differences from LilyPond.
 
 use super::{Interval, Typesetter, bar, break_align, staff_symbol, stem};
 use crate::{Axis, GrobId, Moment, Procedure, Symbol, Value};
@@ -47,13 +47,13 @@ const SKIPS: f64 = 0.8;
 /// The note length that the spacing of the whole score is based on.
 ///
 /// This finds the shortest note or rest that starts in each measure and takes the length that
-/// comes up most often. The shorter length wins a tie. The result is never longer than
-/// `base-shortest-duration`.
+/// comes up most often. A measure counts as several if the line can break inside it. The
+/// shorter length wins a tie. The result is never longer than `base-shortest-duration`.
 fn calc_common_shortest_duration(ts: &mut Typesetter<'_>, spanner: GrobId) -> Value {
     // The shortest length in each measure. The first is for anything before the first measure.
     let mut measures = vec![Moment::INFINITY];
     for column in columns(ts) {
-        if moment(ts, column, "measure-length").is_some() {
+        if ts.grobs().is_non_musical(column) && can_break(ts, column) {
             measures.push(Moment::INFINITY);
         }
         if let Some(starter) = moment(ts, column, "shortest-starter-duration")
@@ -205,7 +205,8 @@ fn can_break(ts: &mut Typesetter<'_>, column: GrobId) -> bool {
 /// share of the room up to `right` counts. The distance starts at the right edge of the heads
 /// and is one increment less than that room.
 ///
-/// It's then adjusted for what's in `right`:
+/// It's then adjusted for what's in `right`. A stem with a flag in the first column counts as
+/// no stem here:
 /// - A bar line is measured to its left edge. An up stem before it adds a little room and a
 ///   down stem takes some away.
 /// - Stems in opposite directions do the same by how much height they share. Stems in the same
@@ -230,7 +231,8 @@ fn note_spacing(
     let share = whole_notes(between(ts, left, right).min(measure.length)) / playing;
     let mut space = heads.end + room(ts, left, playing) * share - increment(ts, left);
     let correction = ts.number(wish, "stem-spacing-correction").unwrap_or(0.0);
-    let (stem, next) = (stem(ts, left), stem(ts, right));
+    let stem_before = stem(ts, left).filter(|stem| !stem.has_flag);
+    let (stem, next) = (stem_before, stem(ts, right));
     if let Some(bar) = bar(ts, right) {
         space -= reach(ts, bar, right, Axis::X).start;
         if let Some(stem) = stem {
@@ -356,6 +358,7 @@ struct Stem {
     position: f64,
     /// Its extent on the Y axis.
     y: Interval,
+    has_flag: bool,
 }
 
 /// The first stem that shows in `column`. A whole note's doesn't.
@@ -365,7 +368,9 @@ fn stem(ts: &mut Typesetter<'_>, column: GrobId) -> Option<Stem> {
             let y = ts.extent(item, Axis::Y);
             if !y.is_empty() {
                 let position = stem::heads(ts, item).first()?.0;
-                return Some(Stem { direction: stem::direction(ts, item), position, y });
+                let direction = stem::direction(ts, item);
+                let has_flag = ts.object(item, "flag").is_some();
+                return Some(Stem { direction, position, y, has_flag });
             }
         }
     }

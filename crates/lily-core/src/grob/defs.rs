@@ -1,7 +1,8 @@
 use super::{GrobDef, GrobKind, Literal};
 use crate::layout::{
     self, accidental, axis_group, bar, break_align, clef, clef_modifier, dot_column,
-    dots, key, ledger_line, noteheads, rest, spacing, staff_symbol, stem, timesignature,
+    dots, flag, key, ledger_line, noteheads, rest, spacing, staff_symbol, stem,
+    timesignature,
 };
 
 /// The order of break-aligned items.
@@ -255,7 +256,11 @@ pub(super) const GROB_DEFS: &[GrobDef] = &[
         name: "Flag",
         kind: GrobKind::Item,
         interfaces: &["item-interface", "grob-interface", "flag-interface", "font-interface"],
-        defaults: &[],
+        defaults: &[
+            ("stencil", Literal::Procedure(&flag::PRINT)),
+            ("X-offset", Literal::Procedure(&flag::CALC_X_OFFSET)),
+            ("Y-offset", Literal::Procedure(&flag::CALC_Y_OFFSET)),
+        ],
     },
     GrobDef {
         name: "KeyCancellation",

@@ -50,6 +50,7 @@ const FIXTURES: &[(&str, &str, &str, &str)] = &[
     fixture!("pickup"),
     fixture!("measures"),
     fixture!("accidental-layout"),
+    fixture!("flags"),
 ];
 
 /// Where we differ from LilyPond on purpose, and by how much at most: a clef's number is next
@@ -116,16 +117,26 @@ fn smufl(name: &str) -> &'static str {
 /// Reads the table `regen.py` writes. A stem attachment, in LilyPond's halves of the head
 /// from its centre, becomes the anchor SMuFL would give. LilyPond's line weights, in
 /// multiples of `line-thickness`, become engraving defaults.
+///
+/// LilyPond puts a flag's origin at the right side of its stem, 0.04 from the tip. SMuFL
+/// counts from the left side, so the flags get anchors that say the same (D42).
 fn emmentaler(text: &str) -> Emmentaler {
     let lines: Vec<Vec<&str>> =
         text.lines().map(|line| line.split_whitespace().collect()).collect();
+    let stem = lines.iter().find_map(|words| match words[..] {
+        ["setting", "Stem", "thickness", value] => Some(number(value) * LINE_THICKNESS),
+        _ => None,
+    }).expect("a stem");
     let mut boxes = Vec::new();
     for words in &lines {
         if let ["glyph", name, "X", left, right, "Y", bottom, top] = words[..]
             && name != SMALL_PERCUSSION
         {
-            let sw = Point { x: number(left), y: number(bottom) };
-            let ne = Point { x: number(right), y: number(top) };
+            // LilyPond counts a flag's box from the middle of the stem, half a stem to the left
+            // of where it draws the flag.
+            let by = if name.starts_with("flags.") { stem / 2.0 } else { 0.0 };
+            let sw = Point { x: number(left) - by, y: number(bottom) };
+            let ne = Point { x: number(right) - by, y: number(top) };
             boxes.push((smufl(name), BBox { sw, ne }));
         }
     }
@@ -141,6 +152,10 @@ fn emmentaler(text: &str) -> Emmentaler {
     for words in &lines {
         let weight = |word| Some(number(word) * LINE_THICKNESS);
         match words[..] {
+            ["glyph", name, ..] if name.starts_with("flags.") => {
+                anchors.push((smufl(name), "stemUpNW", Point { x: -stem, y: 0.04 }));
+                anchors.push((smufl(name), "stemDownSW", Point { x: -stem, y: -0.04 }));
+            },
             ["glyph", ..] => {},
             ["attach", name, direction, along, across] => {
                 let glyph = smufl(name);
@@ -592,9 +607,10 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     let mut out = String::new();
     for text in [
         "{ c'4 d'2. }",
-        "{ c'4 cis' ees'! c'8 fisis'? }",
+        "{ c'4 cis' ees'! c'8 fisis'4 }",
         r"{ \key ceses \minor c''1 \key bisis \lydian b' }",
-        r"{ r4 c'4 c'16 c'8 }",
+        r"{ r4 c'4 c'16 c'8 c'16 }",
+        "{ c'8 r c' c'4 << c'8 e' >> r8 }",
         r#"{ c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }"#,
         r#"{ c'4 \clef "treble_9" c'4 \clef "treble^(8)" c'2 }"#,
         r#"{ c'1 \bar "|:" c'1 \bar "S" c'1 \bar "|." }"#,
@@ -618,12 +634,12 @@ fn music_that_is_not_drawn_yet_is_a_warning() {
     }
     insta::assert_snapshot!(out, @r#"
     { c'4 d'2. }
-    { c'4 cis' ees'! c'8 fisis'? }
-        c'8: flags and beams aren't drawn yet
+    { c'4 cis' ees'! c'8 fisis'4 }
     { \key ceses \minor c''1 \key bisis \lydian b' }
         \key ceses \minor: key signatures are drawn without signs past double sharps and flats
-    { r4 c'4 c'16 c'8 }
-        c'16: flags and beams aren't drawn yet
+    { r4 c'4 c'16 c'8 c'16 }
+        c'16: beams aren't drawn yet, so short notes keep their flags
+    { c'8 r c' c'4 << c'8 e' >> r8 }
     { c'4 \clef "treble_8" c'4 \clef "treble^15" c'2 }
     { c'4 \clef "treble_9" c'4 \clef "treble^(8)" c'2 }
         \clef "treble_9": clef modifier numbers other than a plain 8 or 15 aren't drawn yet
@@ -733,8 +749,21 @@ fn gaps_match_lilypond() {
         ("{ b'4 b' b' b' b'4*1/2 b' b' b' b'4 b' b'1 }", (9, 8), 2.5042),
         // One measure of three doesn't, and its short notes get less room.
         ("{ b'4 b' b' b' b'4*1/2 b' b'4 b' b' b' b' b' b' }", (9, 8), 2.1042),
+        // A bar line in the middle of a measure splits it in two for this.
+        ("{ b'4*1/4 b'4*3/4 \\bar \"|\" b'4*1/2 b' \\bar \"|\" b'4*1/2 b' b'4 }", (1, 16), 1.9042),
+        // A clef doesn't, since the line can't break there.
+        ("{ b'4*1/4 b'4*3/4 \\clef alto b'4*1/2 b' \\clef bass b'4*1/2 b' b'4 }", (1, 16), 2.5042),
         // A whole note has no stem to correct for.
         ("{ c'4 g'1*3/4 }", (1, 4), 3.0022),
+        // After a flag, the stems' directions don't matter, before a note or a bar line.
+        ("{ c'8 d''4 r16 r r2 }", (1, 8), 3.7042),
+        ("{ d''8 c'4 r16 r r2 }", (1, 8), 3.7042),
+        ("{ r2 r4 r16 r c'8 | c'1 }", (1, 1), 3.7042),
+        ("{ r2 r4 r16 r d''8 | c'1 }", (1, 1), 3.7042),
+        // They still do if only the second note has one.
+        ("{ d''4 c'8 r16 r r2 }", (1, 4), 4.4756),
+        // The next note keeps clear of an up flag.
+        ("{ c'8 c'4 r8 r2 }", (1, 8), 2.5674),
         // Nothing passes over a bar line.
         ("{ b'2. e1 b'4 }", (1, 1), 2.462),
         // Notes far enough apart in height may overlap.
@@ -792,6 +821,28 @@ fn gaps_match_lilypond() {
         let at = columns.iter().position(|column| column.when == when).expect("a column");
         let gap = columns[at].x - columns[at - 1].x;
         assert!((gap - lilypond).abs() <= 0.001, "{text}: {gap}, not {lilypond}");
+    }
+}
+
+/// With any font, a dot goes past its note's flag if they'd touch. LilyPond lets them overlap
+/// by up to half a dot (D42).
+#[test]
+fn dots_keep_clear_of_flags() {
+    for metrics in [Font::bravura() as &dyn Metrics, &*EMMENTALER] {
+        for log in 3..=10 {
+            for pitch in ["d,", "e,", "g", "c'", "d'", "e'", "f'", "a'", "b'", "e''", "c''''"] {
+                let text = format!("{{ {pitch}{}. r2 }}", 1 << log);
+                let grobs = laid_out(&text, metrics, |grobs, layout, diagnostics, _, _| {
+                    engrave(grobs, layout, diagnostics).grobs
+                });
+                let extent = |name| {
+                    grobs.iter().find(|grob| grob.name == name).expect("it's drawn").extent
+                };
+                let ([x, y], [flag_x, flag_y]) = (extent("Dots"), extent("Flag"));
+                let is_clear = x.overlap(flag_x).is_empty() || y.overlap(flag_y).is_empty();
+                assert!(is_clear, "{text}");
+            }
+        }
     }
 }
 

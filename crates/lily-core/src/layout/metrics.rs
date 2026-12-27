@@ -50,7 +50,8 @@ pub fn smufl_name(lilypond: &str) -> Option<&'static str> {
 
 /// Each glyph LilyRust can use as `(LilyPond's name, SMuFL's name)`.
 ///
-/// The number in a note head or rest is its duration log. `M1` is -1 for a breve.
+/// The number in a note head, rest or flag is its duration log. `M1` is -1 for a breve. The `u`
+/// or `d` in a flag is the stem's direction.
 ///
 /// `clefs.8` and `clefs.15` are LilyRust's own names. They're the small numbers on clefs that
 /// LilyPond sets as text.
@@ -76,6 +77,22 @@ const GLYPH_NAMES: &[(&str, &str)] = &[
     ("clefs.8", "clef8"),
     ("clefs.15", "clef15"),
     ("dots.dot", "augmentationDot"),
+    ("flags.d3", "flag8thDown"),
+    ("flags.d4", "flag16thDown"),
+    ("flags.d5", "flag32ndDown"),
+    ("flags.d6", "flag64thDown"),
+    ("flags.d7", "flag128thDown"),
+    ("flags.d8", "flag256thDown"),
+    ("flags.d9", "flag512thDown"),
+    ("flags.d10", "flag1024thDown"),
+    ("flags.u3", "flag8thUp"),
+    ("flags.u4", "flag16thUp"),
+    ("flags.u5", "flag32ndUp"),
+    ("flags.u6", "flag64thUp"),
+    ("flags.u7", "flag128thUp"),
+    ("flags.u8", "flag256thUp"),
+    ("flags.u9", "flag512thUp"),
+    ("flags.u10", "flag1024thUp"),
     ("noteheads.sM1", "noteheadDoubleWhole"),
     ("noteheads.s0", "noteheadWhole"),
     ("noteheads.s1", "noteheadHalf"),

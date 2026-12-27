@@ -25,6 +25,7 @@ pub(crate) mod clef_modifier;
 pub(crate) mod dot_column;
 pub(crate) mod dots;
 mod engraving;
+pub(crate) mod flag;
 pub(crate) mod key;
 pub(crate) mod ledger_line;
 mod metrics;

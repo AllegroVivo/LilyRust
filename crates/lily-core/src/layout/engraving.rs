@@ -71,7 +71,9 @@ pub struct PlacedGrob {
 fn not_drawn(grobs: &Grobs, grob: GrobId) -> Option<&'static str> {
     let is_staff = |&id: &GrobId| grobs.def(id).name == "StaffSymbol";
     match grobs.def(grob).name {
-        "Flag" => Some("flags and beams aren't drawn yet"),
+        "NoteSpacing" if has_flags(grobs, grob) => {
+            Some("beams aren't drawn yet, so short notes keep their flags")
+        },
         "ClefModifier" if clef_modifier::glyph(grobs, grob).is_none() => {
             Some("clef modifier numbers other than a plain 8 or 15 aren't drawn yet")
         },
@@ -89,6 +91,20 @@ fn not_drawn(grobs: &Grobs, grob: GrobId) -> Option<&'static str> {
         },
         _ => None,
     }
+}
+
+/// Whether the notes on both sides of `spacing` have flags. They follow each other in one voice.
+fn has_flags(grobs: &Grobs, spacing: GrobId) -> bool {
+    let has_flag = |&item: &GrobId| match grobs.object(item, Symbol::new("stem")) {
+        Some(&Object::Grob(stem)) => grobs.object(stem, Symbol::new("flag")).is_some(),
+        _ => false,
+    };
+    ["left-items", "right-items"].iter().all(|side| {
+        match grobs.object(spacing, Symbol::new(side)) {
+            Some(Object::Array(items)) => items.iter().any(has_flag),
+            _ => false,
+        }
+    })
 }
 
 /// Whether any two notes on `stem` are a second or less apart.

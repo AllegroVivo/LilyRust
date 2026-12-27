@@ -6,7 +6,7 @@
 //! Two units meet here. `staff-position` and `length` are in half staff spaces. Offsets,
 //! extents, stencils and the entries in `details` are in staff spaces.
 //!
-//! D33 in `docs/decisions.md` has the rules for shortening and stretching.
+//! D33, D42 in `docs/decisions.md` has the rules for shortening and stretching.
 
 use super::{Interval, LINE_THICKNESS, Stencil, Typesetter};
 use crate::{Axis, GrobId, Procedure, Rational, Symbol, Value};
@@ -93,7 +93,8 @@ fn begin(ts: &mut Typesetter<'_>, head: GrobId) -> f64 {
 /// The usual length is counted from the head nearest the tip and depends on the number of
 /// flags. It then changes in two cases:
 /// - A stem that points away from the middle line or starts on it is shortened. The farther
-///   its head is from the line, the more it loses. `stem-shorten` is the most it can lose.
+///   its head is from the line, the more it loses. `stem-shorten` is the most it can lose. A
+///   stem with flags loses less for each step.
 /// - A stem that would stop short of the middle line is stretched to reach it.
 fn calc_length(ts: &mut Typesetter<'_>, stem: GrobId) -> Value {
     let Some((tip_head, begin_head)) = ends(ts, stem) else {
@@ -109,7 +110,8 @@ fn calc_length(ts: &mut Typesetter<'_>, stem: GrobId) -> Value {
     // How far the head is past the middle line in the stem's direction.
     let beyond = direction * position;
     if beyond >= 0.0 {
-        tip -= direction * ((beyond + 1.0) / 3.0).min(shorten);
+        let steps = if flags == 0 { 3.0 } else { 4.0 };
+        tip -= direction * ((beyond + 1.0) / steps).min(shorten);
     }
     if direction * tip < 0.0 {
         tip = 0.0;

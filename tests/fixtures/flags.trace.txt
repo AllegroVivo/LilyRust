@@ -1,0 +1,457 @@
+0 Score#1 created in Global
+0 Staff#2 created in Score#1
+0 Voice#3 created in Staff#2
+0 Score#1 hears note-event (ly:make-pitch 0 2)
+0 Staff#2 hears note-event (ly:make-pitch 0 2)
+0 Voice#3 hears note-event (ly:make-pitch 0 2)
+0 Staff#2 clefGlyph = "clefs.G"
+0 Staff#2 clefPosition = -2
+0 Staff#2 middleCClefPosition = -6
+0 Staff#2 middleCPosition = -6
+0 Staff#2 hasAxisGroup = #t
+0 Staff#2 hasStaffSpacing = #t
+0 Score#1 measurePosition = (moment "0")
+0 Score#1 measureLength = (moment "1")
+0 Score#1 currentBarNumber = 1
+0 Score#1 timeSignatureFraction = (4 . 4)
+3/16 Score#1 hears rest-event
+3/16 Staff#2 hears rest-event
+3/16 Voice#3 hears rest-event
+3/16 Staff#2 hasStaffSpacing = unset
+3/16 Score#1 measurePosition = (moment "3/16")
+1/4 Score#1 hears note-event (ly:make-pitch 0 3)
+1/4 Staff#2 hears note-event (ly:make-pitch 0 3)
+1/4 Voice#3 hears note-event (ly:make-pitch 0 3)
+1/4 Score#1 measurePosition = (moment "1/4")
+7/16 Score#1 hears rest-event
+7/16 Staff#2 hears rest-event
+7/16 Voice#3 hears rest-event
+7/16 Score#1 measurePosition = (moment "7/16")
+1/2 Score#1 hears note-event (ly:make-pitch 0 6)
+1/2 Staff#2 hears note-event (ly:make-pitch 0 6)
+1/2 Voice#3 hears note-event (ly:make-pitch 0 6)
+1/2 Score#1 measurePosition = (moment "1/2")
+11/16 Score#1 hears rest-event
+11/16 Staff#2 hears rest-event
+11/16 Voice#3 hears rest-event
+11/16 Score#1 measurePosition = (moment "11/16")
+3/4 Score#1 hears note-event (ly:make-pitch 1 1)
+3/4 Staff#2 hears note-event (ly:make-pitch 1 1)
+3/4 Voice#3 hears note-event (ly:make-pitch 1 1)
+3/4 Score#1 measurePosition = (moment "3/4")
+15/16 Score#1 hears rest-event
+15/16 Staff#2 hears rest-event
+15/16 Voice#3 hears rest-event
+15/16 Score#1 measurePosition = (moment "15/16")
+1 Score#1 hears note-event (ly:make-pitch 0 4)
+1 Staff#2 hears note-event (ly:make-pitch 0 4)
+1 Voice#3 hears note-event (ly:make-pitch 0 4)
+1 Staff#2 hasStaffSpacing = #t
+1 Score#1 measurePosition = (moment "0")
+1 Score#1 currentBarNumber = 2
+35/32 Score#1 hears rest-event
+35/32 Staff#2 hears rest-event
+35/32 Voice#3 hears rest-event
+35/32 Staff#2 hasStaffSpacing = unset
+35/32 Score#1 measurePosition = (moment "3/32")
+9/8 Score#1 hears note-event (ly:make-pitch 0 5)
+9/8 Staff#2 hears note-event (ly:make-pitch 0 5)
+9/8 Voice#3 hears note-event (ly:make-pitch 0 5)
+9/8 Score#1 measurePosition = (moment "1/8")
+39/32 Score#1 hears rest-event
+39/32 Staff#2 hears rest-event
+39/32 Voice#3 hears rest-event
+39/32 Score#1 measurePosition = (moment "7/32")
+5/4 Score#1 hears note-event (ly:make-pitch 0 6)
+5/4 Staff#2 hears note-event (ly:make-pitch 0 6)
+5/4 Voice#3 hears note-event (ly:make-pitch 0 6)
+5/4 Score#1 measurePosition = (moment "1/4")
+21/16 Score#1 hears rest-event
+21/16 Staff#2 hears rest-event
+21/16 Voice#3 hears rest-event
+21/16 Score#1 measurePosition = (moment "5/16")
+11/8 Score#1 hears note-event (ly:make-pitch 1 0)
+11/8 Staff#2 hears note-event (ly:make-pitch 1 0)
+11/8 Voice#3 hears note-event (ly:make-pitch 1 0)
+11/8 Score#1 measurePosition = (moment "3/8")
+47/32 Score#1 hears rest-event
+47/32 Staff#2 hears rest-event
+47/32 Voice#3 hears rest-event
+47/32 Score#1 measurePosition = (moment "15/32")
+3/2 Score#1 hears note-event (ly:make-pitch 0 2)
+3/2 Staff#2 hears note-event (ly:make-pitch 0 2)
+3/2 Voice#3 hears note-event (ly:make-pitch 0 2)
+3/2 Score#1 measurePosition = (moment "1/2")
+99/64 Score#1 hears rest-event
+99/64 Staff#2 hears rest-event
+99/64 Voice#3 hears rest-event
+99/64 Score#1 measurePosition = (moment "35/64")
+25/16 Score#1 hears note-event (ly:make-pitch 0 6)
+25/16 Staff#2 hears note-event (ly:make-pitch 0 6)
+25/16 Voice#3 hears note-event (ly:make-pitch 0 6)
+25/16 Score#1 measurePosition = (moment "9/16")
+51/32 Score#1 hears rest-event
+51/32 Staff#2 hears rest-event
+51/32 Voice#3 hears rest-event
+51/32 Score#1 measurePosition = (moment "19/32")
+13/8 Score#1 hears note-event (ly:make-pitch 1 2)
+13/8 Staff#2 hears note-event (ly:make-pitch 1 2)
+13/8 Voice#3 hears note-event (ly:make-pitch 1 2)
+13/8 Score#1 measurePosition = (moment "5/8")
+53/32 Score#1 hears rest-event
+53/32 Staff#2 hears rest-event
+53/32 Voice#3 hears rest-event
+53/32 Score#1 measurePosition = (moment "21/32")
+27/16 Score#1 hears rest-event
+27/16 Staff#2 hears rest-event
+27/16 Voice#3 hears rest-event
+27/16 Score#1 measurePosition = (moment "11/16")
+7/4 Score#1 hears rest-event
+7/4 Staff#2 hears rest-event
+7/4 Voice#3 hears rest-event
+7/4 Score#1 measurePosition = (moment "3/4")
+2 Score#1 hears note-event (ly:make-pitch 0 5)
+2 Staff#2 hears note-event (ly:make-pitch 0 5)
+2 Voice#3 hears note-event (ly:make-pitch 0 5)
+2 Staff#2 hasStaffSpacing = #t
+2 Score#1 measurePosition = (moment "0")
+2 Score#1 currentBarNumber = 3
+129/64 Score#1 hears rest-event
+129/64 Staff#2 hears rest-event
+129/64 Voice#3 hears rest-event
+129/64 Staff#2 hasStaffSpacing = unset
+129/64 Score#1 measurePosition = (moment "1/64")
+65/32 Score#1 hears note-event (ly:make-pitch 1 1)
+65/32 Staff#2 hears note-event (ly:make-pitch 1 1)
+65/32 Voice#3 hears note-event (ly:make-pitch 1 1)
+65/32 Score#1 measurePosition = (moment "1/32")
+131/64 Score#1 hears rest-event
+131/64 Staff#2 hears rest-event
+131/64 Voice#3 hears rest-event
+131/64 Score#1 measurePosition = (moment "3/64")
+33/16 Score#1 hears note-event (ly:make-pitch 0 0)
+33/16 Staff#2 hears note-event (ly:make-pitch 0 0)
+33/16 Voice#3 hears note-event (ly:make-pitch 0 0)
+33/16 Score#1 measurePosition = (moment "1/16")
+265/128 Score#1 hears rest-event
+265/128 Staff#2 hears rest-event
+265/128 Voice#3 hears rest-event
+265/128 Score#1 measurePosition = (moment "9/128")
+133/64 Score#1 hears note-event (ly:make-pitch 1 2)
+133/64 Staff#2 hears note-event (ly:make-pitch 1 2)
+133/64 Voice#3 hears note-event (ly:make-pitch 1 2)
+133/64 Score#1 measurePosition = (moment "5/64")
+267/128 Score#1 hears rest-event
+267/128 Staff#2 hears rest-event
+267/128 Voice#3 hears rest-event
+267/128 Score#1 measurePosition = (moment "11/128")
+67/32 Score#1 hears note-event (ly:make-pitch 0 4)
+67/32 Staff#2 hears note-event (ly:make-pitch 0 4)
+67/32 Voice#3 hears note-event (ly:make-pitch 0 4)
+67/32 Score#1 measurePosition = (moment "3/32")
+537/256 Score#1 hears rest-event
+537/256 Staff#2 hears rest-event
+537/256 Voice#3 hears rest-event
+537/256 Score#1 measurePosition = (moment "25/256")
+269/128 Score#1 hears note-event (ly:make-pitch 1 0)
+269/128 Staff#2 hears note-event (ly:make-pitch 1 0)
+269/128 Voice#3 hears note-event (ly:make-pitch 1 0)
+269/128 Score#1 measurePosition = (moment "13/128")
+539/256 Score#1 hears rest-event
+539/256 Staff#2 hears rest-event
+539/256 Voice#3 hears rest-event
+539/256 Score#1 measurePosition = (moment "27/256")
+135/64 Score#1 hears note-event (ly:make-pitch 0 3)
+135/64 Staff#2 hears note-event (ly:make-pitch 0 3)
+135/64 Voice#3 hears note-event (ly:make-pitch 0 3)
+135/64 Score#1 measurePosition = (moment "7/64")
+1081/512 Score#1 hears rest-event
+1081/512 Staff#2 hears rest-event
+1081/512 Voice#3 hears rest-event
+1081/512 Score#1 measurePosition = (moment "57/512")
+541/256 Score#1 hears note-event (ly:make-pitch 0 6)
+541/256 Staff#2 hears note-event (ly:make-pitch 0 6)
+541/256 Voice#3 hears note-event (ly:make-pitch 0 6)
+541/256 Score#1 measurePosition = (moment "29/256")
+1083/512 Score#1 hears rest-event
+1083/512 Staff#2 hears rest-event
+1083/512 Voice#3 hears rest-event
+1083/512 Score#1 measurePosition = (moment "59/512")
+271/128 Score#1 hears note-event (ly:make-pitch 0 5)
+271/128 Staff#2 hears note-event (ly:make-pitch 0 5)
+271/128 Voice#3 hears note-event (ly:make-pitch 0 5)
+271/128 Score#1 measurePosition = (moment "15/128")
+2169/1024 Score#1 hears rest-event
+2169/1024 Staff#2 hears rest-event
+2169/1024 Voice#3 hears rest-event
+2169/1024 Score#1 measurePosition = (moment "121/1024")
+1085/512 Score#1 hears note-event (ly:make-pitch 1 1)
+1085/512 Staff#2 hears note-event (ly:make-pitch 1 1)
+1085/512 Voice#3 hears note-event (ly:make-pitch 1 1)
+1085/512 Score#1 measurePosition = (moment "61/512")
+2171/1024 Score#1 hears rest-event
+2171/1024 Staff#2 hears rest-event
+2171/1024 Voice#3 hears rest-event
+2171/1024 Score#1 measurePosition = (moment "123/1024")
+543/256 Score#1 hears rest-event
+543/256 Staff#2 hears rest-event
+543/256 Voice#3 hears rest-event
+543/256 Score#1 measurePosition = (moment "31/256")
+17/8 Score#1 hears rest-event
+17/8 Staff#2 hears rest-event
+17/8 Voice#3 hears rest-event
+17/8 Score#1 measurePosition = (moment "1/8")
+9/4 Score#1 hears rest-event
+9/4 Staff#2 hears rest-event
+9/4 Voice#3 hears rest-event
+9/4 Score#1 measurePosition = (moment "1/4")
+5/2 Score#1 hears rest-event
+5/2 Staff#2 hears rest-event
+5/2 Voice#3 hears rest-event
+5/2 Score#1 measurePosition = (moment "1/2")
+3 Score#1 hears note-event (ly:make-pitch -1 5)
+3 Staff#2 hears note-event (ly:make-pitch -1 5)
+3 Voice#3 hears note-event (ly:make-pitch -1 5)
+3 Staff#2 hasStaffSpacing = #t
+3 Score#1 measurePosition = (moment "0")
+3 Score#1 currentBarNumber = 4
+25/8 Score#1 hears rest-event
+25/8 Staff#2 hears rest-event
+25/8 Voice#3 hears rest-event
+25/8 Staff#2 hasStaffSpacing = unset
+25/8 Score#1 measurePosition = (moment "1/8")
+13/4 Score#1 hears note-event (ly:make-pitch 2 0)
+13/4 Staff#2 hears note-event (ly:make-pitch 2 0)
+13/4 Voice#3 hears note-event (ly:make-pitch 2 0)
+13/4 Score#1 measurePosition = (moment "1/4")
+27/8 Score#1 hears rest-event
+27/8 Staff#2 hears rest-event
+27/8 Voice#3 hears rest-event
+27/8 Score#1 measurePosition = (moment "3/8")
+7/2 Score#1 hears note-event (ly:make-pitch -1 5)
+7/2 Staff#2 hears note-event (ly:make-pitch -1 5)
+7/2 Voice#3 hears note-event (ly:make-pitch -1 5)
+7/2 Score#1 measurePosition = (moment "1/2")
+57/16 Score#1 hears rest-event
+57/16 Staff#2 hears rest-event
+57/16 Voice#3 hears rest-event
+57/16 Score#1 measurePosition = (moment "9/16")
+29/8 Score#1 hears note-event (ly:make-pitch 2 2)
+29/8 Staff#2 hears note-event (ly:make-pitch 2 2)
+29/8 Voice#3 hears note-event (ly:make-pitch 2 2)
+29/8 Score#1 measurePosition = (moment "5/8")
+59/16 Score#1 hears rest-event
+59/16 Staff#2 hears rest-event
+59/16 Voice#3 hears rest-event
+59/16 Score#1 measurePosition = (moment "11/16")
+15/4 Score#1 hears note-event (ly:make-pitch -1 4)
+15/4 Staff#2 hears note-event (ly:make-pitch -1 4)
+15/4 Voice#3 hears note-event (ly:make-pitch -1 4)
+15/4 Score#1 measurePosition = (moment "3/4")
+121/32 Score#1 hears rest-event
+121/32 Staff#2 hears rest-event
+121/32 Voice#3 hears rest-event
+121/32 Score#1 measurePosition = (moment "25/32")
+61/16 Score#1 hears note-event (ly:make-pitch 2 1)
+61/16 Staff#2 hears note-event (ly:make-pitch 2 1)
+61/16 Voice#3 hears note-event (ly:make-pitch 2 1)
+61/16 Score#1 measurePosition = (moment "13/16")
+123/32 Score#1 hears rest-event
+123/32 Staff#2 hears rest-event
+123/32 Voice#3 hears rest-event
+123/32 Score#1 measurePosition = (moment "27/32")
+31/8 Score#1 hears rest-event
+31/8 Staff#2 hears rest-event
+31/8 Voice#3 hears rest-event
+31/8 Score#1 measurePosition = (moment "7/8")
+4 Score#1 hears note-event (ly:make-pitch 0 0)
+4 Staff#2 hears note-event (ly:make-pitch 0 0)
+4 Voice#3 hears note-event (ly:make-pitch 0 0)
+4 Staff#2 hasStaffSpacing = #t
+4 Score#1 measurePosition = (moment "0")
+4 Score#1 currentBarNumber = 5
+33/8 Score#1 hears note-event (ly:make-pitch 0 0)
+33/8 Staff#2 hears note-event (ly:make-pitch 0 0)
+33/8 Voice#3 hears note-event (ly:make-pitch 0 0)
+33/8 Staff#2 hasStaffSpacing = unset
+33/8 Score#1 measurePosition = (moment "1/8")
+35/8 Score#1 hears note-event (ly:make-pitch 0 1)
+35/8 Staff#2 hears note-event (ly:make-pitch 0 1)
+35/8 Voice#3 hears note-event (ly:make-pitch 0 1)
+35/8 Score#1 measurePosition = (moment "3/8")
+9/2 Score#1 hears note-event (ly:make-pitch 1 2)
+9/2 Staff#2 hears note-event (ly:make-pitch 1 2)
+9/2 Voice#3 hears note-event (ly:make-pitch 1 2)
+9/2 Score#1 measurePosition = (moment "1/2")
+19/4 Score#1 hears rest-event
+19/4 Staff#2 hears rest-event
+19/4 Voice#3 hears rest-event
+19/4 Score#1 measurePosition = (moment "3/4")
+5 Score#1 hears note-event (ly:make-pitch 1 1)
+5 Staff#2 hears note-event (ly:make-pitch 1 1)
+5 Voice#3 hears note-event (ly:make-pitch 1 1)
+5 Staff#2 hasStaffSpacing = #t
+5 Score#1 measurePosition = (moment "0")
+5 Score#1 currentBarNumber = 6
+41/8 Score#1 hears note-event (ly:make-pitch 0 0)
+41/8 Staff#2 hears note-event (ly:make-pitch 0 0)
+41/8 Voice#3 hears note-event (ly:make-pitch 0 0)
+41/8 Staff#2 hasStaffSpacing = unset
+41/8 Score#1 measurePosition = (moment "1/8")
+43/8 Score#1 hears note-event (ly:make-pitch 1 2)
+43/8 Staff#2 hears note-event (ly:make-pitch 1 2)
+43/8 Voice#3 hears note-event (ly:make-pitch 1 2)
+43/8 Score#1 measurePosition = (moment "3/8")
+11/2 Score#1 hears note-event (ly:make-pitch 1 4)
+11/2 Staff#2 hears note-event (ly:make-pitch 1 4)
+11/2 Voice#3 hears note-event (ly:make-pitch 1 4)
+11/2 Score#1 measurePosition = (moment "1/2")
+23/4 Score#1 hears rest-event
+23/4 Staff#2 hears rest-event
+23/4 Voice#3 hears rest-event
+23/4 Score#1 measurePosition = (moment "3/4")
+47/8 Score#1 hears note-event (ly:make-pitch 0 4)
+47/8 Staff#2 hears note-event (ly:make-pitch 0 4)
+47/8 Voice#3 hears note-event (ly:make-pitch 0 4)
+47/8 Score#1 measurePosition = (moment "7/8")
+6 Score#1 hears note-event (ly:make-pitch 0 0)
+6 Staff#2 hears note-event (ly:make-pitch 0 0)
+6 Voice#3 hears note-event (ly:make-pitch 0 0)
+6 Staff#2 hasStaffSpacing = #t
+6 Score#1 measurePosition = (moment "0")
+6 Score#1 currentBarNumber = 7
+7 Score#1 hears rest-event
+7 Staff#2 hears rest-event
+7 Voice#3 hears rest-event
+7 Score#1 currentBarNumber = 8
+15/2 Score#1 hears rest-event
+15/2 Staff#2 hears rest-event
+15/2 Voice#3 hears rest-event
+15/2 Staff#2 hasStaffSpacing = unset
+15/2 Score#1 measurePosition = (moment "1/2")
+63/8 Score#1 hears note-event (ly:make-pitch 1 1)
+63/8 Staff#2 hears note-event (ly:make-pitch 1 1)
+63/8 Voice#3 hears note-event (ly:make-pitch 1 1)
+63/8 Score#1 measurePosition = (moment "7/8")
+8 Score#1 hears note-event (ly:make-pitch 0 6)
+8 Staff#2 hears note-event (ly:make-pitch 0 6)
+8 Voice#3 hears note-event (ly:make-pitch 0 6)
+8 Staff#2 hasStaffSpacing = #t
+8 Score#1 measurePosition = (moment "0")
+8 Score#1 currentBarNumber = 9
+9 Score#1 hears note-event (ly:make-pitch 0 4)
+9 Staff#2 hears note-event (ly:make-pitch 0 4)
+9 Voice#3 hears note-event (ly:make-pitch 0 4)
+9 Score#1 currentBarNumber = 10
+73/8 Score#1 hears note-event (ly:make-pitch -1 0)
+73/8 Staff#2 hears note-event (ly:make-pitch -1 0)
+73/8 Voice#3 hears note-event (ly:make-pitch -1 0)
+73/8 Staff#2 clefGlyph = "clefs.F"
+73/8 Staff#2 clefPosition = 2
+73/8 Staff#2 middleCClefPosition = 6
+73/8 Staff#2 middleCPosition = 6
+73/8 Staff#2 clefTransposition = 0
+73/8 Staff#2 clefTranspositionStyle = default
+73/8 Score#1 measurePosition = (moment "1/8")
+75/8 Score#1 hears note-event (ly:make-pitch -1 1)
+75/8 Staff#2 hears note-event (ly:make-pitch -1 1)
+75/8 Voice#3 hears note-event (ly:make-pitch -1 1)
+75/8 Staff#2 hasStaffSpacing = unset
+75/8 Score#1 measurePosition = (moment "3/8")
+19/2 Score#1 hears note-event (ly:make-pitch 0 4)
+19/2 Staff#2 hears note-event (ly:make-pitch 0 4)
+19/2 Voice#3 hears note-event (ly:make-pitch 0 4)
+19/2 Staff#2 clefGlyph = "clefs.G"
+19/2 Staff#2 clefPosition = -2
+19/2 Staff#2 middleCClefPosition = -6
+19/2 Staff#2 middleCPosition = -6
+19/2 Staff#2 hasStaffSpacing = #t
+19/2 Score#1 measurePosition = (moment "1/2")
+39/4 Score#1 hears note-event (ly:make-pitch 1 1)
+39/4 Staff#2 hears note-event (ly:make-pitch 1 1)
+39/4 Voice#3 hears note-event (ly:make-pitch 1 1)
+39/4 Staff#2 hasStaffSpacing = unset
+39/4 Score#1 measurePosition = (moment "3/4")
+79/8 Score#1 hears key-change-event
+79/8 Staff#2 hears key-change-event
+79/8 Voice#3 hears key-change-event
+79/8 Score#1 hears rest-event
+79/8 Staff#2 hears rest-event
+79/8 Voice#3 hears rest-event
+79/8 Staff#2 hasStaffSpacing = #t
+79/8 Score#1 measurePosition = (moment "7/8")
+10 Score#1 hears note-event (ly:make-pitch 0 5)
+10 Staff#2 hears note-event (ly:make-pitch 0 5)
+10 Voice#3 hears note-event (ly:make-pitch 0 5)
+10 Score#1 measurePosition = (moment "0")
+10 Score#1 currentBarNumber = 11
+81/8 Score#1 hears note-event (ly:make-pitch 0 1 1/2)
+81/8 Staff#2 hears note-event (ly:make-pitch 0 1 1/2)
+81/8 Voice#3 hears note-event (ly:make-pitch 0 1 1/2)
+81/8 Staff#2 hasStaffSpacing = unset
+81/8 Score#1 measurePosition = (moment "1/8")
+83/8 Score#1 hears note-event (ly:make-pitch 1 1)
+83/8 Staff#2 hears note-event (ly:make-pitch 1 1)
+83/8 Voice#3 hears note-event (ly:make-pitch 1 1)
+83/8 Score#1 measurePosition = (moment "3/8")
+21/2 Score#1 hears note-event (ly:make-pitch 0 6 -1/2)
+21/2 Staff#2 hears note-event (ly:make-pitch 0 6 -1/2)
+21/2 Voice#3 hears note-event (ly:make-pitch 0 6 -1/2)
+21/2 Score#1 measurePosition = (moment "1/2")
+43/4 Score#1 hears rest-event
+43/4 Staff#2 hears rest-event
+43/4 Voice#3 hears rest-event
+43/4 Score#1 measurePosition = (moment "3/4")
+87/8 Score#1 hears note-event (ly:make-pitch 0 2)
+87/8 Staff#2 hears note-event (ly:make-pitch 0 2)
+87/8 Voice#3 hears note-event (ly:make-pitch 0 2)
+87/8 Score#1 measurePosition = (moment "7/8")
+11 Score#1 hears bar-event
+11 Staff#2 hears bar-event
+11 Voice#3 hears bar-event
+11 Score#1 hears rest-event
+11 Staff#2 hears rest-event
+11 Voice#3 hears rest-event
+11 Staff#2 hasStaffSpacing = #t
+11 Score#1 measurePosition = (moment "0")
+11 Score#1 currentBarNumber = 12
+11 Score#1 whichBar = "||"
+45/4 Score#1 hears note-event (ly:make-pitch 0 1)
+45/4 Staff#2 hears note-event (ly:make-pitch 0 1)
+45/4 Voice#3 hears note-event (ly:make-pitch 0 1)
+45/4 Score#1 hears note-event (ly:make-pitch 0 4)
+45/4 Staff#2 hears note-event (ly:make-pitch 0 4)
+45/4 Voice#3 hears note-event (ly:make-pitch 0 4)
+45/4 Staff#2 hasStaffSpacing = unset
+45/4 Score#1 measurePosition = (moment "1/4")
+45/4 Score#1 whichBar = unset
+367/32 Score#1 hears rest-event
+367/32 Staff#2 hears rest-event
+367/32 Voice#3 hears rest-event
+367/32 Score#1 measurePosition = (moment "15/32")
+23/2 Score#1 hears note-event (ly:make-pitch -1 5)
+23/2 Staff#2 hears note-event (ly:make-pitch -1 5)
+23/2 Voice#3 hears note-event (ly:make-pitch -1 5)
+23/2 Score#1 hears note-event (ly:make-pitch 1 5)
+23/2 Staff#2 hears note-event (ly:make-pitch 1 5)
+23/2 Voice#3 hears note-event (ly:make-pitch 1 5)
+23/2 Score#1 measurePosition = (moment "1/2")
+93/8 Score#1 hears rest-event
+93/8 Staff#2 hears rest-event
+93/8 Voice#3 hears rest-event
+93/8 Score#1 measurePosition = (moment "5/8")
+47/4 Score#1 hears rest-event
+47/4 Staff#2 hears rest-event
+47/4 Voice#3 hears rest-event
+47/4 Score#1 measurePosition = (moment "3/4")
+95/8 Score#1 hears note-event (ly:make-pitch 0 4)
+95/8 Staff#2 hears note-event (ly:make-pitch 0 4)
+95/8 Voice#3 hears note-event (ly:make-pitch 0 4)
+95/8 Score#1 measurePosition = (moment "7/8")
+12 Score#1 hears bar-event
+12 Staff#2 hears bar-event
+12 Voice#3 hears bar-event
+12 Staff#2 hasStaffSpacing = #t
+12 Score#1 measurePosition = (moment "0")
+12 Score#1 currentBarNumber = 13
+12 Score#1 whichBar = "|."
